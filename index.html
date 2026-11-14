@@ -1888,21 +1888,22 @@
         /* MEDICAL SOS ALWAYS VISIBLE STICKY BUTTON */
         .btn-sos {
             width: 100%;
-            background: linear-gradient(135deg, #C70FFF, #7a0099) !important;
+            background: linear-gradient(135deg, #ff073a, #b3001b) !important;
             color: #fff !important;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             font-weight: 700;
             font-size: 14.5px !important;
             padding: 10px 14px !important;
-            border: 2px solid #e066ff !important;
+            border: 2px solid #ff4d6d !important;
             border-radius: 10px !important;
-            box-shadow: 0 0 18px rgba(199, 15, 255, .55);
+            box-shadow: 0 0 20px rgba(255, 7, 58, .75), inset 0 0 10px rgba(255, 255, 255, .25);
+            text-shadow: 0 0 8px rgba(255, 255, 255, .6);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.04em;
             animation: sosPulse 1.8s infinite;
         }
 
@@ -1911,23 +1912,23 @@
             0%,
             100% {
                 transform: scale(1);
-                box-shadow: 0 0 18px rgba(199, 15, 255, .55);
+                box-shadow: 0 0 18px rgba(255, 7, 58, .7), 0 0 32px rgba(255, 7, 58, .35);
             }
 
             50% {
                 transform: scale(1.02);
-                box-shadow: 0 0 30px rgba(199, 15, 255, .95);
+                box-shadow: 0 0 28px rgba(255, 7, 58, 1), 0 0 48px rgba(255, 7, 58, .75);
             }
         }
 
         .sos-banner-active {
             display: none;
-            background: rgba(122, 0, 153, .95);
-            border: 2px solid #C70FFF;
+            background: rgba(140, 0, 26, .95);
+            border: 2px solid #ff073a;
             border-radius: 12px;
             padding: 12px;
             color: #fff;
-            box-shadow: 0 0 35px rgba(199, 15, 255, .8);
+            box-shadow: 0 0 35px rgba(255, 7, 58, .85);
             backdrop-filter: blur(10px);
         }
 
@@ -2211,16 +2212,42 @@
 
         .cosmo-quick-bar {
             display: flex;
-            gap: 5px;
-            padding: 7px 10px;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px;
             overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
             background: rgba(8, 17, 42, 0.95);
             border-top: 1px solid rgba(124, 196, 255, 0.18);
-            scrollbar-width: none;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(124, 196, 255, 0.55) rgba(5, 11, 30, 0.6);
+            cursor: grab;
+            user-select: none;
+        }
+
+        .cosmo-quick-bar:active {
+            cursor: grabbing;
         }
 
         .cosmo-quick-bar::-webkit-scrollbar {
-            display: none;
+            display: block;
+            height: 5px;
+        }
+
+        .cosmo-quick-bar::-webkit-scrollbar-track {
+            background: rgba(5, 11, 30, 0.6);
+            border-radius: 99px;
+        }
+
+        .cosmo-quick-bar::-webkit-scrollbar-thumb {
+            background: rgba(124, 196, 255, 0.55);
+            border-radius: 99px;
+        }
+
+        .cosmo-quick-bar::-webkit-scrollbar-thumb:hover {
+            background: #7cc4ff;
         }
 
         #cg button.cosmo-chip {
@@ -2808,7 +2835,7 @@
                     4. Ground report queued for comms
                 </div>
                 <button onclick="dismissSOS()"
-                    style="background:#fff; color:#7a0099; width:100%; border:none; border-radius:6px; font-weight:700; font-size:12px; padding:5px; cursor:pointer">Deactivate
+                    style="background:#fff; color:#b3001b; width:100%; border:none; border-radius:6px; font-weight:700; font-size:12px; padding:5px; cursor:pointer">Deactivate
                     Alarm</button>
             </div>
 
@@ -4297,21 +4324,77 @@
                 add('male', 'Prostate', sph(.045), 0, .28, .1);
                 add('male', 'Penis', cyl(.03, .03, .22), 0, .05, .22, Math.PI / 2.4);
                 add('male', 'Seminal vesicles', sph(.04), 0, .33, .04, 0, 0, Math.PI / 2, 1.8, .7, .7);
-                const pr = [[0, -2.38], [.2, -2.38], [.2, -1.2], [.3, -.4], [.38, .4], [.4, 1.2], [.46, 2.2], [.46, 2.75], [.15, 2.9], [.16, 3.05], [.3, 3.3], [.33, 3.6], [.2, 3.88], [0, 3.92]].map(p => new G.Vector2(p[1] > -9 ? p[0] : 0, p[1]));
-                add('skin', 'Skin (epidermis & dermis)', new G.LatheGeometry(pr, 32), 0, 0, 0, 0, 0, 0, 1, 1, .7);
-                both((s, n) => { add('skin', 'Skin of arm (' + n + ')', cyl(.1, .06, 2.3), s * .7, 1.55, 0, 0, 0, s * -.06); add('skin', 'Fingernails (' + n + ')', new G.BoxGeometry(.08, .04, .02), s * .8, .25, .04) });
+
+                // =========================================================================
+                // 12. INTEGUMENTARY SYSTEM (ANATOMICALLY CONTOURED BODY SKIN, NAILS & HAIR)
+                // =========================================================================
+                // Head & Facial Skin Envelope
+                add('skin', 'Facial & cranial skin', sph(.385, 28, 22), 0, 3.44, .03, 0, 0, 0, .93, 1.08, 1.12);
+                add('skin', 'Jaw & chin skin', sph(.27, 20, 16), 0, 3.16, .12, .18, 0, 0, .94, .82, .96);
+                both((s, n) => add('skin', 'External ear / pinna (' + n + ')', sph(.075, 12, 10), s * .36, 3.38, -.01, 0, s * -.2, 0, .35, 1.25, .7));
+
+                // Neck Skin Cylinder
+                add('skin', 'Neck skin (epidermis & dermis)', cyl(.185, .215, .44, 24), 0, 2.94, .01, 0, 0, 0, 1.05, 1, .92);
+
+                // Torso Skin (Contoured Lathe from Pelvis to Shoulders)
+                const torsoProfile = [
+                    [0, .18],
+                    [.24, .20],
+                    [.38, .35],
+                    [.43, .58],
+                    [.41, .88],
+                    [.37, 1.25],
+                    [.39, 1.62],
+                    [.45, 2.02],
+                    [.50, 2.38],
+                    [.53, 2.60],
+                    [.42, 2.73],
+                    [.21, 2.78],
+                    [0, 2.79]
+                ].map(p => new G.Vector2(p[0], p[1]));
+                add('skin', 'Torso skin (epidermis & dermis)', new G.LatheGeometry(torsoProfile, 36), 0, 0, .02, 0, 0, 0, 1.04, 1, .68);
+
+                // Bilateral Upper & Lower Limb Skin Envelopes + Nails
+                both((s, n) => {
+                    // Shoulder & Deltoid contour
+                    add('skin', 'Shoulder skin (' + n + ')', sph(.19, 18, 14), s * .56, 2.52, .01, 0, 0, s * -.15, 1.05, 1.1, .88);
+                    // Upper arm skin
+                    add('skin', 'Upper arm skin (' + n + ')', cyl(.135, .11, .96, 20), s * .61, 1.95, .02, 0, 0, s * -.06, 1, 1, .94);
+                    // Elbow joint contour
+                    add('skin', 'Elbow skin (' + n + ')', sph(.112, 14, 12), s * .65, 1.47, .02, 0, 0, 0, 1, 1, .92);
+                    // Forearm skin
+                    add('skin', 'Forearm skin (' + n + ')', cyl(.108, .076, .86, 20), s * .71, 1.02, .025, 0, 0, s * -.06, 1, 1, .92);
+                    // Hand & palm skin
+                    add('skin', 'Hand skin (' + n + ')', sph(.095, 16, 12), s * .77, .48, .04, 0, 0, s * -.08, .85, 1.55, .48);
+                    // Fingernails
+                    add('skin', 'Fingernails (' + n + ')', new G.BoxGeometry(.085, .045, .022), s * .80, .31, .05);
+
+                    // Gluteal & Hip skin contour
+                    add('skin', 'Hip & gluteal skin (' + n + ')', sph(.23, 18, 14), s * .23, .38, -.03, 0, 0, 0, 1.05, 1.15, .95);
+                    // Thigh skin (separate left & right legs)
+                    add('skin', 'Thigh skin (' + n + ')', cyl(.205, .142, 1.24, 24), s * .25, -.34, .03, .03, 0, s * .03, 1, 1, .96);
+                    // Knee skin contour
+                    add('skin', 'Knee skin (' + n + ')', sph(.142, 16, 12), s * .25, -.99, .04, 0, 0, 0, .98, 1.08, .96);
+                    // Calf & shin skin
+                    add('skin', 'Lower leg skin (' + n + ')', cyl(.138, .088, 1.16, 22), s * .25, -1.62, .02, -.02, 0, s * -.015, 1, 1, .95);
+                    // Ankle & foot skin
+                    add('skin', 'Foot skin (' + n + ')', sph(.11, 16, 12), s * .25, -2.30, .09, .08, 0, 0, .86, .68, 1.95);
+                    // Toenails
+                    add('skin', 'Toenails (' + n + ')', new G.BoxGeometry(.095, .025, .045), s * .25, -2.34, .29);
+                });
+
                 const hair = (sx, name, geo, c, x, y, z, rx, ry, rz, a, b, d) => { const m = add('skin', name, geo, x, y, z, rx, ry, rz, a, b, d); m.userData.sex = sx; m.userData.origC = c; m.material.color.setHex(c); return m };
                 const cap = (r, t) => new G.SphereGeometry(r, 28, 18, 0, Math.PI * 2, 0, t);
                 const MH = 0x4A5F9E, FH = 0x7A6FC8;
-                hair('male', 'Male scalp hair (short)', cap(.385, 1.72), MH, 0, 3.57, -.03, -.3, 0, 0, .92, 1, 1.05);
-                both((s, n) => hair('male', 'Sideburn (' + n + ')', new G.BoxGeometry(.04, .2, .08), MH, s * .315, 3.45, .08, 0, 0, 0));
-                hair('male', 'Moustache', new G.BoxGeometry(.2, .045, .05), MH, 0, 3.3, .235, 0, 0, 0);
-                hair('male', 'Beard', new G.SphereGeometry(.325, 24, 14, 0, Math.PI, 1.85, .95), MH, 0, 3.42, .0, 0, 0, 0, .98, 1, .78);
-                hair('male', 'Chest hair', sph(.2), MH, 0, 2.4, .27, 0, 0, 0, 1.25, 1, .22);
-                hair('female', 'Female scalp hair (long)', cap(.39, 1.9), FH, 0, 3.57, -.03, -.22, 0, 0, .93, 1, 1.06);
-                hair('female', 'Long hair (back)', new G.CylinderGeometry(.34, .4, 1.55, 28, 1, true, Math.PI * .5, Math.PI), FH, 0, 3.0, -.04, 0, 0, 0);
-                hair('female', 'Hair fringe', new G.SphereGeometry(.375, 24, 8, Math.PI * .22, Math.PI * .56, .55, .6), FH, 0, 3.6, .03, 0, 0, 0, .94, 1, 1);
-                both((s, n) => hair('female', 'Side lock (' + n + ')', cyl(.05, .03, .95), FH, s * .35, 2.95, .05, 0, 0, s * .03));
+                hair('male', 'Male scalp hair (short)', cap(.405, 1.72), MH, 0, 3.55, .01, -.28, 0, 0, .94, 1.04, 1.12);
+                both((s, n) => hair('male', 'Sideburn (' + n + ')', new G.BoxGeometry(.04, .19, .08), MH, s * .35, 3.42, .08, 0, 0, 0));
+                hair('male', 'Moustache', new G.BoxGeometry(.18, .042, .05), MH, 0, 3.22, .34, 0, 0, 0);
+                hair('male', 'Beard', new G.SphereGeometry(.30, 24, 14, 0, Math.PI, 1.85, .95), MH, 0, 3.30, .10, 0, 0, 0, .96, .95, .92);
+                hair('male', 'Chest hair', sph(.21), MH, 0, 2.36, .31, 0, 0, 0, 1.25, 1, .22);
+                hair('female', 'Female scalp hair (long)', cap(.41, 1.9), FH, 0, 3.55, .01, -.22, 0, 0, .95, 1.05, 1.13);
+                hair('female', 'Long hair (back)', new G.CylinderGeometry(.35, .42, 1.45, 28, 1, true, Math.PI * .5, Math.PI), FH, 0, 2.98, -.03, 0, 0, 0);
+                hair('female', 'Hair fringe', new G.SphereGeometry(.395, 24, 8, Math.PI * .22, Math.PI * .56, .55, .6), FH, 0, 3.56, .06, 0, 0, 0, .94, 1, 1.06);
+                both((s, n) => hair('female', 'Side lock (' + n + ')', cyl(.05, .03, .92), FH, s * .36, 2.95, .08, 0, 0, s * .03));
             }
 
             function style() {
@@ -5697,6 +5780,45 @@
             widget.classList.toggle('minimized');
             btn.textContent = widget.classList.contains('minimized') ? '+' : '–';
         }
+
+        // Enable horizontal mouse-wheel & drag-to-scroll on COSMO quick bar
+        (function () {
+            const qBar = document.querySelector('.cosmo-quick-bar');
+            if (!qBar) return;
+
+            qBar.addEventListener('wheel', e => {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    e.preventDefault();
+                    qBar.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+
+            let isDown = false, startX = 0, scrollStart = 0, dragged = false;
+            qBar.addEventListener('mousedown', e => {
+                isDown = true;
+                dragged = false;
+                startX = e.pageX - qBar.offsetLeft;
+                scrollStart = qBar.scrollLeft;
+            });
+            window.addEventListener('mouseup', () => { isDown = false; });
+            qBar.addEventListener('mousemove', e => {
+                if (!isDown) return;
+                const x = e.pageX - qBar.offsetLeft;
+                const walk = x - startX;
+                if (Math.abs(walk) > 4) {
+                    dragged = true;
+                    e.preventDefault();
+                    qBar.scrollLeft = scrollStart - walk;
+                }
+            });
+            qBar.addEventListener('click', e => {
+                if (dragged) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    dragged = false;
+                }
+            }, true);
+        })();
 
         function cosmoNavigate(selector, label, extraFn) {
             if (typeof extraFn === 'function') extraFn();
