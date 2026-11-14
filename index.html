@@ -2767,16 +2767,22 @@
             </button>
         </div>
 
-        <!-- 5-USER AUTH STATUS BAR -->
+        <!-- 5-USER SWITCH BAR -->
         <div class="sb-auth-bar">
             <div class="sb-user-badge">
                 <span class="sb-user-dot" id="sb-auth-dot"></span>
                 <span id="sb-user-label">harshita (Online)</span>
             </div>
-            <div style="display:flex; gap:6px">
-                <button onclick="openAuthModal()" id="auth-btn"
-                    style="background:rgba(10,31,77,0.8); color:#7cc4ff; border:1px solid rgba(124,196,255,0.4); border-radius:6px; padding:3px 8px; font-size:11px; font-weight:600; cursor:pointer">Login
-                    / Switch</button>
+            <div style="display:flex; align-items:center; gap:6px">
+                <label for="sb-switch-crew" style="font-size:11px; font-weight:600; color:#9DB4E0">Switch:</label>
+                <select id="sb-switch-crew" onchange="switchCrewFromSidebar(this.value)" aria-label="Switch crew member"
+                    style="background:rgba(10,31,77,0.85); color:#7cc4ff; border:1px solid rgba(124,196,255,0.45); border-radius:6px; padding:3px 8px; font-size:11.5px; font-weight:600; cursor:pointer; outline:none">
+                    <option value="harshita">Harshita</option>
+                    <option value="bhavika">Bhavika</option>
+                    <option value="samiyah">Samiyah</option>
+                    <option value="amna">Amna</option>
+                    <option value="divyanshi">Divyanshi</option>
+                </select>
             </div>
         </div>
 
@@ -2880,14 +2886,14 @@
 
             <div class="auth-hint">
                 Authorized Crew Usernames:<br>
-                <b>harshita, bhavika, samiyah, amna, disha</b><br>
+                <b>harshita, bhavika, samiyah, amna, divyanshi</b><br>
                 Password: <b>congen</b>
             </div>
 
             <div class="auth-field-group">
                 <label>
                     Username
-                    <input type="text" id="authUsername" placeholder="harshita / bhavika / samiyah / amna / disha"
+                    <input type="text" id="authUsername" placeholder="harshita / bhavika / samiyah / amna / divyanshi"
                         autocomplete="username">
                 </label>
                 <label>
@@ -3069,13 +3075,23 @@
                                 style="width:230px"></div>
                         <div class="cb">Crew Count <input type="number" id="b-crew" value="4" min="1" max="12"
                                 oninput="renderSoftwarePreview()" style="width:64px"></div>
-                        <div class="cb">Astronaut <select id="astro-twin" onchange="switchAstronautTwin(this.value)">
+                        <div class="cb">Astronaut
+                            <select id="astro-twin" onchange="switchAstronautTwin(this.value)">
                                 <option value="harshita">Harshita (Commander)</option>
                                 <option value="bhavika">Bhavika (Medical Officer)</option>
                                 <option value="samiyah">Samiyah (Mission Specialist)</option>
                                 <option value="amna">Amna (Flight Engineer)</option>
-                                <option value="disha">Disha (Payload Officer)</option>
-                            </select></div>
+                                <option value="divyanshi">Divyanshi (Payload Officer)</option>
+                            </select>
+                            <button type="button" id="astro-edit-btn" onclick="toggleAstroNameEdit()"
+                                title="Edit Astronaut Name" style="padding:3px 8px; font-size:13px">✎ Edit</button>
+                            <span id="astro-edit-wrap" style="display:none; align-items:center; gap:5px">
+                                <input type="text" id="astro-custom-name" placeholder="Enter astronaut name"
+                                    style="width:165px" onkeydown="if(event.key==='Enter') saveAstroCustomName()">
+                                <button type="button" class="go" onclick="saveAstroCustomName()"
+                                    style="padding:3px 9px; font-size:13px">Save</button>
+                            </span>
+                        </div>
                         <div class="cb">Domain <select id="dom" onchange="syncEnvFromDom(this.value)">
                                 <option value="station">LEO Station (ISS)</option>
                                 <option value="transit">Deep Space Transit</option>
@@ -3089,7 +3105,9 @@
                                 <option value="mars">Mars Transit – Day 180</option>
                                 <option value="iss">ISS Exp. 71 – SANS Alert</option>
                             </select></div>
-                        <div class="cb" id="lat">Earth latency: 0.2 s</div>
+                        <div class="cb" id="lat">Earth latency: <input type="text" id="lat-input" value="0.2 s"
+                                aria-label="Earth latency" style="width:110px"
+                                oninput="updateCustomLatency(this.value)"></div>
                     </div>
                     <div id="sec-environments"
                         style="display:flex; flex-direction:column; gap:18px; background:rgba(6, 15, 38, 0.85); border:1px solid rgba(255,255,255,0.28); border-radius:14px; padding:22px 24px; margin-top:6px;">
@@ -3653,7 +3671,7 @@
                                             <option value="Bhavika">Bhavika</option>
                                             <option value="Samiyah">Samiyah</option>
                                             <option value="Amna">Amna</option>
-                                            <option value="Disha">Disha</option>
+                                            <option value="Divyanshi">Divyanshi</option>
                                         </select>
                                     </div>
                                     <div>
@@ -3897,26 +3915,26 @@
                 });
                 // Supraorbital brow ridge
                 add('skeletal', 'Cranium (Brow ridge)', cyl(.032, .032, .36), 0, 3.48, .27, 0, 0, Math.PI / 2, 1, 1, .75);
-                
+
                 // Deep Orbital Sockets (Left & Right Eye Cavities)
                 both((s, n) => {
                     add('skeletal', 'Orbit (' + n + ')', new G.TorusGeometry(.072, .022, 10, 24), s * .115, 3.42, .26, 0, 0, 0, 1, 1.15, 1);
                     add('skeletal', 'Orbit cavity (' + n + ')', sph(.058, 12, 10), s * .115, 3.42, .21, 0, 0, 0, .85, 1, .6);
                 });
-                
+
                 // Nasal Bone Bridge & Piriform Aperture
                 add('skeletal', 'Nasal bone', new G.BoxGeometry(.046, .11, .05), 0, 3.38, .30, -.25, 0, 0);
                 add('skeletal', 'Nasal cavity aperture', new G.ConeGeometry(.036, .085, 8), 0, 3.26, .27, Math.PI, 0, 0, 1, 1, .7);
-                
+
                 // Zygomatic Arches (Cheekbones connecting to temporal bone)
                 both((s, n) => {
                     tube('skeletal', 'Zygomatic arch (' + n + ')', [[s * .16, 3.35, .25], [s * .27, 3.32, .18], [s * .28, 3.32, .03]], .022);
                 });
-                
+
                 // Maxilla (Upper Jaw) & Upper Dental Arch
                 add('skeletal', 'Maxilla', new G.BoxGeometry(.18, .085, .13), 0, 3.22, .22);
                 add('skeletal', 'Upper dental arch', new G.TorusGeometry(.09, .016, 8, 20, Math.PI), 0, 3.16, .21, Math.PI / 2, 0, Math.PI, 1, 1.1, 1);
-                
+
                 // Mandible (Lower Jaw with Chin, Angle, Ramus & Condyles)
                 add('skeletal', 'Mandible (Chin)', sph(.06, 12, 10), 0, 3.06, .26, 0, 0, 0, 1.2, .8, 1);
                 both((s, n) => {
@@ -3939,7 +3957,7 @@
                     add('skeletal', 'Vertebra spinous process', new G.BoxGeometry(.022, .026, .05 + (c === 6 ? .04 : 0)), 0, y - .006, z - .05 - (c === 6 ? .02 : 0), -.3, 0, 0);
                     both((s, n) => add('skeletal', 'Vertebra transverse process', cyl(.015, .015, .06), s * (r + .03), y, z, 0, 0, Math.PI / 2));
                 }
-                
+
                 // Thoracic Spine (T1-T12 Mid-back with backward kyphosis curve & rib facets)
                 for (let t = 0; t < 12; t++) {
                     const frac = t / 11;
@@ -3951,7 +3969,7 @@
                     add('skeletal', 'Vertebra spinous process', new G.BoxGeometry(.025, .032, .085), 0, y - .02, z - .07, -.45, 0, 0);
                     both((s, n) => add('skeletal', 'Vertebra transverse process', cyl(.018, .018, .09), s * (r + .045), y, z - .02, 0, 0, Math.PI / 2));
                 }
-                
+
                 // Lumbar Spine (L1-L5 Lower back with sturdy lordosis curve)
                 for (let l = 0; l < 5; l++) {
                     const frac = l / 4;
@@ -5238,7 +5256,7 @@
             'bhavika': 'congen',
             'samiyah': 'congen',
             'amna': 'congen',
-            'disha': 'congen'
+            'divyanshi': 'congen'
         };
 
         let currentSessionUser = 'harshita';
@@ -5314,18 +5332,24 @@
             }
 
             if (CREW_USERS[uInput] && CREW_USERS[uInput] === pInput) {
-                currentSessionUser = uInput;
-                document.getElementById('sb-user-label').textContent = `${uInput} (Online)`;
-                const sel = document.getElementById('astro-twin');
-                if (sel) {
-                    sel.value = uInput;
-                    switchAstronautTwin(uInput);
-                }
+                switchCrewFromSidebar(uInput);
                 closeAuthModal();
-                showToast(`Authenticated: Astronaut ${uInput.toUpperCase()} logged in.`);
             } else {
-                err.textContent = 'Invalid credentials. Allowed: harshita, bhavika, samiyah, amna, disha (Password: congen)';
+                err.textContent = 'Invalid credentials. Allowed: harshita, bhavika, samiyah, amna, divyanshi (Password: congen)';
             }
+        }
+
+        function switchCrewFromSidebar(userKey) {
+            if (!TWINS[userKey]) return;
+            currentSessionUser = userKey;
+            const lbl = document.getElementById('sb-user-label');
+            if (lbl) lbl.textContent = `${userKey} (Online)`;
+            const sbSel = document.getElementById('sb-switch-crew');
+            if (sbSel && sbSel.value !== userKey) sbSel.value = userKey;
+            const sel = document.getElementById('astro-twin');
+            if (sel && sel.value !== userKey) sel.value = userKey;
+            switchAstronautTwin(userKey);
+            showToast(`Switched active crew profile to ${TWINS[userKey].name}`);
         }
 
         function toggleSettingsModal() {
@@ -5361,11 +5385,11 @@
                 analysis: "Amna's resting heart rate is 64 bpm. Optic nerve sheath diameter stable at 5.1 mm. Circadian alignment nominal.",
                 hr: 64, sys: 119, dia: 80, spo2: 99
             },
-            disha: {
-                name: "Disha (Payload Officer)",
+            divyanshi: {
+                name: "Divyanshi (Payload Officer)",
                 baseline: "Baseline HR: 57–63 bpm · BP: 115/75 · Mission Day 4",
                 baseHrMin: 57, baseHrMax: 63, baseSys: 115, baseDia: 75,
-                analysis: "Disha's resting heart rate is 62 bpm. Radiation dosimetry well below career ceiling; ARED resistance target completed.",
+                analysis: "Divyanshi's resting heart rate is 62 bpm. Radiation dosimetry well below career ceiling; ARED resistance target completed.",
                 hr: 62, sys: 117, dia: 76, spo2: 99
             }
         };
@@ -5505,9 +5529,15 @@
         function switchAstronautTwin(key) {
             const data = TWINS[key];
             if (!data) return;
+            currentSessionUser = key;
+            const shortName = data.shortName || (data.name ? data.name.split(' (')[0] : key);
+            const lbl = document.getElementById('sb-user-label');
+            if (lbl) lbl.textContent = `${shortName.toLowerCase()} (Online)`;
+            const sbSel = document.getElementById('sb-switch-crew');
+            if (sbSel && sbSel.value !== key) sbSel.value = key;
             document.getElementById('twin-name').textContent = data.name;
             const heroTitle = document.getElementById('hero-glance-title');
-            if (heroTitle) heroTitle.textContent = `${key.toUpperCase()}'S VITAL TRENDS (AT A GLANCE)`;
+            if (heroTitle) heroTitle.textContent = `${shortName.toUpperCase()}'S VITAL TRENDS (AT A GLANCE)`;
 
             document.getElementById('sys').value = data.sys;
             document.getElementById('dia').value = data.dia;
@@ -5517,9 +5547,70 @@
             checkAutomatedRuleTrigger(data.hr, data.spo2);
         }
 
-        function checkAutomatedRuleTrigger(hr, spo2) {
-            if (hr > 100 && spo2 < 95) {
-                showToast("AUTOMATED WARNING: High HR (>100 bpm) & Low SpO2 (<95%)! Recommend rest, hydration, and recheck in 15 mins.");
+        function toggleAstroNameEdit() {
+            const wrap = document.getElementById('astro-edit-wrap');
+            const inp = document.getElementById('astro-custom-name');
+            const sel = document.getElementById('astro-twin');
+            if (!wrap || !inp || !sel) return;
+            const isHidden = wrap.style.display === 'none';
+            if (isHidden) {
+                const key = sel.value;
+                const curText = TWINS[key] ? TWINS[key].name : sel.options[sel.selectedIndex].text;
+                inp.value = curText.split(' (')[0];
+                wrap.style.display = 'inline-flex';
+                inp.focus();
+                inp.select();
+            } else {
+                wrap.style.display = 'none';
+            }
+        }
+
+        function saveAstroCustomName() {
+            const inp = document.getElementById('astro-custom-name');
+            const sel = document.getElementById('astro-twin');
+            const wrap = document.getElementById('astro-edit-wrap');
+            if (!inp || !sel) return;
+            const raw = inp.value.trim();
+            if (!raw) {
+                showToast('Please enter a valid astronaut name.');
+                return;
+            }
+            const key = sel.value;
+            const twin = TWINS[key];
+            if (twin) {
+                const roleMatch = twin.name.match(/\(([^)]+)\)/);
+                const hasRoleInInput = /\([^)]+\)/.test(raw);
+                const fullDisplay = hasRoleInInput ? raw : (roleMatch ? `${raw} (${roleMatch[1]})` : raw);
+                const shortName = raw.replace(/\s*\([^)]*\)\s*$/, '').trim() || raw;
+                twin.name = fullDisplay;
+                twin.shortName = shortName;
+
+                // Update Build Your Spacecraft dropdown option
+                const opt = sel.querySelector(`option[value="${key}"]`);
+                if (opt) opt.textContent = fullDisplay;
+
+                // Update Left Sidebar Switch dropdown & status badge
+                const sbSel = document.getElementById('sb-switch-crew');
+                if (sbSel) {
+                    const sbOpt = sbSel.querySelector(`option[value="${key}"]`);
+                    if (sbOpt) sbOpt.textContent = shortName;
+                }
+                const lbl = document.getElementById('sb-user-label');
+                if (lbl) lbl.textContent = `${shortName.toLowerCase()} (Online)`;
+
+                // Update Vitals at a Glance & Digital Twin
+                if (window.renameGlanceCrew) window.renameGlanceCrew(key, shortName);
+                document.getElementById('twin-name').textContent = fullDisplay;
+                assess();
+                showToast(`Astronaut name updated to: ${fullDisplay}`);
+            }
+            if (wrap) wrap.style.display = 'none';
+        }
+
+        function updateCustomLatency(val) {
+            const domSel = document.getElementById('dom');
+            if (domSel && val.trim()) {
+                LAT[domSel.value] = val.trim();
             }
         }
 
@@ -5685,7 +5776,7 @@
                 </div>`;
             }
 
-            for (const cKey of ['harshita', 'bhavika', 'samiyah', 'amna', 'disha']) {
+            for (const cKey of ['harshita', 'bhavika', 'samiyah', 'amna', 'divyanshi']) {
                 if (q.includes(cKey)) {
                     const sel = document.getElementById('astro-twin');
                     if (sel) { sel.value = cKey; switchAstronautTwin(cKey); }
@@ -6158,12 +6249,14 @@
 
         function exportFlightJSON() {
             const domSel = $('dom');
+            const astroSel = $('astro-twin');
             const cfg = {
                 platform: 'CONGEN-OS',
                 mission: $('b-name') ? $('b-name').value : 'ARTEMIS-III',
                 domain: domSel ? domSel.options[domSel.selectedIndex].text : 'LEO Station (ISS)',
+                earthLatency: $('lat-input') ? $('lat-input').value : '0.2 s',
                 crew: $('b-crew') ? +$('b-crew').value : 4,
-                astronaut: $('astro-twin') ? $('astro-twin').value : 'harshita',
+                astronaut: astroSel ? astroSel.options[astroSel.selectedIndex].text : 'Harshita (Commander)',
                 preset: $('pre') ? $('pre').value : 'artemis'
             };
             const data = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(cfg, null, 2));
@@ -6210,7 +6303,10 @@
             });
 
             document.querySelectorAll('#tp-vit input').forEach(i => i.onchange = assess);
-            $('dom').onchange = e => $('lat').textContent = 'Earth latency: ' + LAT[e.target.value];
+            $('dom').onchange = e => {
+                const lv = LAT[e.target.value] || '0.2 s';
+                if ($('lat-input')) $('lat-input').value = lv;
+            };
             $('pre').onchange = e => {
                 PRE[e.target.value].forEach((v, i) => { const k = ['sys', 'dia', 'hr', 'glu', 'tmp', 'slp', 'mood'][i]; $(k).value = v; if ($('sec-' + k)) $('sec-' + k).value = v; });
                 st.pre = e.target.value; assess(); usInfo();
@@ -6233,13 +6329,13 @@
     <!-- VITALS AT A GLANCE ENGINE -->
     <script>
         (function () {
-            const C = { harshita: '#00e5ff', bhavika: '#32d74b', samiyah: '#ffd60a', amna: '#c9a8ff', disha: '#ff6b6b' };
+            const C = { harshita: '#00e5ff', bhavika: '#32d74b', samiyah: '#ffd60a', amna: '#c9a8ff', divyanshi: '#ff6b6b' };
             const D = {
                 harshita: { n: 'Harshita', hr: [62, 64, 68, 65, 72, 70, 71], sys: [118, 121, 124, 120, 126, 123, 124], spo2: [98, 98, 97, 97, 96, 95, 94], tmp: [36.6, 36.7, 36.7, 36.8, 36.8, 36.9, 36.9], resp: [14, 15, 15, 16, 17, 18, 19], slp: [7.2, 7, 6.8, 7.5, 6, 5.8, 5.6], slq: [82, 78, 74, 80, 62, 58, 54], rad: [1.4, 1.5, 1.4, 1.5, 1.5, 1.6, 1.5], stress: [4, 5, 5, 6, 7, 8, 8], hyd: 62, ex: 95, cog: 71, cum: 142.5 },
                 bhavika: { n: 'Bhavika', hr: [61, 62, 63, 62, 64, 63, 63], sys: [116, 117, 119, 118, 118, 117, 118], spo2: [99, 99, 99, 98, 99, 99, 99], tmp: [36.6, 36.6, 36.7, 36.6, 36.7, 36.6, 36.7], resp: [14, 14, 15, 14, 15, 14, 14], slp: [7.4, 7.2, 7.5, 7.1, 7.3, 7.4, 7.2], slq: [86, 84, 88, 82, 85, 87, 84], rad: [1.3, 1.4, 1.3, 1.4, 1.4, 1.3, 1.4], stress: [3, 3, 2, 4, 3, 3, 3], hyd: 96, ex: 150, cog: 90, cum: 118 },
                 samiyah: { n: 'Samiyah', hr: [60, 62, 64, 63, 67, 65, 66], sys: [118, 119, 121, 120, 122, 120, 120], spo2: [99, 98, 98, 98, 98, 98, 98], tmp: [36.6, 36.7, 36.7, 36.8, 36.8, 36.7, 36.7], resp: [15, 15, 16, 16, 17, 16, 16], slp: [7, 7.1, 6.9, 7.2, 7, 7.1, 7], slq: [80, 78, 76, 81, 79, 80, 78], rad: [1.4, 1.5, 1.5, 1.4, 1.5, 1.5, 1.5], stress: [4, 4, 5, 5, 6, 5, 5], hyd: 84, ex: 120, cog: 82, cum: 131 },
                 amna: { n: 'Amna', hr: [60, 61, 63, 62, 65, 64, 64], sys: [117, 118, 120, 119, 120, 119, 119], spo2: [99, 99, 99, 99, 98, 99, 99], tmp: [36.5, 36.6, 36.6, 36.7, 36.7, 36.6, 36.6], resp: [14, 15, 15, 15, 16, 15, 15], slp: [7.3, 7, 7.2, 7.1, 7.4, 7.2, 7.1], slq: [84, 80, 82, 81, 86, 83, 82], rad: [1.3, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4], stress: [3, 4, 4, 4, 5, 4, 4], hyd: 90, ex: 140, cog: 86, cum: 126 },
-                disha: { n: 'Disha', hr: [59, 60, 62, 61, 63, 62, 62], sys: [115, 116, 118, 117, 118, 117, 117], spo2: [99, 99, 99, 99, 99, 99, 99], tmp: [36.5, 36.6, 36.6, 36.6, 36.7, 36.6, 36.6], resp: [13, 14, 14, 14, 14, 14, 14], slp: [7.5, 7.3, 7.4, 7.2, 7.5, 7.4, 7.3], slq: [88, 86, 87, 85, 89, 88, 86], rad: [1.2, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3], stress: [2, 2, 3, 2, 2, 3, 2], hyd: 98, ex: 150, cog: 92, cum: 109 }
+                divyanshi: { n: 'Divyanshi', hr: [59, 60, 62, 61, 63, 62, 62], sys: [115, 116, 118, 117, 118, 117, 117], spo2: [99, 99, 99, 99, 99, 99, 99], tmp: [36.5, 36.6, 36.6, 36.6, 36.7, 36.6, 36.6], resp: [13, 14, 14, 14, 14, 14, 14], slp: [7.5, 7.3, 7.4, 7.2, 7.5, 7.4, 7.3], slq: [88, 86, 87, 85, 89, 88, 86], rad: [1.2, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3], stress: [2, 2, 3, 2, 2, 3, 2], hyd: 98, ex: 150, cog: 92, cum: 109 }
             };
             const $ = id => document.getElementById(id);
             const ECG = '#00e5ff';
@@ -6446,6 +6542,13 @@
                 else if (key === 'ex') c.ex = Math.max(0, val);
                 else if (key === 'cog') c.cog = Math.max(0, Math.min(100, val));
                 else if (key === 'rad') c.cum = Math.max(0, val);
+                render();
+            };
+            window.renameGlanceCrew = (k, newName) => {
+                if (!D[k] || !newName) return;
+                D[k].n = newName;
+                const tabBtn = document.querySelector(`#glTabs .gl-tab[data-k="${k}"]`);
+                if (tabBtn) tabBtn.textContent = newName;
                 render();
             };
             window.setGlanceCrew('harshita');
