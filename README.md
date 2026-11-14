@@ -1,4 +1,4 @@
-# CONGEN DABS // Astronaut Health & Mission Telemetry Suite
+git a# CONGEN DABS // Astronaut Health & Mission Telemetry Suite
 
 [![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20HTML5%20%7C%20WebGL-00E5FF.svg?style=for-the-badge&logo=html5&logoColor=white)](file:///c:/Users/joshi/OneDrive/Desktop/nasa/index.html)
 [![3D Engine](https://img.shields.io/badge/3D%20Engine-Three.js%20r128-7CC4FF.svg?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
@@ -181,7 +181,7 @@ flowchart TD
 
 ### 07. 3D WebGL Anatomy Atlas (`#sec-atlas`)
 - **12 Interactive Organ Systems**:
-  - `Skeletal`: Cranium, mandible, 24 individual vertebrae, ribs, sternum, pelvis, clavicles, humerus, radius, femur, tibia, feet.
+  - `Skeletal (Realistic Anatomical Model)`: Medical-grade osteological reconstruction including cranial vault (calvaria, frontal, occipital, temporal, mastoid, brow ridge), bilateral orbital sockets, nasal bone & piriform aperture, zygomatic arches, maxilla & mandible with dental arches, TMJ condyles; C1–C7 cervical spine (lordosis), T1–T12 thoracic spine (kyphosis with spinous & transverse processes), L1–L5 lumbar spine with intervertebral discs; 12 pairs of anatomically curved ribs (true ribs 1–7, false ribs 8–10, floating ribs 11–12), sternum (manubrium, gladiolus, xiphoid); S-curved clavicles, scapulae with dorsal spines, acromion & coracoid; humerus with spherical heads & epicondyles; distinct radius and ulna with olecranon & interosseous space; carpal wrist, 5 metacarpal palm rays, and articulated multi-jointed phalanges; full pelvic bowl with flared iliac crests, acetabular hip sockets, pubic symphysis, ischial tuberosities, obturator foramina, curved sacrum & coccyx; femurs with angled necks, greater/lesser trochanters & condyles; patella; distinct medial tibia & lateral fibula with malleoli; calcaneus heel, talus, tarsal arch, 5 metatarsal shafts, and articulated toes.
   - `Muscular`: Pectoralis, deltoids, biceps, rectus abdominis, gluteus, quadriceps, gastrocnemius, trapezius.
   - `Cardiovascular`: 4-chamber heart, aorta arch, vena cava, carotid, brachial, and femoral arteries.
   - `Digestive`: Esophagus, stomach, liver, gallbladder, small intestine curves, large intestine loops.

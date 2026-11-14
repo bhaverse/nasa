@@ -3827,7 +3827,7 @@
         (function () {
             let host, curSex = 'male'; const flag = {}, organFlags = new Set(), organReasons = {};
             const S = [
-                { k: 'skeletal', n: 'Skeletal', c: 0xC9D9F8, y: 1.0, z: 6, u: 'skelfov', d: 'All of the bones and joints in the body. It supports posture, protects organs, anchors muscles, stores calcium and phosphate, and houses red marrow.', f: 'Support, protection, movement leverage, blood-cell production' },
+                { k: 'skeletal', n: 'Skeletal', c: 0xECE5DC, y: 1.0, z: 6, u: 'skelfov', d: 'All of the bones and joints in the body. It supports posture, protects organs, anchors muscles, stores calcium and phosphate, and houses red marrow.', f: 'Support, protection, movement leverage, blood-cell production' },
                 { k: 'muscular', n: 'Muscular', c: 0xE06377, y: 1.0, z: 6, u: 'musfov', d: 'Skeletal, smooth and cardiac muscle that drives movement of the body, maintains posture and generates heat.', f: 'Movement, posture, heat generation' },
                 { k: 'cardio', n: 'Cardiovascular', c: 0x8C2D22, y: 1.6, z: 5, u: 'cardov', d: 'The heart, blood vessels and blood delivering oxygen and nutrients.', f: 'Blood circulation and transport' },
                 { k: 'digestive', n: 'Digestive', c: 0xA64B38, y: 1.3, z: 4, u: 'digeov', d: 'Converts food into energy and basic nutrients for the body.', f: 'Ingestion, digestion, absorption' },
@@ -3864,35 +3864,351 @@
             }
 
             function add(k, name, geo, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
-                const m = new G.Mesh(geo, new G.MeshStandardMaterial({ color: sys[k].c, roughness: .5, metalness: .05, transparent: true, emissive: 0, side: k === 'skin' ? G.DoubleSide : G.FrontSide }));
+                const isSkel = k === 'skeletal';
+                const m = new G.Mesh(geo, new G.MeshStandardMaterial({
+                    color: sys[k].c,
+                    roughness: isSkel ? .42 : .5,
+                    metalness: isSkel ? .06 : .05,
+                    transparent: true,
+                    emissive: 0,
+                    side: k === 'skin' ? G.DoubleSide : G.FrontSide
+                }));
                 m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.scale.set(sx, sy, sz); m.userData = { k, name, origC: sys[k].c };
                 root.add(m); meshes.push(m); return m
             }
-            const sph = (r, w = 16) => new G.SphereGeometry(r, w, w), cyl = (a, b, h) => new G.CylinderGeometry(a, b, h, 12);
-            const tube = (k, name, pts, r) => add(k, name, new G.TubeGeometry(new G.CatmullRomCurve3(pts.map(V)), 32, r, 6), 0, 0, 0);
+            const sph = (r, w = 16, h = 12) => new G.SphereGeometry(r, w, h), cyl = (a, b, h, s = 12) => new G.CylinderGeometry(a, b, h, s);
+            const tube = (k, name, pts, r, segs = 32) => add(k, name, new G.TubeGeometry(new G.CatmullRomCurve3(pts.map(V)), segs, r, 7), 0, 0, 0);
             const both = f => [-1, 1].forEach(s => f(s, s < 0 ? 'Left' : 'Right'));
 
             function build() {
-                add('skeletal', 'Cranium', sph(.36), 0, 3.5, 0, 0, 0, 0, .9, 1.05, 1.05);
-                add('skeletal', 'Mandible', new G.TorusGeometry(.16, .04, 8, 16, Math.PI), 0, 3.18, .1, Math.PI / 2, 0, Math.PI);
-                for (let i = 0; i < 24; i++) {
-                    const y = 3.0 - i * .104, z = Math.sin(i / 24 * Math.PI * 2.2) * .08;
-                    add('skeletal', 'Vertebra ' + (i + 1), cyl(.1 + i * .003, .11 + i * .003, .07), 0, y, z - .02)
-                }
-                for (let r = 0; r < 10; r++)add('skeletal', 'Rib pair ' + (r + 1), new G.TorusGeometry(.3 + Math.sin(r / 10 * Math.PI) * .1, .022, 8, 28), 0, 2.65 - r * .09, .05, Math.PI / 2, 0, 0, 1, 1, .75);
-                add('skeletal', 'Sternum', new G.BoxGeometry(.1, .7, .04), 0, 2.3, .34);
-                add('skeletal', 'Sacrum', new G.ConeGeometry(.2, .45, 12), 0, .5, -.08, Math.PI);
-                add('skeletal', 'Pelvic girdle', new G.TorusGeometry(.3, .06, 8, 24), 0, .5, .02, Math.PI / 2, 0, 0, 1, .8, 1);
+                // =========================================================================
+                // 1. ANATOMICAL CRANIUM & FACIAL SKELETON (SKULL & ORBITS)
+                // =========================================================================
+                // Cranial Vault (Calvaria / Neurocranium)
+                add('skeletal', 'Cranium (Vault)', sph(.35, 24, 20), 0, 3.52, -.02, 0, 0, 0, .92, 1.05, 1.14);
+                // Frontal bone & forehead slope
+                add('skeletal', 'Cranium (Frontal)', sph(.28, 20, 16), 0, 3.48, .12, .22, 0, 0, .88, .86, .84);
+                // Occipital bone prominence (Posterior base)
+                add('skeletal', 'Cranium (Occipital)', sph(.24, 18, 14), 0, 3.38, -.18, -.22, 0, 0, .96, .88, .92);
+                // Temporal bones & Mastoid processes
                 both((s, n) => {
-                    add('skeletal', 'Clavicle (' + n + ')', cyl(.03, .03, .55), s * .3, 2.76, .15, 0, 0, s * 1.35);
-                    add('skeletal', 'Scapula (' + n + ')', new G.BoxGeometry(.26, .38, .03), s * .45, 2.45, -.25);
-                    add('skeletal', 'Humerus (' + n + ')', cyl(.05, .04, .95), s * .62, 1.9);
-                    add('skeletal', 'Radius & ulna (' + n + ')', cyl(.04, .03, .85), s * .74, .95);
-                    add('skeletal', 'Hand (' + n + ')', new G.BoxGeometry(.14, .28, .04), s * .8, .4);
-                    add('skeletal', 'Femur (' + n + ')', cyl(.07, .055, 1.25), s * .26, -.4);
-                    add('skeletal', 'Patella (' + n + ')', sph(.07), s * .25, -1.05, .1);
-                    add('skeletal', 'Tibia & fibula (' + n + ')', cyl(.065, .04, 1.15), s * .25, -1.65);
-                    add('skeletal', 'Foot (' + n + ')', new G.BoxGeometry(.14, .1, .34), s * .25, -2.3, .1)
+                    add('skeletal', 'Cranium (Temporal ' + n + ')', sph(.16, 14, 12), s * .28, 3.40, -.02, 0, 0, 0, .48, 1.0, 1.08);
+                    add('skeletal', 'Cranium (Mastoid ' + n + ')', new G.ConeGeometry(.026, .07, 8), s * .27, 3.22, -.08, Math.PI, 0, 0);
+                });
+                // Supraorbital brow ridge
+                add('skeletal', 'Cranium (Brow ridge)', cyl(.032, .032, .36), 0, 3.48, .27, 0, 0, Math.PI / 2, 1, 1, .75);
+                
+                // Deep Orbital Sockets (Left & Right Eye Cavities)
+                both((s, n) => {
+                    add('skeletal', 'Orbit (' + n + ')', new G.TorusGeometry(.072, .022, 10, 24), s * .115, 3.42, .26, 0, 0, 0, 1, 1.15, 1);
+                    add('skeletal', 'Orbit cavity (' + n + ')', sph(.058, 12, 10), s * .115, 3.42, .21, 0, 0, 0, .85, 1, .6);
+                });
+                
+                // Nasal Bone Bridge & Piriform Aperture
+                add('skeletal', 'Nasal bone', new G.BoxGeometry(.046, .11, .05), 0, 3.38, .30, -.25, 0, 0);
+                add('skeletal', 'Nasal cavity aperture', new G.ConeGeometry(.036, .085, 8), 0, 3.26, .27, Math.PI, 0, 0, 1, 1, .7);
+                
+                // Zygomatic Arches (Cheekbones connecting to temporal bone)
+                both((s, n) => {
+                    tube('skeletal', 'Zygomatic arch (' + n + ')', [[s * .16, 3.35, .25], [s * .27, 3.32, .18], [s * .28, 3.32, .03]], .022);
+                });
+                
+                // Maxilla (Upper Jaw) & Upper Dental Arch
+                add('skeletal', 'Maxilla', new G.BoxGeometry(.18, .085, .13), 0, 3.22, .22);
+                add('skeletal', 'Upper dental arch', new G.TorusGeometry(.09, .016, 8, 20, Math.PI), 0, 3.16, .21, Math.PI / 2, 0, Math.PI, 1, 1.1, 1);
+                
+                // Mandible (Lower Jaw with Chin, Angle, Ramus & Condyles)
+                add('skeletal', 'Mandible (Chin)', sph(.06, 12, 10), 0, 3.06, .26, 0, 0, 0, 1.2, .8, 1);
+                both((s, n) => {
+                    tube('skeletal', 'Mandible (' + n + ')', [[0, 3.06, .26], [s * .11, 3.07, .22], [s * .21, 3.12, .09], [s * .23, 3.26, -.01]], .025);
+                    add('skeletal', 'Mandible condyle (' + n + ')', sph(.032, 10, 8), s * .23, 3.27, -.01);
+                });
+                add('skeletal', 'Lower dental arch', new G.TorusGeometry(.082, .015, 8, 20, Math.PI), 0, 3.13, .21, Math.PI / 2, 0, Math.PI, 1, 1.1, 1);
+
+                // =========================================================================
+                // 2. ANATOMICAL VERTEBRAL COLUMN (CERVICAL, THORACIC, LUMBAR SPINAL CURVES)
+                // =========================================================================
+                // Cervical Spine (C1-C7 Neck with forward lordosis curve)
+                for (let c = 0; c < 7; c++) {
+                    const t = c / 6;
+                    const y = 3.10 - c * .048;
+                    const z = -.01 + Math.sin(t * Math.PI) * .035;
+                    const r = .072 + c * .003;
+                    add('skeletal', 'Vertebra C' + (c + 1) + (c === 0 ? ' (Atlas)' : (c === 1 ? ' (Axis)' : '')), cyl(r, r, .036), 0, y, z);
+                    if (c < 6) add('skeletal', 'Vertebra disc C' + (c + 1), cyl(r * 1.05, r * 1.05, .012), 0, y - .024, z);
+                    add('skeletal', 'Vertebra spinous process', new G.BoxGeometry(.022, .026, .05 + (c === 6 ? .04 : 0)), 0, y - .006, z - .05 - (c === 6 ? .02 : 0), -.3, 0, 0);
+                    both((s, n) => add('skeletal', 'Vertebra transverse process', cyl(.015, .015, .06), s * (r + .03), y, z, 0, 0, Math.PI / 2));
+                }
+                
+                // Thoracic Spine (T1-T12 Mid-back with backward kyphosis curve & rib facets)
+                for (let t = 0; t < 12; t++) {
+                    const frac = t / 11;
+                    const y = 2.72 - t * .102;
+                    const z = -.01 - Math.sin(frac * Math.PI) * .075;
+                    const r = .094 + t * .005;
+                    add('skeletal', 'Vertebra T' + (t + 1), cyl(r, r, .068), 0, y, z);
+                    if (t < 11) add('skeletal', 'Vertebra disc T' + (t + 1), cyl(r * 1.04, r * 1.04, .018), 0, y - .043, z);
+                    add('skeletal', 'Vertebra spinous process', new G.BoxGeometry(.025, .032, .085), 0, y - .02, z - .07, -.45, 0, 0);
+                    both((s, n) => add('skeletal', 'Vertebra transverse process', cyl(.018, .018, .09), s * (r + .045), y, z - .02, 0, 0, Math.PI / 2));
+                }
+                
+                // Lumbar Spine (L1-L5 Lower back with sturdy lordosis curve)
+                for (let l = 0; l < 5; l++) {
+                    const frac = l / 4;
+                    const y = 1.44 - l * .115;
+                    const z = -.01 + Math.sin(frac * Math.PI) * .045;
+                    const r = .155 + l * .009;
+                    add('skeletal', 'Vertebra L' + (l + 1), cyl(r, r, .085), 0, y, z);
+                    if (l < 4) add('skeletal', 'Vertebra disc L' + (l + 1), cyl(r * 1.04, r * 1.04, .024), 0, y - .054, z);
+                    add('skeletal', 'Vertebra spinous process', new G.BoxGeometry(.032, .05, .09), 0, y, z - .09, -.15, 0, 0);
+                    both((s, n) => add('skeletal', 'Vertebra transverse process', new G.BoxGeometry(.10, .032, .035), s * (r + .05), y, z));
+                }
+
+                // =========================================================================
+                // 3. ANATOMICAL THORACIC CAGE (12 PAIRS OF 3D RIBS & STERNUM)
+                // =========================================================================
+                // Sternum (Manubrium, Gladiolus Body & Xiphoid Process)
+                add('skeletal', 'Sternum (Manubrium)', new G.BoxGeometry(.17, .15, .04), 0, 2.61, .28, -.1, 0, 0);
+                add('skeletal', 'Sternum (Body)', new G.BoxGeometry(.12, .50, .036), 0, 2.30, .32, -.04, 0, 0);
+                add('skeletal', 'Sternum (Xiphoid)', new G.ConeGeometry(.03, .095, 6), 0, 2.01, .31, Math.PI, 0, 0);
+
+                // Rib Pair 1 (High, broad collar ring)
+                both((s, n) => {
+                    tube('skeletal', 'Rib pair 1 (' + n + ')', [
+                        [0, 2.72, -.03],
+                        [s * .19, 2.70, .05],
+                        [s * .14, 2.66, .22],
+                        [s * .07, 2.64, .27]
+                    ], .022);
+                });
+
+                // Rib Pairs 2 to 7 (True Ribs attaching to sternum)
+                const trueRibParams = [
+                    { yV: 2.62, yS: 2.52, w: .32, depth: .29 },
+                    { yV: 2.52, yS: 2.42, w: .37, depth: .31 },
+                    { yV: 2.42, yS: 2.32, w: .40, depth: .32 },
+                    { yV: 2.32, yS: 2.22, w: .42, depth: .32 },
+                    { yV: 2.22, yS: 2.12, w: .41, depth: .31 },
+                    { yV: 2.12, yS: 2.03, w: .39, depth: .30 }
+                ];
+                trueRibParams.forEach((rp, idx) => {
+                    const rNum = idx + 2;
+                    const zV = -.01 - Math.sin((rNum - 1) / 11 * Math.PI) * .075;
+                    both((s, n) => {
+                        tube('skeletal', 'Rib pair ' + rNum + ' (' + n + ')', [
+                            [s * .05, rp.yV, zV],
+                            [s * (rp.w * .65), rp.yV - .03, zV - .04],
+                            [s * rp.w, rp.yV - .10, .08],
+                            [s * (rp.w * .68), rp.yS - .02, rp.depth],
+                            [s * .06, rp.yS, rp.depth + .01]
+                        ], .02);
+                    });
+                });
+
+                // Rib Pairs 8, 9, 10 (False Ribs with costal cartilage margin)
+                const falseRibParams = [
+                    { yV: 2.02, yM: 1.96, w: .38 },
+                    { yV: 1.92, yM: 1.90, w: .36 },
+                    { yV: 1.82, yM: 1.85, w: .33 }
+                ];
+                falseRibParams.forEach((rp, idx) => {
+                    const rNum = idx + 8;
+                    const zV = -.01 - Math.sin((rNum - 1) / 11 * Math.PI) * .075;
+                    both((s, n) => {
+                        tube('skeletal', 'Rib pair ' + rNum + ' (' + n + ')', [
+                            [s * .05, rp.yV, zV],
+                            [s * (rp.w * .68), rp.yV - .04, zV - .03],
+                            [s * rp.w, rp.yV - .12, .07],
+                            [s * (rp.w * .55), rp.yM - .06, .26],
+                            [s * .09, rp.yM, .29]
+                        ], .018);
+                    });
+                });
+
+                // Rib Pairs 11 and 12 (Floating Ribs)
+                both((s, n) => {
+                    tube('skeletal', 'Rib pair 11 (' + n + ')', [
+                        [s * .06, 1.72, -.04],
+                        [s * .24, 1.68, -.02],
+                        [s * .32, 1.64, .08]
+                    ], .018);
+                    tube('skeletal', 'Rib pair 12 (' + n + ')', [
+                        [s * .06, 1.62, -.03],
+                        [s * .21, 1.58, -.01],
+                        [s * .27, 1.54, .06]
+                    ], .017);
+                });
+
+                // =========================================================================
+                // 4. SHOULDER GIRDLE & UPPER LIMBS (ARMS, FOREARMS, WRISTS & HANDS)
+                // =========================================================================
+                both((s, n) => {
+                    // Clavicle (Collarbone - Real Sigmoidal S-Shape)
+                    tube('skeletal', 'Clavicle (' + n + ')', [
+                        [s * .08, 2.65, .27],
+                        [s * .22, 2.67, .25],
+                        [s * .38, 2.65, .17],
+                        [s * .52, 2.62, .05]
+                    ], .025);
+
+                    // Scapula (Shoulder blade with Spine, Acromion & Coracoid)
+                    add('skeletal', 'Scapula (' + n + ')', new G.BoxGeometry(.25, .36, .026), s * .44, 2.42, -.24, .08, s * -.12, s * -.08);
+                    tube('skeletal', 'Scapula spine & acromion (' + n + ')', [
+                        [s * .34, 2.52, -.24],
+                        [s * .46, 2.54, -.22],
+                        [s * .53, 2.58, -.04],
+                        [s * .52, 2.61, .06]
+                    ], .022);
+                    tube('skeletal', 'Scapula coracoid (' + n + ')', [
+                        [s * .46, 2.56, -.10],
+                        [s * .48, 2.58, .04],
+                        [s * .44, 2.54, .10]
+                    ], .016);
+
+                    // Humerus (Arm bone with Head, Tubercles, Shaft & Condyles)
+                    add('skeletal', 'Humerus head (' + n + ')', sph(.075, 14, 12), s * .55, 2.44, 0);
+                    add('skeletal', 'Humerus tubercle (' + n + ')', sph(.045, 10, 8), s * .61, 2.44, 0);
+                    add('skeletal', 'Humerus (' + n + ')', cyl(.05, .042, .88), s * .60, 1.94, .02, 0, 0, s * -.06);
+                    add('skeletal', 'Humerus epicondyles (' + n + ')', new G.BoxGeometry(.12, .06, .06), s * .63, 1.48, .02, 0, 0, s * -.06);
+
+                    // Ulna (Medial Forearm with Olecranon elbow process)
+                    add('skeletal', 'Ulna olecranon (' + n + ')', sph(.052, 12, 10), s * .64, 1.48, -.04);
+                    add('skeletal', 'Ulna (' + n + ')', cyl(.038, .024, .82), s * .66, 1.04, -.01, 0, 0, s * -.05);
+                    add('skeletal', 'Ulna styloid (' + n + ')', sph(.022, 8, 8), s * .70, .61, .01);
+
+                    // Radius (Lateral Forearm with Radial Head & Styloid)
+                    add('skeletal', 'Radius head (' + n + ')', cyl(.034, .034, .04), s * .69, 1.45, .02);
+                    add('skeletal', 'Radius (' + n + ')', cyl(.032, .042, .80), s * .73, 1.03, .03, 0, 0, s * -.07);
+                    add('skeletal', 'Radius styloid (' + n + ')', sph(.028, 8, 8), s * .77, .61, .04);
+
+                    // Carpal Wrist Bones
+                    add('skeletal', 'Carpal bones (' + n + ')', new G.BoxGeometry(.11, .06, .05), s * .74, .56, .03, 0, 0, s * -.08);
+
+                    // 5 Metacarpals (Palm Rays)
+                    tube('skeletal', 'Metacarpal 1 / Thumb (' + n + ')', [
+                        [s * .71, .54, .04],
+                        [s * .77, .48, .09],
+                        [s * .82, .44, .12]
+                    ], .015);
+                    for (let f = 0; f < 4; f++) {
+                        const fx = s * (.72 + f * .022), fy = .53 - f * .006, fz = .03;
+                        tube('skeletal', 'Metacarpal ' + (f + 2) + ' (' + n + ')', [
+                            [fx, fy, fz],
+                            [fx + s * .015, .41, fz + .01]
+                        ], .014);
+                    }
+
+                    // Articulated Phalanges (Fingers)
+                    tube('skeletal', 'Phalanges - Thumb (' + n + ')', [
+                        [s * .82, .44, .12],
+                        [s * .86, .39, .14],
+                        [s * .89, .35, .15]
+                    ], .013);
+                    const fLengths = [.11, .13, .12, .09];
+                    for (let f = 0; f < 4; f++) {
+                        const kx = s * (.735 + f * .022);
+                        const l = fLengths[f];
+                        tube('skeletal', 'Phalanges (' + n + ')', [
+                            [kx + s * .015, .41, .04],
+                            [kx + s * .02, .41 - l * .5, .05],
+                            [kx + s * .025, .41 - l, .05]
+                        ], .012);
+                    }
+                });
+
+                // =========================================================================
+                // 5. PELVIS, SACRUM & COCCYX
+                // =========================================================================
+                // Sacrum (Triangular concave bone wedge between ilia)
+                add('skeletal', 'Sacrum', new G.CylinderGeometry(.18, .07, .38, 12), 0, .66, -.07, .25, 0, 0, 1.2, 1, .6);
+                add('skeletal', 'Coccyx', new G.ConeGeometry(.04, .12, 8), 0, .42, -.13, Math.PI - .3, 0, 0);
+
+                both((s, n) => {
+                    // Ilium (Flaring wings & Iliac crest)
+                    tube('skeletal', 'Pelvic girdle - Iliac crest (' + n + ')', [
+                        [s * .12, .80, -.06],
+                        [s * .26, .84, -.02],
+                        [s * .36, .80, .08],
+                        [s * .34, .64, .16]
+                    ], .032);
+                    add('skeletal', 'Pelvic girdle - Ilium (' + n + ')', new G.BoxGeometry(.22, .26, .03), s * .25, .68, .04, .1, s * -.28, s * -.15);
+
+                    // Acetabulum (Hip Joint Socket)
+                    add('skeletal', 'Pelvic girdle - Acetabulum (' + n + ')', sph(.075, 12, 10), s * .24, .45, .02, 0, 0, 0, 1, 1, .75);
+
+                    // Pubis & Pubic Symphysis
+                    tube('skeletal', 'Pelvic girdle - Pubis (' + n + ')', [
+                        [s * .22, .45, .04],
+                        [s * .14, .38, .14],
+                        [0, .34, .18]
+                    ], .026);
+
+                    // Ischium & Ischial Tuberosity (Sitting Bone)
+                    tube('skeletal', 'Pelvic girdle - Ischium (' + n + ')', [
+                        [s * .22, .44, -.02],
+                        [s * .20, .30, -.08],
+                        [s * .12, .24, -.07],
+                        [0, .32, .16]
+                    ], .028);
+                });
+
+                // =========================================================================
+                // 6. LOWER LIMBS (FEMUR, PATELLA, TIBIA, FIBULA & FEET)
+                // =========================================================================
+                both((s, n) => {
+                    // Femur (Thigh bone with Head, Neck, Trochanters, Shaft & Condyles)
+                    add('skeletal', 'Femur head (' + n + ')', sph(.072, 14, 12), s * .18, .44, .02);
+                    tube('skeletal', 'Femur neck (' + n + ')', [
+                        [s * .18, .44, .02],
+                        [s * .27, .39, .01]
+                    ], .036);
+                    add('skeletal', 'Femur trochanter (' + n + ')', sph(.052, 10, 8), s * .30, .39, 0);
+                    add('skeletal', 'Femur (' + n + ')', cyl(.062, .052, 1.24), s * .26, -.28, .04, .05, 0, s * .04);
+                    add('skeletal', 'Femur medial condyle (' + n + ')', sph(.058, 10, 8), s * .21, -.92, .03);
+                    add('skeletal', 'Femur lateral condyle (' + n + ')', sph(.058, 10, 8), s * .29, -.92, .03);
+
+                    // Patella (Kneecap in patellofemoral groove)
+                    add('skeletal', 'Patella (' + n + ')', sph(.065, 12, 10), s * .25, -1.03, .12, .1, 0, 0, 1, 1.25, .6);
+
+                    // Tibia (Medial Shin Bone with Plateau, Tuberosity & Malleolus)
+                    add('skeletal', 'Tibia plateau (' + n + ')', cyl(.09, .068, .12), s * .25, -1.05, .03);
+                    add('skeletal', 'Tibia tuberosity (' + n + ')', sph(.035, 8, 8), s * .25, -1.13, .10);
+                    add('skeletal', 'Tibia & fibula (' + n + ')', cyl(.058, .044, 1.12), s * .24, -1.66, .03, -.02, 0, s * -.02);
+                    add('skeletal', 'Tibia medial malleolus (' + n + ')', sph(.038, 8, 8), s * .20, -2.23, .04);
+
+                    // Fibula (Lateral Slender Calf Bone with Head & Lateral Malleolus)
+                    add('skeletal', 'Fibula head (' + n + ')', sph(.032, 8, 8), s * .33, -1.12, -.01);
+                    add('skeletal', 'Fibula (' + n + ')', cyl(.022, .020, 1.08), s * .33, -1.68, 0);
+                    add('skeletal', 'Fibula lateral malleolus (' + n + ')', sph(.036, 8, 8), s * .33, -2.26, .02);
+
+                    // Calcaneus (Heel Bone projecting posteriorly)
+                    add('skeletal', 'Calcaneus heel (' + n + ')', new G.BoxGeometry(.09, .11, .22), s * .25, -2.31, -.08, -.15, 0, 0);
+                    // Talus (Ankle Bone)
+                    add('skeletal', 'Talus (' + n + ')', sph(.052, 10, 8), s * .25, -2.24, .02);
+                    // Tarsal Midfoot Arch
+                    add('skeletal', 'Tarsal bones (' + n + ')', new G.BoxGeometry(.13, .07, .14), s * .25, -2.30, .09);
+
+                    // 5 Metatarsals (Instep rays)
+                    for (let t = 0; t < 5; t++) {
+                        const tx = s * (.20 + t * .024), tz1 = .14, tz2 = .24;
+                        tube('skeletal', 'Metatarsal ' + (t + 1) + ' (' + n + ')', [
+                            [tx, -2.31, tz1],
+                            [tx + s * (t === 0 ? -.01 : .005), -2.35, tz2]
+                        ], .015);
+                    }
+
+                    // Articulated Toes
+                    tube('skeletal', 'Phalanges - Big toe (' + n + ')', [
+                        [s * .19, -2.35, .24],
+                        [s * .18, -2.36, .31]
+                    ], .018);
+                    for (let t = 1; t < 5; t++) {
+                        const tx = s * (.19 + t * .024);
+                        tube('skeletal', 'Phalanges - Toe (' + n + ')', [
+                            [tx, -2.35, .24],
+                            [tx + s * .004, -2.36, .29]
+                        ], .013);
+                    }
                 });
                 both((s, n) => {
                     add('muscular', 'Pectoralis (' + n + ')', sph(.2), s * .2, 2.4, .2, 0, 0, 0, 1.3, 1, .5);
@@ -4017,7 +4333,11 @@
             }
 
             function info(k, part) {
-                const s = sys[k], names = [...new Set(meshes.filter(m => m.userData.k === k && (!m.userData.sex || m.userData.sex === curSex)).map(m => m.userData.name.replace(/\s*\((Left|Right)\)/, '').replace(/ \d+$/, '')))].filter(n => !/^(Vertebra|Rib pair|Lymph node group)/.test(n));
+                const s = sys[k];
+                let names = [...new Set(meshes.filter(m => m.userData.k === k && (!m.userData.sex || m.userData.sex === curSex)).map(m => m.userData.name.replace(/\s*\((Left|Right)\)/, '').replace(/ \d+$/, '')))].filter(n => !/^(Vertebra|Rib pair|Lymph node group)/.test(n));
+                if (k === 'skeletal') {
+                    names = ['Cranium', 'Orbit', 'Zygomatic arch', 'Nasal bone', 'Mandible', 'Sternum', 'Clavicle', 'Scapula', 'Humerus', 'Radius', 'Ulna', 'Carpal bones', 'Metacarpal', 'Phalanges', 'Pelvic girdle', 'Sacrum', 'Coccyx', 'Femur', 'Patella', 'Tibia & fibula', 'Fibula', 'Calcaneus heel', 'Talus', 'Tarsal bones'];
+                }
                 const hex = '#' + s.c.toString(16).padStart(6, '0'), link = 'https://www.innerbody.com/' + URL[s.u];
                 const flaggedInSys = names.filter(n => organFlags.has(n));
                 const alertDetails = flaggedInSys.map(n => {
@@ -4071,9 +4391,10 @@
                 cam = new G.PerspectiveCamera(45, host.clientWidth / host.clientHeight, .1, 100); cam.position.set(0, 1.4, 6.5);
                 ren = new G.WebGLRenderer({ antialias: true }); ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.setSize(host.clientWidth, host.clientHeight); c.appendChild(ren.domElement);
                 ctl = new G.OrbitControls(cam, ren.domElement); ctl.enableDamping = true; ctl.target.set(0, 1, 0); ctl.minDistance = 1; ctl.maxDistance = 12; ctl.autoRotateSpeed = 1.5;
-                scene.add(new G.AmbientLight(0xF2F6FF, .7));
-                const k = new G.DirectionalLight(0xF2F6FF, 1.2); k.position.set(5, 8, 5); scene.add(k);
+                scene.add(new G.AmbientLight(0xF2F6FF, .75));
+                const k = new G.DirectionalLight(0xF2F6FF, 1.25); k.position.set(5, 8, 5); scene.add(k);
                 const r = new G.DirectionalLight(0xFFFFFF, .7); r.position.set(-5, 2, -5); scene.add(r);
+                const rimLight = new G.DirectionalLight(0x7CC4FF, .55); rimLight.position.set(0, -2, -6); scene.add(rimLight);
                 const g = new G.GridHelper(20, 40, 0xFFFFFF, 0x16327A); g.position.y = -2.4; g.material.transparent = true; g.material.opacity = .2; scene.add(g);
                 scene.add(root); build(); ui(); pick('skeletal');
                 ren.domElement.addEventListener('mousemove', e => {
