@@ -247,6 +247,60 @@
             }
         }
 
+        /* Gravity Stickman Animations */
+        .grav-stickman {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+        }
+
+        @keyframes stickFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-16px);
+            }
+        }
+
+        @keyframes stickHop {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        @keyframes stickEarth {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        @keyframes stickHeavy {
+
+            0%,
+            100% {
+                transform: translateY(1px) scaleY(0.92);
+            }
+
+            50% {
+                transform: translateY(3px) scaleY(0.84);
+            }
+        }
+
         .rp {
             position: absolute;
             left: 23%;
@@ -3000,6 +3054,19 @@
                         opacity="0" pointer-events="none" />
                     <circle id="earth" cx="90" cy="300" r="36" fill="url(#eg)" tabindex="0" role="button"
                         aria-label="Earth: show or hide the destination panel" aria-expanded="true" />
+                    <!-- Earth 1.00g Stickman -->
+                    <g class="grav-stickman" style="animation: stickEarth 2.2s ease-in-out infinite"
+                        pointer-events="none">
+                        <text x="90" y="218" text-anchor="middle" fill="#7cc4ff" font-size="11" font-weight="700"
+                            font-family="JetBrains Mono, monospace">1.00 g</text>
+                        <circle cx="90" cy="230" r="5" fill="none" stroke="#eef1f7" stroke-width="2.2" />
+                        <line x1="90" y1="235" x2="90" y2="250" stroke="#eef1f7" stroke-width="2.2"
+                            stroke-linecap="round" />
+                        <path d="M81 242 L90 237 L99 242" fill="none" stroke="#eef1f7" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M83 263 L90 250 L97 263" fill="none" stroke="#eef1f7" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
                     <text x="90" y="354" text-anchor="middle" fill="#9aa5bd" font-size="15"
                         font-family="Figtree, Helvetica, Arial, sans-serif" pointer-events="none">Earth</text>
                     <g id="tgt"></g>
@@ -3693,8 +3760,13 @@
                             <div id="inv-vitals-recs" style="display:flex; flex-direction:column; gap:14px"></div>
 
                             <div class="a-box" style="margin-top:18px; padding:18px; border-radius:14px">
-                                <b style="font-size:20px; text-transform:none; color:#fff; margin-bottom:10px">Recent
-                                    Checkout Log ("Who used what and when"):</b>
+                                <div class="row" style="margin-bottom:10px">
+                                    <b style="font-size:20px; text-transform:none; color:#fff; margin:0">Recent Checkout
+                                        Log ("Who used what and when"):</b>
+                                    <button type="button" onclick="clearCheckoutLogs()"
+                                        style="font-size:15px; padding:6px 14px; border-color:rgba(255,107,107,0.55); color:#ff8080">Clear
+                                        Checkout Log</button>
+                                </div>
 
                                 <!-- Interactive Log Entry Form with Date Input -->
                                 <div
@@ -4990,9 +5062,33 @@
         function renderCheckoutLogs() {
             const box = $('inv-checkout-list');
             if (!box) return;
-            box.innerHTML = CHECKOUT_LOGS.map(l =>
-                `<div style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.12); font-size:16.5px">• <b style="color:#fff">${l.date} ${l.time} MET:</b> <span style="color:var(--ink); font-weight:600">${l.crew}</span> checked out <b style="color:#fff">${l.qty}x ${l.item}</b> (${l.loc}) — <i>${l.reason}</i></div>`
+            if (!CHECKOUT_LOGS.length) {
+                box.innerHTML = `<div style="padding:12px 0; color:var(--dim); font-size:16px; font-style:italic">No checkout logs recorded. Use the form above or dispense a recommended dose to log an entry.</div>`;
+                return;
+            }
+            box.innerHTML = CHECKOUT_LOGS.map((l, idx) =>
+                `<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.12); font-size:16.5px">
+                    <div>• <b style="color:#fff">${l.date} ${l.time} MET:</b> <span style="color:var(--ink); font-weight:600">${l.crew}</span> checked out <b style="color:#fff">${l.qty}x ${l.item}</b> (${l.loc}) — <i>${l.reason}</i></div>
+                    <button type="button" onclick="removeCheckoutLogEntry(${idx})" title="Remove this log entry" style="padding:2px 9px; font-size:13px; border-color:rgba(255,255,255,0.2); color:var(--dim); flex-shrink:0">✕</button>
+                </div>`
             ).join('');
+        }
+
+        function clearCheckoutLogs() {
+            if (!CHECKOUT_LOGS.length) {
+                showToast('Checkout log is already empty.');
+                return;
+            }
+            CHECKOUT_LOGS.length = 0;
+            renderCheckoutLogs();
+            showToast('Cleared all entries from Recent Checkout Log.');
+        }
+
+        function removeCheckoutLogEntry(idx) {
+            if (idx < 0 || idx >= CHECKOUT_LOGS.length) return;
+            const removed = CHECKOUT_LOGS.splice(idx, 1)[0];
+            renderCheckoutLogs();
+            showToast(`Removed log entry: ${removed.item}`);
         }
 
         function addCheckoutLogEntry() {
@@ -7030,17 +7126,49 @@
         (function () {
             var $ = function (i) { return document.getElementById(i) };
             var P = [
-                { k: 'moon', n: 'Moon', the: 'the Moon', c1: '#e6e1d3', c2: '#8d887a', d: 'M110 290 C 300 20, 640 20, 880 210', tx: 900, ty: 200, r: 16, dist: 384400, hours: 96, nearT: '384,400 km', tT: '4 days (Apollo)', handle: 'At 1/6 g, the human body adapts rapidly with bouncy locomotion and reduced cardiovascular workload, though vestibular recalibration takes 24–48 hours.', effects: 'Cephalad fluid shift, mild neuro-vestibular motion sickness, ~1% monthly bone mineral loss, and pulmonary/ocular irritation from jagged electrostatic silicate regolith dust.' },
-                { k: 'mercury', n: 'Mercury', c1: '#c9c3ba', c2: '#6b655e', d: 'M112 288 C 230 60, 470 250, 848 96', tx: 860, ty: 90, r: 10, dist: 77300000, hours: 146 * 24, nearT: '77 million km', tT: '≈ 5 months (Mariner 10)', handle: 'Requires 5 months in 0 g followed by 0.38 g surface gravity. The body relies entirely on active thermal loops and heavy radiation shielding to survive intense solar proximity.', effects: 'Acute solar particle radiation risk, severe thermal stress (+430°C days / -180°C nights), retinal phototoxicity from 7x solar irradiance, and 5–7% bone demineralization during transit.' },
-                { k: 'venus', n: 'Venus', c1: '#f6dfa8', c2: '#b7873e', d: 'M122 284 C 340 150, 620 160, 856 250', tx: 880, ty: 250, r: 22, dist: 38000000, hours: 109 * 24, nearT: '38 million km', tT: '≈ 3.5 months (Mariner 2)', handle: 'Gravity is 0.90 g (nearly Earth-normal, preventing bone loss at cloud-top habitats), but the surface is unsurvivable without rigid high-pressure bathysphere hulls.', effects: 'At the surface: instant barotrauma (92 bar crushing pressure) and hyperthermia (465°C). In cloud habitats: sulfuric acid aerosol corrosion risk and circadian disruption from 243-Earth-day rotation.' },
-                { k: 'mars', n: 'Mars', c1: '#ee8f66', c2: '#8f3a1f', d: 'M114 286 C 330 10, 700 60, 880 176', tx: 900, ty: 170, r: 18, dist: 54600000, hours: 210 * 24, nearT: '55 million km', tT: '≈ 7 months', handle: 'After 7 months of 0 g deconditioning, landing in 0.38 g triggers orthostatic intolerance and balance deficits; autonomous medical care is mandatory due to 20-minute comms delay.', effects: 'SANS optic disc edema, ~10% transit bone loss, quadriceps/calf atrophy, thyroid/endocrine disruption from perchlorate-laden dust, and cumulative galactic cosmic ray DNA damage (~300+ mSv).' },
-                { k: 'jupiter', n: 'Jupiter', c1: '#e3c49a', c2: '#a8764a', d: 'M112 288 C 190 70, 400 30, 540 190 S 690 250, 812 200', tx: 860, ty: 190, r: 46, dist: 588000000, hours: 1826 * 24, nearT: '588 million km', tT: '≈ 5 years (Juno)', handle: 'A 5-year deep-space voyage pushes human physiology to its limits; approaching Jupiter exposes the body to 2.53 g gravity and lethal magnetospheric radiation belts.', effects: 'Under 2.53 g: blood pools in lower extremities causing grey-out/syncope, spinal disc compression, and labored breathing. Extreme ionizing radiation causes acute hematopoietic and GI syndrome without meter-thick shielding.' },
-                { k: 'saturn', n: 'Saturn', c1: '#ecd9a6', c2: '#b39a62', d: 'M112 290 C 260 90, 380 40, 560 120 S 700 260, 778 214', tx: 850, ty: 210, r: 34, dist: 1200000000, hours: 2440 * 24, nearT: '1.2 billion km', tT: '≈ 6.7 years (Cassini)', handle: 'Nearly 7 years of microgravity requires artificial-gravity centrifugation or rigorous daily ARED + LBNP protocols to keep the heart and skeleton functional.', effects: 'Severe skeletal fragility (>35% bone loss if unmitigated), cardiac myocardial shrinkage, immune T-cell suppression, kidney stone formation from hypercalciuria, and deep-space isolation fatigue (80-min comms delay).' },
-                { k: 'uranus', n: 'Uranus', c1: '#b9eef0', c2: '#4e9aa8', d: 'M112 288 C 150 90, 380 200, 520 110 S 760 20, 852 118', tx: 880, ty: 120, r: 26, dist: 2580000000, hours: 3070 * 24, nearT: '2.6 billion km', tT: '≈ 8.4 years (Voyager 2)', handle: 'Cloud-top gravity is 0.89 g (comfortable for human standing), but an 8.4-year transit in dim outer-solar-system light severely challenges neuro-psychological resilience.', effects: 'Chronic circadian desynchronosis and seasonal affective mood decline, neuro-cognitive slowing from multi-year GCR heavy-ion hits, cryogenic cold hazards (-224°C), and severe sensorimotor deconditioning.' },
-                { k: 'neptune', n: 'Neptune', c1: '#6f8cf5', c2: '#1e2f94', d: 'M112 296 C 120 120, 300 60, 440 190 S 600 240, 700 215 S 830 230, 864 232', tx: 890, ty: 230, r: 26, dist: 4300000000, hours: 4380 * 24, nearT: '4.3 billion km', tT: '≈ 12 years (Voyager 2)', handle: 'A 12-year transit with a 4-hour one-way Earth signal delay requires complete medical autonomy; 1.14 g gravity at Neptune feels 14% heavier than Earth after a decade in 0 g.', effects: 'High risk of bone fractures upon re-loading at 1.14 g, permanent visual acuity shifts from chronic SANS, cardiovascular stiffening, gut microbiome depletion, and extreme confinement stress.' }
+                { k: 'moon', n: 'Moon', the: 'the Moon', g: '0.16 g', gMode: 'float', c1: '#e6e1d3', c2: '#8d887a', d: 'M110 290 C 300 20, 640 20, 880 210', tx: 900, ty: 200, r: 16, dist: 384400, hours: 96, nearT: '384,400 km', tT: '4 days (Apollo)', handle: 'At 1/6 g, the human body adapts rapidly with bouncy locomotion and reduced cardiovascular workload, though vestibular recalibration takes 24–48 hours.', effects: 'Cephalad fluid shift, mild neuro-vestibular motion sickness, ~1% monthly bone mineral loss, and pulmonary/ocular irritation from jagged electrostatic silicate regolith dust.', bones: 'In 0.16 g, mechanical loading on the femur, tibia, and lumbar spine drops by 84%. Osteoclasts resorb bone faster than osteoblasts build it, causing ~0.8–1.2% bone mineral density (BMD) loss per month and elevated urinary calcium.' },
+                { k: 'mercury', n: 'Mercury', g: '0.38 g', gMode: 'hop', c1: '#c9c3ba', c2: '#6b655e', d: 'M112 288 C 230 60, 470 250, 848 96', tx: 860, ty: 90, r: 10, dist: 77300000, hours: 146 * 24, nearT: '77 million km', tT: '≈ 5 months (Mariner 10)', handle: 'Requires 5 months in 0 g followed by 0.38 g surface gravity. The body relies entirely on active thermal loops and heavy radiation shielding to survive intense solar proximity.', effects: 'Acute solar particle radiation risk, severe thermal stress (+430°C days / -180°C nights), retinal phototoxicity from 7x solar irradiance, and 5–7% bone demineralization during transit.', bones: 'During the 5-month 0 g transit, astronauts lose 5–7% trabecular bone mass. Stepping onto Mercury’s 0.38 g surface provides partial axial loading but still requires ARED resistive exercise to prevent hip and vertebral micro-fractures.' },
+                { k: 'venus', n: 'Venus', g: '0.90 g', gMode: 'earth', c1: '#f6dfa8', c2: '#b7873e', d: 'M122 284 C 340 150, 620 160, 856 250', tx: 880, ty: 250, r: 22, dist: 38000000, hours: 109 * 24, nearT: '38 million km', tT: '≈ 3.5 months (Mariner 2)', handle: 'Gravity is 0.90 g (nearly Earth-normal, preventing bone loss at cloud-top habitats), but the surface is unsurvivable without rigid high-pressure bathysphere hulls.', effects: 'At the surface: instant barotrauma (92 bar crushing pressure) and hyperthermia (465°C). In cloud habitats: sulfuric acid aerosol corrosion risk and circadian disruption from 243-Earth-day rotation.', bones: 'After ~3.5 months of 0 g bone demineralization (~4% loss), Venus’s 0.90 g gravity restores near-Earth piezoelectrical stress on bones, halting further osteopenia and stimulating osteoblast bone remodeling.' },
+                { k: 'mars', n: 'Mars', g: '0.38 g', gMode: 'hop', c1: '#ee8f66', c2: '#8f3a1f', d: 'M114 286 C 330 10, 700 60, 880 176', tx: 900, ty: 170, r: 18, dist: 54600000, hours: 210 * 24, nearT: '55 million km', tT: '≈ 7 months', handle: 'After 7 months of 0 g deconditioning, landing in 0.38 g triggers orthostatic intolerance and balance deficits; autonomous medical care is mandatory due to 20-minute comms delay.', effects: 'SANS optic disc edema, ~10% transit bone loss, quadriceps/calf atrophy, thyroid/endocrine disruption from perchlorate-laden dust, and cumulative galactic cosmic ray DNA damage (~300+ mSv).', bones: 'A 7-month 0 g transit thins the femoral neck and lumbar spine by ~8–11%. Sudden transition to 0.38 g places shear stress on weakened cortical bone during EVA walks, while partial gravity alone is insufficient to fully rebuild lost bone without heavy resistance training.' },
+                { k: 'jupiter', n: 'Jupiter', g: '2.53 g', gMode: 'heavy', c1: '#e3c49a', c2: '#a8764a', d: 'M112 288 C 190 70, 400 30, 540 190 S 690 250, 812 200', tx: 860, ty: 190, r: 46, dist: 588000000, hours: 1826 * 24, nearT: '588 million km', tT: '≈ 5 years (Juno)', handle: 'A 5-year deep-space voyage pushes human physiology to its limits; approaching Jupiter exposes the body to 2.53 g gravity and lethal magnetospheric radiation belts.', effects: 'Under 2.53 g: blood pools in lower extremities causing grey-out/syncope, spinal disc compression, and labored breathing. Extreme ionizing radiation causes acute hematopoietic and GI syndrome without meter-thick shielding.', bones: ' severe danger: 5 years in 0 g causes severe spaceflight osteoporosis (>25% BMD loss), followed by crushing 2.53 g hypergravity (2.5x body weight). Intervertebral discs compress, and demineralized femurs, pelvis, and vertebrae face extreme risk of spontaneous compression fractures.' },
+                { k: 'saturn', n: 'Saturn', g: '1.06 g', gMode: 'earth', c1: '#ecd9a6', c2: '#b39a62', d: 'M112 290 C 260 90, 380 40, 560 120 S 700 260, 778 214', tx: 850, ty: 210, r: 34, dist: 1200000000, hours: 2440 * 24, nearT: '1.2 billion km', tT: '≈ 6.7 years (Cassini)', handle: 'Nearly 7 years of microgravity requires artificial-gravity centrifugation or rigorous daily ARED + LBNP protocols to keep the heart and skeleton functional.', effects: 'Severe skeletal fragility (>35% bone loss if unmitigated), cardiac myocardial shrinkage, immune T-cell suppression, kidney stone formation from hypercalciuria, and deep-space isolation fatigue (80-min comms delay).', bones: 'Over 6.7 years of 0 g transit, trabecular bone lattice in the pelvis and spine can irreversibly perforate. Re-entering Saturn’s 1.06 g field subjects brittle, calcium-depleted bones to slightly higher-than-Earth loads, risking ankle, tibial, and hip fractures.' },
+                { k: 'uranus', n: 'Uranus', g: '0.89 g', gMode: 'earth', c1: '#b9eef0', c2: '#4e9aa8', d: 'M112 288 C 150 90, 380 200, 520 110 S 760 20, 852 118', tx: 880, ty: 120, r: 26, dist: 2580000000, hours: 3070 * 24, nearT: '2.6 billion km', tT: '≈ 8.4 years (Voyager 2)', handle: 'Cloud-top gravity is 0.89 g (comfortable for human standing), but an 8.4-year transit in dim outer-solar-system light severely challenges neuro-psychological resilience.', effects: 'Chronic circadian desynchronosis and seasonal affective mood decline, neuro-cognitive slowing from multi-year GCR heavy-ion hits, cryogenic cold hazards (-224°C), and severe sensorimotor deconditioning.', bones: 'An 8.4-year 0 g transit without artificial gravity causes profound cortical thinning and marrow adiposity, while cosmic radiation damages osteoprogenitor stem cells. Landing in 0.89 g requires exoskeleton bracing until bone mineralization recovers.' },
+                { k: 'neptune', n: 'Neptune', g: '1.14 g', gMode: 'heavy', c1: '#6f8cf5', c2: '#1e2f94', d: 'M112 296 C 120 120, 300 60, 440 190 S 600 240, 700 215 S 830 230, 864 232', tx: 890, ty: 230, r: 26, dist: 4300000000, hours: 4380 * 24, nearT: '4.3 billion km', tT: '≈ 12 years (Voyager 2)', handle: 'A 12-year transit with a 4-hour one-way Earth signal delay requires complete medical autonomy; 1.14 g gravity at Neptune feels 14% heavier than Earth after a decade in 0 g.', effects: 'High risk of bone fractures upon re-loading at 1.14 g, permanent visual acuity shifts from chronic SANS, cardiovascular stiffening, gut microbiome depletion, and extreme confinement stress.', bones: 'After 12 years of microgravity unloading, transitioning to Neptune’s 1.14 g (+14% heavier than Earth) places severe axial compression on demineralized vertebrae and femoral necks, making bisphosphonate therapy and artificial gravity mandatory.' }
             ];
             var svg = $('routeSvg'), tgt = $('tgt'), scene = $('scene'), rp = $('rp'), earth = $('earth'), chips = $('rpChips'), info = $('rpInfo'), bio = $('rpBio'), head = $('routeH');
             $('pgrads').innerHTML = P.map(function (p) { return '<radialGradient id="pg-' + p.k + '" cx="35%" cy="30%"><stop offset="0" stop-color="' + p.c1 + '"/><stop offset="1" stop-color="' + p.c2 + '"/></radialGradient>' }).join('');
+            function stickmanSvg(p) {
+                var x = p.tx, footY = p.ty - p.r - 3;
+                var anim = p.gMode === 'float' ? 'stickFloat 1.5s ease-in-out infinite' :
+                    (p.gMode === 'hop' ? 'stickHop 1.8s ease-in-out infinite' :
+                        (p.gMode === 'heavy' ? 'stickHeavy 1.2s ease-in-out infinite' : 'stickEarth 2.2s ease-in-out infinite'));
+                var col = p.gMode === 'heavy' ? '#ff6b6b' : (p.gMode === 'float' ? '#7cc4ff' : '#f2b866');
+                var s = '<g class="grav-stickman" style="animation:' + anim + '" pointer-events="none">';
+                if (p.gMode === 'heavy') {
+                    // Crouched / bent-knee posture under heavy gravity + downward gravity arrows
+                    s += '<text x="' + x + '" y="' + (footY - 38) + '" text-anchor="middle" fill="' + col + '" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace">' + p.g + ' ↓↓</text>';
+                    s += '<circle cx="' + x + '" cy="' + (footY - 24) + '" r="5" fill="none" stroke="#eef1f7" stroke-width="2.2"/>';
+                    s += '<path d="M' + x + ' ' + (footY - 19) + ' Q' + (x + 4) + ' ' + (footY - 13) + ' ' + x + ' ' + (footY - 8) + '" fill="none" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round"/>';
+                    s += '<path d="M' + (x - 9) + ' ' + (footY - 9) + ' L' + x + ' ' + (footY - 17) + ' L' + (x + 9) + ' ' + (footY - 9) + '" fill="none" stroke="#eef1f7" stroke-width="2" stroke-linecap="round"/>';
+                    s += '<path d="M' + (x - 8) + ' ' + footY + ' L' + (x - 11) + ' ' + (footY - 5) + ' L' + x + ' ' + (footY - 8) + ' L' + (x + 11) + ' ' + (footY - 5) + ' L' + (x + 8) + ' ' + footY + '" fill="none" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+                } else if (p.gMode === 'float' || p.gMode === 'hop') {
+                    // Floating / arms-up low-gravity posture
+                    s += '<text x="' + x + '" y="' + (footY - 46) + '" text-anchor="middle" fill="' + col + '" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace">' + p.g + ' ↑</text>';
+                    s += '<circle cx="' + x + '" cy="' + (footY - 33) + '" r="5" fill="none" stroke="#eef1f7" stroke-width="2.2"/>';
+                    s += '<line x1="' + x + '" y1="' + (footY - 28) + '" x2="' + x + '" y2="' + (footY - 13) + '" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round"/>';
+                    s += '<path d="M' + (x - 10) + ' ' + (footY - 32) + ' L' + x + ' ' + (footY - 25) + ' L' + (x + 10) + ' ' + (footY - 32) + '" fill="none" stroke="#eef1f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+                    s += '<path d="M' + (x - 8) + ' ' + footY + ' L' + x + ' ' + (footY - 13) + ' L' + (x + 8) + ' ' + footY + '" fill="none" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+                } else {
+                    // Normal upright posture
+                    s += '<text x="' + x + '" y="' + (footY - 44) + '" text-anchor="middle" fill="' + col + '" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace">' + p.g + '</text>';
+                    s += '<circle cx="' + x + '" cy="' + (footY - 32) + '" r="5" fill="none" stroke="#eef1f7" stroke-width="2.2"/>';
+                    s += '<line x1="' + x + '" y1="' + (footY - 27) + '" x2="' + x + '" y2="' + (footY - 12) + '" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round"/>';
+                    s += '<path d="M' + (x - 9) + ' ' + (footY - 19) + ' L' + x + ' ' + (footY - 25) + ' L' + (x + 9) + ' ' + (footY - 19) + '" fill="none" stroke="#eef1f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+                    s += '<path d="M' + (x - 7) + ' ' + footY + ' L' + x + ' ' + (footY - 12) + ' L' + (x + 7) + ' ' + footY + '" fill="none" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+                }
+                s += '</g>';
+                return s;
+            }
             function art(p) {
                 var x = p.tx, y = p.ty, r = p.r, m = '';
                 if (p.k === 'saturn') m += '<g transform="translate(' + x + ' ' + y + ') rotate(-18)"><ellipse rx="' + r * 2 + '" ry="' + r * .55 + '" fill="none" stroke="#b9a273" stroke-width="' + r * .2 + '" opacity=".85"/></g>';
@@ -7052,6 +7180,7 @@
                 }
                 m += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#shade)"/>';
                 if (p.k === 'saturn') m += '<g transform="translate(' + x + ' ' + y + ') rotate(-18)"><path d="M' + -r * 2 + ' 0 A' + r * 2 + ' ' + r * .55 + ' 0 0 0 ' + r * 2 + ' 0" fill="none" stroke="#d6c291" stroke-width="' + r * .2 + '"/></g>';
+                m += stickmanSvg(p);
                 m += '<text x="' + x + '" y="' + (y + r + 26) + '" text-anchor="middle" fill="#9aa5bd" font-size="15" font-family="Figtree, Helvetica, Arial, sans-serif">' + p.n + '</text>';
                 return m
             }
@@ -7060,8 +7189,10 @@
                 tgt.innerHTML = art(p);
                 head.textContent = 'The route from Earth to ' + (p.the || p.n) + ', drawn as you scroll.';
                 svg.setAttribute('aria-label', 'Curved trajectory from Earth on the left to ' + (p.the || p.n) + ' on the right');
-                info.textContent = p.n + ' · closest approach ≈ ' + p.nearT + ' · typical transit ' + p.tT + ' · scroll to fly the route.';
-                if (bio) bio.innerHTML = '<b>How the Human Body Handles ' + p.n + ':</b>' + p.handle + '<b style="margin-top:.4rem;color:#7cc4ff">Physiological Effects That Occur:</b>' + p.effects;
+                info.textContent = p.n + ' (' + p.g + ') · closest approach ≈ ' + p.nearT + ' · typical transit ' + p.tT + ' · scroll to fly the route.';
+                if (bio) bio.innerHTML = '<b>How the Human Body Handles ' + p.n + ' (' + p.g + '):</b>' + p.handle +
+                    '<b style="margin-top:.45rem;color:#7cc4ff">Physiological Effects That Occur:</b>' + p.effects +
+                    '<b style="margin-top:.45rem;color:#32d74b">How Bones Are Affected by Gravity Change (1.00 g → 0 g → ' + p.g + '):</b>' + p.bones;
                 [].forEach.call(chips.children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === k) });
                 if (window.__setRoute) window.__setRoute({ d: p.d, dist: p.dist, hours: p.hours })
             }
