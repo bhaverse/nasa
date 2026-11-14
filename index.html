@@ -2890,8 +2890,8 @@
                     Guide</span><span>➔</span></a>
 
             <div class="sb-category-label">Save &amp; Export</div>
-            <a href="#sec-save-gmail" class="sb-nav-item"><span><span class="sb-nav-code">12</span>Save updates to
-                    Gmail</span><span>➔</span></a>
+            <a href="#sec-save-gmail" class="sb-nav-item"><span><span class="sb-nav-code">12</span>Save
+                    updates</span><span>➔</span></a>
 
         </div>
 
@@ -3156,9 +3156,6 @@
                                 <button onclick="applyActiveEnvironment()"
                                     style="padding:8px 16px; font-size:15.5px; font-weight:600; border-radius:8px;">Apply
                                     Env Baseline</button>
-                                <button class="go"
-                                    style="padding:8px 18px; font-size:15.5px; font-weight:600; border-radius:8px; white-space:nowrap;"
-                                    onclick="exportFlightJSON()">Download Config (.JSON)</button>
                             </div>
                         </div>
 
@@ -3705,7 +3702,7 @@
                                     <div>
                                         <label
                                             style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Date</label>
-                                        <input type="date" id="inv-log-date" value="2026-11-13">
+                                        <input type="date" id="inv-log-date" value="2026-11-15">
                                     </div>
                                     <div>
                                         <label
@@ -3822,13 +3819,52 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- FOOTER: SAVE UPDATES NOTEPAD GENERATOR -->
     <footer id="sec-save-gmail">
-        <h2>Save updates to Gmail.</h2>
-        <p>Export and save your current astronaut biometric telemetry, mission configuration, and flight health updates
-            directly to your Gmail account.</p>
-        <a href="https://mail.google.com/mail/?view=cm&fs=1&su=Congen+Mission+Health+%26+Telemetry+Update&body=Mission+Telemetry+Data+Saved+from+Congen+Suite"
-            target="_blank" rel="noopener" onclick="saveDataToGmail(event)">Save data</a>
+        <h2>Save updates.</h2>
+        <p>Compile a complete astronaut health notepad for the currently selected crew member—including all 14 biometric
+            readings, vitals &amp; organs that needed help, countermeasures, Digital Twin forecast, and medicines logged
+            today.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
+            <button type="button" onclick="generateUserNotepad(true)"
+                style="padding:.9rem 1.7rem; border-radius:999px; background:var(--bone); color:var(--void); font:600 1.05rem var(--body); border:none; cursor:pointer; transition:background .2s">
+                Save updates (.TXT Notepad)
+            </button>
+            <button type="button" onclick="generateUserNotepad(false)"
+                style="padding:.9rem 1.5rem; border-radius:999px; background:rgba(124,196,255,0.14); color:var(--ink); font:600 1rem var(--body); border:1px solid rgba(124,196,255,0.45); cursor:pointer">
+                Preview / Refresh Notepad
+            </button>
+            <button type="button" onclick="copyUserNotepad()"
+                style="padding:.9rem 1.5rem; border-radius:999px; background:transparent; color:var(--bone); font:500 1rem var(--body); border:1px solid rgba(255,255,255,0.28); cursor:pointer">
+                Copy to Clipboard
+            </button>
+        </div>
+
+        <!-- INTERACTIVE NOTEPAD VIEWER / EDITOR -->
+        <div id="user-notepad-wrap"
+            style="display:none; margin-top:2rem; max-width:980px; background:rgba(5,11,30,0.92); border:1.5px solid rgba(124,196,255,0.45); border-radius:16px; padding:20px; box-shadow:0 14px 40px rgba(0,0,0,0.8)">
+            <div
+                style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.14)">
+                <div>
+                    <span
+                        style="font:700 12px 'JetBrains Mono', monospace; color:var(--ink); letter-spacing:.12em; text-transform:uppercase; display:block">CONGEN
+                        DABS // PERSONAL MEDICAL NOTEPAD</span>
+                    <b id="notepad-title" style="font-size:19px; color:#fff">Astronaut Health &amp; Telemetry Log</b>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap">
+                    <button type="button" onclick="downloadCurrentNotepadText()"
+                        style="padding:6px 14px; border-radius:8px; background:var(--ink); color:var(--void); border:none; font-weight:700; font-size:13.5px; cursor:pointer">Download
+                        .TXT</button>
+                    <button type="button" onclick="copyUserNotepad()"
+                        style="padding:6px 14px; border-radius:8px; background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.25); font-weight:600; font-size:13.5px; cursor:pointer">Copy
+                        Text</button>
+                    <button type="button" onclick="document.getElementById('user-notepad-wrap').style.display='none'"
+                        style="padding:6px 12px; border-radius:8px; background:transparent; color:var(--dust); border:1px solid rgba(255,255,255,0.2); font-size:13.5px; cursor:pointer">Close</button>
+                </div>
+            </div>
+            <textarea id="user-notepad-area" rows="22" aria-label="Astronaut Telemetry Notepad"
+                style="width:100%; background:#030712; color:#eef3ff; border:1px solid rgba(124,196,255,0.3); border-radius:10px; padding:16px; font:500 14px/1.6 'JetBrains Mono', monospace; resize:vertical; outline:none"></textarea>
+        </div>
     </footer>
 
     <!-- THREE.JS 3D ANATOMY ATLAS ENGINE -->
@@ -3836,8 +3872,8 @@
         (function () {
             let host, curSex = 'male'; const flag = {}, organFlags = new Set(), organReasons = {};
             const S = [
-                { k: 'skeletal', n: 'Skeletal', c: 0xECE5DC, y: 1.0, z: 6, u: 'skelfov', d: 'All of the bones and joints in the body. It supports posture, protects organs, anchors muscles, stores calcium and phosphate, and houses red marrow.', f: 'Support, protection, movement leverage, blood-cell production' },
-                { k: 'muscular', n: 'Muscular', c: 0xE06377, y: 1.0, z: 6, u: 'musfov', d: 'Skeletal, smooth and cardiac muscle that drives movement of the body, maintains posture and generates heat.', f: 'Movement, posture, heat generation' },
+                { k: 'skeletal', n: 'Skeletal', c: 0xECE5DC, y: 0.8, z: 8.6, u: 'skelfov', d: 'All of the bones and joints in the body. It supports posture, protects organs, anchors muscles, stores calcium and phosphate, and houses red marrow.', f: 'Support, protection, movement leverage, blood-cell production' },
+                { k: 'muscular', n: 'Muscular', c: 0xE06377, y: 0.8, z: 8.6, u: 'musfov', d: 'Skeletal, smooth and cardiac muscle that drives movement of the body, maintains posture and generates heat.', f: 'Movement, posture, heat generation' },
                 { k: 'cardio', n: 'Cardiovascular', c: 0x8C2D22, y: 1.6, z: 5, u: 'cardov', d: 'The heart, blood vessels and blood delivering oxygen and nutrients.', f: 'Blood circulation and transport' },
                 { k: 'digestive', n: 'Digestive', c: 0xA64B38, y: 1.3, z: 4, u: 'digeov', d: 'Converts food into energy and basic nutrients for the body.', f: 'Ingestion, digestion, absorption' },
                 { k: 'endocrine', n: 'Endocrine', c: 0x944230, y: 2.0, z: 5, u: 'endoov', d: 'Glands producing hormones regulating metabolism and growth.', f: 'Hormonal regulation' },
@@ -3847,7 +3883,7 @@
                 { k: 'urinary', n: 'Urinary', c: 0x8FB2FF, y: 1.2, z: 3.6, u: 'urinov', d: 'Kidneys, ureters, bladder and urethra filtering blood.', f: 'Filtration and waste removal' },
                 { k: 'female', n: 'Female Reproductive', c: 0xC47462, y: 0.9, z: 3.4, u: 'repfov', d: 'Ovaries, uterus, and reproductive structures.', f: 'Reproduction, hormone production' },
                 { k: 'male', n: 'Male Reproductive', c: 0xBE6E5C, y: 0.7, z: 3.4, u: 'repmov', d: 'Testes, spermatic ducts, and reproductive structures.', f: 'Reproduction, hormone production' },
-                { k: 'skin', n: 'Integumentary', c: 0xE8BEAC, y: 1.0, z: 6, u: 'integumentary', d: 'Skin, hair, nails forming protective outer barrier.', f: 'Barrier, temperature regulation' }
+                { k: 'skin', n: 'Integumentary', c: 0xE8BEAC, y: 0.8, z: 8.6, u: 'integumentary', d: 'Skin, hair, nails forming protective outer barrier.', f: 'Barrier, temperature regulation' }
             ];
             const URL = { skelfov: 'image/skelfov.html', musfov: 'image/musfov.html', cardov: 'image/cardov.html', digeov: 'image/digeov.html', endoov: 'image/endoov.html', nervov: 'image/nervov.html', respiratory: 'anatomy/respiratory', lympov: 'image/lympov.html', urinov: 'image/urinov.html', repfov: 'image/repfov.html', repmov: 'image/repmov.html', integumentary: 'anatomy/integumentary' };
             const G = THREE, V = (a) => new G.Vector3(...a);
@@ -4437,7 +4473,7 @@
                 all.onclick = () => { S.forEach(s => vis[s.k] = true); vis.male = curSex === 'male'; vis.female = curSex === 'female'; sel = null; style(); showHome() };
                 xray_.onclick = () => { xray = !xray; style() };
                 spin.onclick = () => { ctl.autoRotate = !ctl.autoRotate; spin.style.borderColor = ctl.autoRotate ? '#FFFFFF' : '' };
-                reset.onclick = () => { tgtP = V([0, 1.4, 6.5]); tgtL = V([0, 1, 0]); style() }
+                reset.onclick = () => { tgtP = V([0, 1.2, 8.6]); tgtL = V([0, 0.8, 0]); style() }
             }
             const all = document.getElementById('at-all'), spin = document.getElementById('at-spin'), reset = document.getElementById('at-reset'), xray_ = document.getElementById('at-xray');
             function showHome() { document.getElementById('at-info').innerHTML = `<div class="a-tag">Overview</div><h2>Human Anatomy Atlas</h2><p>Twelve major systems rendered in 3D. Pick a system to isolate it, use the eye icon to toggle layers, and click any structure in the model to identify it.</p>` }
@@ -4453,9 +4489,9 @@
             function init() {
                 const c = host = document.getElementById('at-cv');
                 scene = new G.Scene(); scene.background = new G.Color(0x0A1F4D); scene.fog = new G.FogExp2(0x0A1F4D, .04);
-                cam = new G.PerspectiveCamera(45, host.clientWidth / host.clientHeight, .1, 100); cam.position.set(0, 1.4, 6.5);
+                cam = new G.PerspectiveCamera(45, host.clientWidth / host.clientHeight, .1, 100); cam.position.set(0, 1.2, 8.6);
                 ren = new G.WebGLRenderer({ antialias: true }); ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.setSize(host.clientWidth, host.clientHeight); c.appendChild(ren.domElement);
-                ctl = new G.OrbitControls(cam, ren.domElement); ctl.enableDamping = true; ctl.target.set(0, 1, 0); ctl.minDistance = 1; ctl.maxDistance = 12; ctl.autoRotateSpeed = 1.5;
+                ctl = new G.OrbitControls(cam, ren.domElement); ctl.enableDamping = true; ctl.target.set(0, 0.8, 0); ctl.minDistance = 1; ctl.maxDistance = 14; ctl.autoRotateSpeed = 1.5;
                 scene.add(new G.AmbientLight(0xF2F6FF, .75));
                 const k = new G.DirectionalLight(0xF2F6FF, 1.25); k.position.set(5, 8, 5); scene.add(k);
                 const r = new G.DirectionalLight(0xFFFFFF, .7); r.position.set(-5, 2, -5); scene.add(r);
@@ -4845,9 +4881,9 @@
         ];
 
         const CHECKOUT_LOGS = [
-            { date: '2026-11-12', time: '08:14', crew: 'Bhavika', item: 'Paracetamol (500mg)', qty: 2, reason: 'Harshita (Headache)', loc: 'Med Locker A2' },
-            { date: '2026-11-11', time: '14:20', crew: 'Samiyah', item: 'Vacuum Splints & Hydrogel Burn Dressings', qty: 1, reason: 'EVA Suit Abrasion', loc: 'Locker B2' },
-            { date: '2026-11-10', time: '21:00', crew: 'Amna', item: 'Acoustic Ultrasound Gel', qty: 1, reason: 'SANS Optic Nerve Scan', loc: 'Locker C1' }
+            { date: '2026-11-15', time: '08:14', crew: 'Bhavika', item: 'Paracetamol (500mg)', qty: 2, reason: 'Harshita (Headache)', loc: 'Med Locker A2' },
+            { date: '2026-11-15', time: '14:20', crew: 'Samiyah', item: 'Vacuum Splints & Hydrogel Burn Dressings', qty: 1, reason: 'EVA Suit Abrasion', loc: 'Locker B2' },
+            { date: '2026-11-15', time: '21:00', crew: 'Amna', item: 'Acoustic Ultrasound Gel', qty: 1, reason: 'SANS Optic Nerve Scan', loc: 'Locker C1' }
         ];
 
         const dispensedRecKeys = new Set();
@@ -4935,7 +4971,7 @@
                 const timeEl = $('inv-log-time');
                 const crewEl = $('astro-twin');
                 const crewName = crewEl ? crewEl.options[crewEl.selectedIndex].text.split(' ')[0] : 'Harshita';
-                const dStr = dateEl && dateEl.value ? dateEl.value : '2026-11-13';
+                const dStr = dateEl && dateEl.value ? dateEl.value : '2026-11-15';
                 const tStr = timeEl && timeEl.value ? timeEl.value : '09:30';
                 CHECKOUT_LOGS.unshift({
                     date: dStr,
@@ -4960,7 +4996,7 @@
         }
 
         function addCheckoutLogEntry() {
-            const dateVal = ($('inv-log-date') && $('inv-log-date').value) || '2026-11-13';
+            const dateVal = ($('inv-log-date') && $('inv-log-date').value) || '2026-11-15';
             const timeVal = ($('inv-log-time') && $('inv-log-time').value) || '09:30';
             const crewVal = ($('inv-log-crew') && $('inv-log-crew').value) || 'Harshita';
             const itemId = ($('inv-log-item') && $('inv-log-item').value) || 'paracetamol';
@@ -6043,11 +6079,11 @@
                 </div>`;
             }
 
-            if (q.includes('gmail') || q.includes('save') || q.includes('email') || q.includes('export')) {
-                return `<b>Save Telemetry Updates to Gmail:</b><br>
-                Export your live biometric readings and mission status directly to Gmail or download the JSON config.<br>
+            if (q.includes('gmail') || q.includes('save') || q.includes('email') || q.includes('export') || q.includes('notepad')) {
+                return `<b>Save Telemetry Updates to Notepad:</b><br>
+                Generate a complete astronaut health notepad (.TXT) with all 14 biometric readings, vitals needing help, and medicines logged today for ${astroName}.<br>
                 <div style="margin-top:5px">
-                    <button type="button" class="cosmo-nav-btn" onclick="saveDataToGmail()">Save Data to Gmail ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-save-gmail','Save Updates Notepad',()=>generateUserNotepad(true))">Save Updates (.TXT Notepad) ➔</button>
                     <button type="button" class="cosmo-nav-btn" onclick="exportFlightJSON()">Download JSON Config ➔</button>
                 </div>`;
             }
@@ -6442,28 +6478,230 @@
             setTimeout(() => t.style.display = 'none', 3800);
         }
 
+        function buildUserNotepadContent() {
+            const astroSel = $('astro-twin');
+            const key = astroSel ? astroSel.value : 'harshita';
+            const twin = TWINS[key] || TWINS.harshita;
+            const fullAstroName = astroSel ? astroSel.options[astroSel.selectedIndex].text : twin.name;
+            const shortName = twin.shortName || fullAstroName.split(' (')[0].trim();
+
+            const mission = $('b-name') ? $('b-name').value : 'ARTEMIS-III // LUNAR SOUTH POLE';
+            const crewCount = $('b-crew') ? $('b-crew').value : '4';
+            const domSel = $('dom');
+            const domain = domSel ? domSel.options[domSel.selectedIndex].text : 'LEO Station (ISS)';
+            const latency = $('lat-input') ? $('lat-input').value : '0.2 s';
+            const sex = ($('bF') && $('bF').classList.contains('on')) ? 'Female' : 'Male';
+            const logDate = ($('inv-log-date') && $('inv-log-date').value) ? $('inv-log-date').value : '2026-11-15';
+
+            const gv = id => ($(id) ? parseFloat($(id).value) : 0);
+            const V = {
+                sys: gv('sec-sys') || gv('sys') || 120,
+                dia: gv('sec-dia') || gv('dia') || 80,
+                hr: gv('sec-hr') || gv('hr') || 65,
+                resp: gv('sec-resp') || 14,
+                stress: gv('sec-stress') || 4,
+                hyd: gv('sec-hyd') || 85,
+                ex: gv('sec-ex') || 120,
+                cog: gv('sec-cog') || 88,
+                rad: gv('sec-rad') || 142.5,
+                glu: gv('sec-glu') || gv('glu') || 92,
+                tmp: gv('sec-tmp') || gv('tmp') || 36.7,
+                slp: gv('sec-slp') || gv('slp') || 7.5,
+                mood: gv('sec-mood') || gv('mood') || 9,
+                spo2: gv('sec-spo2') || 98
+            };
+
+            // Determine which vitals are nominal vs needing help
+            const exPct = Math.round((V.ex / 150) * 100);
+            const radPct = Math.round((V.rad / 250) * 100);
+            const checks = [
+                { name: 'Blood Pressure (Systolic / Diastolic)', val: `${V.sys} / ${V.dia} mmHg`, normal: '110–128 / 70–88 mmHg', bad: V.sys > 128 || V.dia > 88 || V.sys < 110, help: 'Hydrate (2.5 L/day), consider LBNP session, or Lisinopril 10mg / ORS per BP direction; recheck in 30 min.' },
+                { name: 'Heart Rate', val: `${V.hr} BPM`, normal: '55–85 BPM (Personal baseline: ' + twin.baseHrMin + '–' + twin.baseHrMax + ' BPM)', bad: V.hr > 85 || V.hr < 55, help: 'Rest 15 min, hydrate with 500 mL chilled electrolyte solution, verify 12-lead ECG, consider Propranolol 20mg if tachycardic.' },
+                { name: 'SpO2 Blood Oxygen Saturation', val: `${V.spo2}%`, normal: '95–100%', bad: V.spo2 < 95, help: 'Check cabin/suit O2 partial pressure, administer supplemental O2 cannula or Albuterol inhaler (2 puffs).' },
+                { name: 'Respiratory Rate', val: `${V.resp} breaths/min`, normal: '12–20 breaths/min', bad: V.resp > 20 || V.resp < 12, help: 'Inspect ECLSS cabin CO2 scrubbers for localized CO2 pockets and perform controlled diaphragmatic breathing.' },
+                { name: 'Stress Level', val: `${V.stress} / 10`, normal: '1–3 (Low)', bad: V.stress >= 4, help: 'Initiate 15-min guided mindfulness protocol and reduce shift cognitive workload.' },
+                { name: 'Hydration Target', val: `${V.hyd}% of 2.5 L (${(V.hyd * 0.025).toFixed(2)} L)`, normal: '66–100% of 2.5 L/day', bad: V.hyd <= 65, help: 'Ingest 500 mL Oral Rehydration Salts (ORS) & Potassium Citrate immediately to prevent calcium oxalate kidney stones.' },
+                { name: 'ARED & Aerobic Exercise', val: `${V.ex} / 150 min (${exPct}%)`, normal: '100–150 min/day (≥66%)', bad: exPct <= 65, help: 'Complete scheduled ARED resistive session + Vitamin D3/Calcium protocol to prevent femur/pelvis bone loss and quad atrophy.' },
+                { name: 'Cognitive Readiness Score', val: `${V.cog}%`, normal: '66–100%', bad: V.cog <= 65, help: 'Review sleep debt & cabin CO2 levels before EVA; consider Modafinil 100mg for emergency shift alertness.' },
+                { name: 'Cumulative Radiation Exposure', val: `${V.rad} mSv (${radPct}% of 250 mSv ceiling)`, normal: '< 75 mSv (≤30% of 1-yr caution)', bad: radPct > 30, help: 'Verify water-wall storm shelter shielding and administer Potassium Iodide (130mg) / Amifostine radioprotectant complex.' },
+                { name: 'Fasting Blood Glucose', val: `${V.glu} mg/dL`, normal: '70–125 mg/dL', bad: V.glu > 125 || V.glu < 70, help: V.glu > 125 ? 'Adjust meal glycemic load / administer Metformin 500mg; retest fingerstick in 15 min.' : 'Administer 15g Rapid Oral Glucose Gel immediately; retest in 15 min.' },
+                { name: 'Core Body Temperature', val: `${V.tmp.toFixed(1)} °C`, normal: '36.1–37.2 °C', bad: V.tmp > 37.2 || V.tmp < 36.1, help: 'Administer Paracetamol 500mg (and Azithromycin 250mg if bacterial infection suspected); monitor thermal loop.' },
+                { name: 'Sleep Duration (Last 24h)', val: `${V.slp} hours`, normal: '6.5–8.5 hours', bad: V.slp < 6.5, help: 'Use 480nm blue-enriched LED lighting early in shift, dim cabin lights 1h pre-sleep, and take Melatonin 3mg 30m before sleep.' },
+                { name: 'Psychological Mood', val: `${V.mood} / 10`, normal: '5–10', bad: V.mood < 5, help: 'Schedule private flight-surgeon / family video comm and light aerobic exercise.' }
+            ];
+
+            const vitalsNeedingHelp = checks.filter(c => c.bad);
+            const nominalVitals = checks.filter(c => !c.bad);
+
+            // Extract Digital Twin predictive text
+            const twinPredEl = $('twin-analysis');
+            const twinRiskEl = $('twin-risk-badge');
+            const twinStatus = twinRiskEl ? twinRiskEl.textContent.trim() : 'Predictive';
+            const twinLines = twinPredEl
+                ? Array.from(twinPredEl.children).map(d => '  ' + d.textContent.trim()).join('\n')
+                : '  ' + twin.analysis;
+
+            // Extract 3D Atlas flagged organs & systems
+            const vflagEl = $('vflag');
+            const flaggedAtlas = vflagEl ? vflagEl.textContent.trim() : 'None';
+
+            // Extract Ultrasound status
+            const usTitle = $('sec-ut') ? $('sec-ut').textContent.trim() : 'Optic nerve sheath diameter';
+            const usMetrics = $('sec-um') ? $('sec-um').innerText.trim().replace(/\n+/g, ' | ') : 'ONSD 5.1 mm';
+            const usAssessment = $('sec-ub') ? $('sec-ub').textContent.trim() : 'Within normal limits';
+            const usManualRes = $('us-manual-result') ? $('us-manual-result').innerText.trim().replace(/\n+/g, ' — ') : '';
+
+            // Filter medicines & supplies logged for this astronaut (or involving this astronaut) and today's log
+            const userLogs = CHECKOUT_LOGS.filter(l =>
+                l.crew.toLowerCase() === shortName.toLowerCase() ||
+                l.crew.toLowerCase() === key.toLowerCase() ||
+                (l.reason && l.reason.toLowerCase().includes(shortName.toLowerCase())) ||
+                (l.reason && l.reason.toLowerCase().includes(key.toLowerCase()))
+            );
+            const todayAllLogs = CHECKOUT_LOGS.filter(l => l.date === logDate);
+
+            // Daily checklist status
+            const doneTasks = DAILY_CHECKLIST.filter(t => t.done);
+            const pendingTasks = DAILY_CHECKLIST.filter(t => !t.done);
+            const { lvl, nextXp } = getLevelInfoFromXP(st.xp);
+
+            const lines = [
+                `================================================================================`,
+                `CONGEN DABS // ASTRONAUT BIOMETRIC, CLINICAL & MEDICATION NOTEPAD`,
+                `================================================================================`,
+                `Generated Date : ${logDate} (Mission Day 4)`,
+                `Astronaut      : ${fullAstroName}`,
+                `Baseline       : ${twin.baseline}`,
+                `Biological Sex : ${sex}`,
+                `Mission ID     : ${mission} (Crew Count: ${crewCount})`,
+                `Active Domain  : ${domain} | Earth Comms Latency: ${latency}`,
+                `Gamification   : Level ${lvl} (${st.xp.toLocaleString()} / ${nextXp.toLocaleString()} XP) | Streak: ${$('game-streak') ? $('game-streak').textContent : '14d'}`,
+                ``,
+                `--------------------------------------------------------------------------------`,
+                `1. ALL BIOMETRIC SENSOR READINGS TAKEN (${checks.length} METRICS)`,
+                `--------------------------------------------------------------------------------`,
+                ...checks.map((c, idx) =>
+                    `  [${c.bad ? 'NEEDS HELP' : '  OK      '}] ${(idx + 1).toString().padStart(2, '0')}. ${c.name}: ${c.val} (NASA Normal: ${c.normal})`
+                ),
+                ``,
+                `--------------------------------------------------------------------------------`,
+                `2. VITALS THAT NEEDED HELP & REQUIRED INTERVENTIONS (${vitalsNeedingHelp.length} FLAGGED)`,
+                `--------------------------------------------------------------------------------`,
+                ...(vitalsNeedingHelp.length
+                    ? vitalsNeedingHelp.map((c, i) =>
+                        `  ${i + 1}. ${c.name} -> Logged: ${c.val} (Expected: ${c.normal})\n     Action / Meds Needed: ${c.help}`
+                    )
+                    : [`  • All ${nominalVitals.length} biometric readings are within nominal NASA spaceflight limits. No urgent intervention required.`]
+                ),
+                ``,
+                `--------------------------------------------------------------------------------`,
+                `3. 3D ANATOMY ATLAS & POCUS ULTRASOUND DIAGNOSTICS`,
+                `--------------------------------------------------------------------------------`,
+                `  • Flagged 3D Systems & Organs : ${flaggedAtlas}`,
+                `  • Active Ultrasound Scan      : ${usTitle}`,
+                `  • Ultrasound Telemetry        : ${usMetrics}`,
+                `  • Pathology Assessment        : ${usAssessment}`,
+                ...(usManualRes ? [`  • Manual Measurement Check    : ${usManualRes}`] : []),
+                ``,
+                `--------------------------------------------------------------------------------`,
+                `4. HEALTH DIGITAL TWIN — 24H PREDICTIVE FORECAST (${twinStatus.toUpperCase()})`,
+                `--------------------------------------------------------------------------------`,
+                twinLines,
+                ``,
+                `--------------------------------------------------------------------------------`,
+                `5. MEDICINES & SUPPLIES TAKEN BY / FOR ${shortName.toUpperCase()} (${userLogs.length} ENTRIES)`,
+                `--------------------------------------------------------------------------------`,
+                ...(userLogs.length
+                    ? userLogs.map(l =>
+                        `  • [${l.date} ${l.time} MET] ${l.crew} checked out ${l.qty}x ${l.item} (${l.loc}) — Reason: ${l.reason}`
+                    )
+                    : [`  • No locker medications checked out specifically under ${shortName}'s name yet today.`]
+                ),
+                ``,
+                `  --- All Crew Locker Checkouts Logged on ${logDate} (${todayAllLogs.length} total) ---`,
+                ...(todayAllLogs.length
+                    ? todayAllLogs.map(l =>
+                        `  • [${l.date} ${l.time} MET] ${l.crew}: ${l.qty}x ${l.item} (${l.loc}) — ${l.reason}`
+                    )
+                    : [`  • No checkouts recorded on ${logDate}.`]
+                ),
+                ``,
+                `--------------------------------------------------------------------------------`,
+                `6. DAILY HEALTH CHECKLIST PROGRESS (${doneTasks.length} / ${DAILY_CHECKLIST.length} COMPLETED)`,
+                `--------------------------------------------------------------------------------`,
+                ...DAILY_CHECKLIST.map(t =>
+                    `  [${t.done ? 'DONE ✓' : 'TODO  '}] ${t.time} — ${t.label} (+${t.xp} XP)`
+                ),
+                `================================================================================`,
+                `END OF CONGEN DABS MEDICAL NOTEPAD // ${fullAstroName.toUpperCase()}`,
+                `================================================================================`
+            ];
+
+            return { text: lines.join('\n'), shortName, fullAstroName, logDate };
+        }
+
+        function generateUserNotepad(autoDownload) {
+            const { text, shortName, fullAstroName, logDate } = buildUserNotepadContent();
+            const wrap = $('user-notepad-wrap');
+            const area = $('user-notepad-area');
+            const title = $('notepad-title');
+
+            if (title) title.textContent = `${fullAstroName} — Medical & Biometric Notepad (${logDate})`;
+            if (area) area.value = text;
+            if (wrap) {
+                wrap.style.display = 'block';
+                wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            if (autoDownload) {
+                downloadNotepadBlob(text, `CONGEN_Notepad_${shortName.replace(/\s+/g, '_')}_${logDate}.txt`);
+                showToast(`Saved & downloaded notepad for ${fullAstroName}`);
+            } else {
+                showToast(`Notepad updated for ${fullAstroName}`);
+            }
+        }
+
+        function downloadCurrentNotepadText() {
+            const area = $('user-notepad-area');
+            if (!area || !area.value.trim()) {
+                generateUserNotepad(true);
+                return;
+            }
+            const astroSel = $('astro-twin');
+            const key = astroSel ? astroSel.value : 'harshita';
+            const twin = TWINS[key] || TWINS.harshita;
+            const shortName = twin.shortName || (twin.name ? twin.name.split(' (')[0] : key);
+            const logDate = ($('inv-log-date') && $('inv-log-date').value) ? $('inv-log-date').value : '2026-11-15';
+            downloadNotepadBlob(area.value, `CONGEN_Notepad_${shortName.replace(/\s+/g, '_')}_${logDate}.txt`);
+            showToast(`Downloaded .TXT notepad for ${shortName}`);
+        }
+
+        function downloadNotepadBlob(content, filename) {
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function copyUserNotepad() {
+            const area = $('user-notepad-area');
+            if (!area || !area.value.trim()) {
+                generateUserNotepad(false);
+            }
+            if (!area) return;
+            area.select();
+            document.execCommand('copy');
+            showToast('Notepad copied to clipboard!');
+        }
+
         function saveDataToGmail(e) {
             if (e) e.preventDefault();
-            const astro = $('astro-twin') ? $('astro-twin').options[$('astro-twin').selectedIndex].text : 'Harshita (Commander)';
-            const mission = $('b-name') ? $('b-name').value : 'ARTEMIS-III';
-            const hr = $('sec-hr') ? $('sec-hr').value : '65';
-            const sys = $('sec-sys') ? $('sec-sys').value : '120';
-            const dia = $('sec-dia') ? $('sec-dia').value : '80';
-            const spo2 = $('sec-spo2') ? $('sec-spo2').value : '98';
-            const alertTxt = $('vflag') ? $('vflag').textContent : 'Nominal';
-            const subject = encodeURIComponent(`Congen Mission Telemetry Update — ${mission}`);
-            const body = encodeURIComponent(
-                `CONGEN SPACEFLIGHT HEALTH & TELEMETRY LOG\n` +
-                `=========================================\n` +
-                `Mission ID: ${mission}\n` +
-                `Astronaut: ${astro}\n` +
-                `Heart Rate: ${hr} BPM\n` +
-                `Blood Pressure: ${sys}/${dia} mmHg\n` +
-                `SpO2 Saturation: ${spo2}%\n` +
-                `System Alert Status: ${alertTxt}\n`
-            );
-            window.open(`https://mail.google.com/mail/?view=cm&fs=1&su=${subject}&body=${body}`, '_blank', 'noopener');
-            showToast('Opening Gmail to save mission telemetry updates...');
+            generateUserNotepad(true);
         }
 
         function initApp() {
