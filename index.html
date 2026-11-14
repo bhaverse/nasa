@@ -2889,10 +2889,8 @@
             <a href="#sec-symptom-guide" class="sb-nav-item"><span><span class="sb-nav-code">11</span>What to Use
                     Guide</span><span>➔</span></a>
 
-            <div class="sb-category-label">Hazards &amp; Save</div>
-            <a href="#sec-hazards" class="sb-nav-item"><span><span class="sb-nav-code">12</span>The 5
-                    Hazards</span><span>➔</span></a>
-            <a href="#sec-save-gmail" class="sb-nav-item"><span><span class="sb-nav-code">13</span>Save updates to
+            <div class="sb-category-label">Save &amp; Export</div>
+            <a href="#sec-save-gmail" class="sb-nav-item"><span><span class="sb-nav-code">12</span>Save updates to
                     Gmail</span><span>➔</span></a>
 
         </div>
@@ -3490,14 +3488,10 @@
                                 <div id="at-sys"></div>
                             </aside>
                             <aside id="at-side">
-                                <div class="a-hd"><span>System · Vitals · Ultrasound</span><button class="mn"
-                                        data-p="at-side" title="Minimise"
-                                        aria-label="Minimise system, vitals and ultrasound panel">–</button></div>
-                                <div class="a-tabs"><button data-t="info" class="on">System</button><button
-                                        data-t="vit">Vitals
-                                        log</button><button data-t="us">Ultrasound</button></div>
+                                <div class="a-hd"><span>System Overview</span><button class="mn" data-p="at-side"
+                                        title="Minimise" aria-label="Minimise system panel">–</button></div>
                                 <div id="at-info" class="tp"></div>
-                                <div id="tp-vit" class="tp" hidden>
+                                <div id="tp-vit" class="tp" hidden style="display:none!important">
                                     <h3 style="margin-bottom:8px">Self-Assessment Vitals Log</h3>
                                     <div class="fg">
                                         <div><label>Systolic</label><input type="number" id="sys" value="120"></div>
@@ -3516,7 +3510,7 @@
                                     </div>
                                     <div class="a-box"><b>Flagged systems</b><span id="vflag">None</span></div>
                                 </div>
-                                <div id="tp-us" class="tp" hidden>
+                                <div id="tp-us" class="tp" hidden style="display:none!important">
                                     <h3>Diagnostic Ultrasound</h3><span class="lb">Live simulated scanner. Click twice
                                         on the image
                                         to measure in mm. The heart rate you log drives the pulse and ECG.</span>
@@ -3614,10 +3608,40 @@
                                         <div id="sec-ub" style="font-size:16px;font-weight:600;color:var(--ok)">Within
                                             normal limits</div>
                                     </div>
+
+                                    <!-- MANUAL ULTRASOUND MEASUREMENT & RESULTS CHECKER -->
+                                    <div class="a-box"
+                                        style="margin-top:12px; border-color:rgba(124,196,255,0.4); background:rgba(8,20,52,0.88)">
+                                        <b
+                                            style="color:var(--ink); font-size:14px; text-transform:uppercase; margin-bottom:6px">Enter
+                                            Your Ultrasound Measurement</b>
+                                        <label id="us-manual-lbl" for="us-manual-input"
+                                            style="display:block; font-size:13.5px; color:var(--dim); margin-bottom:6px">
+                                            Optic Nerve Sheath Diameter — ONSD (mm) · Normal: 4.5–5.8 mm
+                                        </label>
+                                        <div style="display:flex; gap:8px; align-items:center">
+                                            <input type="number" id="us-manual-input" step="0.1" value="5.1"
+                                                placeholder="Enter value..."
+                                                style="flex:1; font-size:16px; font-weight:600; padding:6px 10px"
+                                                onkeydown="if(event.key==='Enter') evaluateManualUltrasound()">
+                                            <button type="button" class="go" onclick="evaluateManualUltrasound()"
+                                                style="padding:6px 14px; font-size:14px; white-space:nowrap">Check
+                                                Result</button>
+                                        </div>
+                                        <div id="us-manual-result"
+                                            style="margin-top:10px; padding:10px 12px; border-radius:8px; border:1px solid rgba(50,215,75,0.45); background:rgba(50,215,75,0.1); font-size:14px; line-height:1.5">
+                                            <b style="color:#32d74b; display:block; margin-bottom:2px">● RESULT OK —
+                                                WITHIN NORMAL LIMITS</b>
+                                            <span style="color:#eef3ff">ONSD is 5.1 mm (normal &lt; 5.8 mm). No sign of
+                                                Spaceflight-Associated Neuro-ocular Syndrome (SANS) optic disc
+                                                edema.</span>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div
                                     style="margin-top:14px;padding:8px 10px;border:1px solid rgba(124,196,255,.2);border-radius:8px;font-size:13px;color:var(--dim)">
-                                    <b>Tip:</b> Click twice on scanner image to calculate caliper distance in mm.
+                                    <b>Tip:</b> Click twice on scanner image to calculate caliper distance in mm, or
+                                    type your measurement above.
                                 </div>
                             </div>
                         </div>
@@ -3733,64 +3757,6 @@
                         </div>
                     </section>
 
-                    <!-- THE 5 HAZARDS -->
-                    <div class="pn" id="sec-hazards">
-                        <div class="cg-sec-hd">
-                            <h2
-                                style="font-family:'Figtree', sans-serif; font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">
-                                5 Hazards of Human Spaceflight</h2>
-                        </div>
-                        <span class="lb" style="display:block; margin-bottom:10px; line-height:1.55;">Astronauts
-                            encounter five hazards as they journey through space. Recognizing these hazards allows NASA
-                            to seek ways that overcome the challenges of sending humans to the space station, the Moon,
-                            Mars, and beyond.</span>
-                        <div class="cm"
-                            style="margin:0 0 14px; background:rgba(0,0,0,.35); font-size:14.5px; line-height:1.6; color:var(--tx);">
-                            <b style="color:var(--ink); font-size:16px; margin-bottom:6px;">About the Five Hazards</b>
-                            <p style="margin-bottom:8px;">A human journey to Mars, at first glance, offers an
-                                inexhaustible amount of complexities. To bring such a mission to the Red Planet from
-                                fiction to fact, NASA’s Human Research Program has pinpointed five hazards that
-                                astronauts will encounter on their journeys. These include space radiation, isolation
-                                and confinement, distance from Earth, gravity (and the lack of it), and closed or
-                                hostile environments.</p>
-                            <p style="margin-bottom:8px;">Pooling the challenges of human spaceflight into categories
-                                allows for an organized effort to overcome the obstacles that lay before such a mission.
-                                However, these hazards do not stand alone. They can feed off one another and exacerbate
-                                effects on the human body, which are being studied using ground-based analogs,
-                                laboratories, and the International Space Station. These locations all serve as test
-                                beds to evaluate human performance, as well as the effectiveness of strategies that
-                                could keep astronauts safe and healthy in space.</p>
-                            <p style="margin:0;">Through meticulous research, NASA is gaining valuable insight into how
-                                the human body and mind might respond during extended forays into space. The resulting
-                                data, technology, and methods serve as a knowledge bank from which scientists can
-                                extrapolate to multi-year interplanetary missions.</p>
-                        </div>
-
-                        <div class="hz" style="margin-top:14px">
-                            <nav id="sec-hnav">
-                                <button data-h="radiation" class="on"
-                                    onclick="hazard('radiation');syncSecH('radiation')">1. Space Radiation</button>
-                                <button data-h="isolation" onclick="hazard('isolation');syncSecH('isolation')">2.
-                                    Isolation and Confinement</button>
-                                <button data-h="distance" onclick="hazard('distance');syncSecH('distance')">3. Distance
-                                    from Earth</button>
-                                <button data-h="gravity" onclick="hazard('gravity');syncSecH('gravity')">4. Gravity
-                                    Fields</button>
-                                <button data-h="environment" onclick="hazard('environment');syncSecH('environment')">5.
-                                    Hostile/Closed Environments</button>
-                            </nav>
-                            <div class="cm" id="sec-hbox" style="margin:0;min-height:240px;background:rgba(0,0,0,.35)">
-                                <h3>1. Space Radiation</h3>
-                                <p>Invisible to the human eye, space radiation is not only stealthy but considered one
-                                    of the most hazardous aspects of spaceflight.</p>
-                                <b style="color:var(--warn)">Details</b>
-                                <p>This hazard of a human mission to Mars is the most difficult to visualize because,
-                                    well, space radiation is invisible to the human eye. Radiation is not only stealthy,
-                                    but considered one of the most hazardous aspects of spaceflight.</p>
-                            </div>
-                        </div>
-                    </div>
-
                 </main>
             </div>
 
@@ -3843,8 +3809,6 @@
                         onclick="askCosmoQuick('Check Medical Inventory')">Medicines</button>
                     <button type="button" class="cosmo-chip"
                         onclick="askCosmoQuick('Planet routes &amp; trajectory')">Routes</button>
-                    <button type="button" class="cosmo-chip" onclick="askCosmoQuick('5 NASA Hazards')">5
-                        Hazards</button>
                 </div>
                 <div class="cosmo-input-area">
                     <input type="text" id="cosmo-input" placeholder="Ask COSMO to navigate or diagnose..."
@@ -5200,31 +5164,31 @@
 
         const STR = {
             sans(x, o) {
-                const P = o.px, cx = 297, r = P(12), gy = P(22), w = P(ON[st.pre]), top = gy + r * .92;
+                const P = o.px, cx = 297, r = P(12), gy = P(22), onVal = US.custom.sans ?? ON[st.pre], w = P(onVal), top = gy + r * .92;
                 hl(x, 0, P(1.5), IW, P(1.5), .7, 3); hl(x, 0, P(3), IW, P(3), .35, 2); blob(x, cx, gy, r, r * .97, .9, .85);
                 x.strokeStyle = 'rgba(215,230,255,.9)'; x.lineWidth = 4; x.beginPath(); x.arc(cx, gy, r * .9, .25 * Math.PI, .75 * Math.PI); x.stroke();
                 x.fillStyle = 'rgba(215,230,255,.5)'; x.beginPath(); x.ellipse(cx, gy - r * .55, r * .35, r * .12, 0, 0, 7); x.fill();
                 x.fillStyle = 'rgba(2,5,14,.88)'; x.fillRect(cx - w / 2, top, w, H); x.fillStyle = 'rgba(255,255,255,.4)'; x.fillRect(cx - P(1.7), top, P(3.4), H);
                 hl(x, cx - w / 2, top, cx - w / 2, H, .75, 3); hl(x, cx + w / 2, top, cx + w / 2, H, .75, 3);
                 const my = top + P(3); x.setLineDash([6, 4]); hl(x, cx - w / 2 - 8, my, cx + w / 2 + 8, my, 1, 2); x.setLineDash([]);
-                x.fillStyle = '#BFD4FF'; x.font = '24px ' + FN; x.fillText(ON[st.pre].toFixed(1) + ' mm', cx + w / 2 + 14, my + 6)
+                x.fillStyle = '#BFD4FF'; x.font = '24px ' + FN; x.fillText(onVal.toFixed(1) + ' mm', cx + w / 2 + 14, my + 6)
             },
             cardio(x, o) {
-                const P = o.px, sys = o.sys, T = o.T, A = IJ[st.pre] * 100, a = Math.sqrt(A / Math.PI / .75) * (1 + .06 * Math.sin(T * 1.3)), cy = P(16), ca = 3.6 * (1 + .1 * sys);
+                const P = o.px, sys = o.sys, T = o.T, ijVal = US.custom.cardio ?? IJ[st.pre], A = ijVal * 100, a = Math.sqrt(A / Math.PI / .75) * (1 + .06 * Math.sin(T * 1.3)), cy = P(16), ca = 3.6 * (1 + .1 * sys);
                 hl(x, 0, P(2), IW, P(2), .6, 3); x.fillStyle = 'rgba(255,255,255,.14)'; x.fillRect(0, P(3), IW, P(6)); hl(x, 0, P(9), IW, P(9), .5, 2);
                 x.fillStyle = 'rgba(255,255,255,.22)'; x.beginPath(); x.ellipse(470, P(24), P(10), P(7), 0, 0, 7); x.fill();
                 blob(x, 215, cy, P(a), P(a * .75), .9, .7); blob(x, 350, P(18), P(ca), P(ca), .92, .95);
                 if (US.dop) { x.save(); x.globalAlpha = .55 + .2 * Math.random(); glow(x, 215, cy, P(a), '#3C63C9'); x.globalAlpha = .25 + .7 * sys; glow(x, 350, P(18), P(ca), '#FFFFFF'); x.restore() }
             },
             muscle(x, o) {
-                const P = o.px, sys = o.sys, m = MU[st.pre], th = 24 * (1 - m / 100), m0 = P(9), m1 = P(9 + th), ang = (16 - m * .35) * Math.PI / 180;
+                const P = o.px, sys = o.sys, m = MU[st.pre], th = US.custom.muscle ?? (24 * (1 - m / 100)), m0 = P(9), m1 = P(9 + th), ang = (16 - m * .35) * Math.PI / 180;
                 hl(x, 0, P(1.5), IW, P(1.5), .7, 3); x.fillStyle = 'rgba(2,5,14,.35)'; x.fillRect(0, P(2), IW, P(7)); hl(x, 0, m0, IW, m0, .8, 3);
                 x.save(); x.beginPath(); x.rect(0, m0, IW, m1 - m0); x.clip();
                 for (let i = -40; i < 60; i++) { const X = i * P(2.8) + sys * P(.6); hl(x, X, m1, X + (m1 - m0) / Math.tan(ang), m0, .32, 2) }
                 x.restore(); hl(x, 0, m1, IW, m1, .75, 3); const b = P(9 + th + 14); hl(x, 0, b, IW, b, 1, 6); x.fillStyle = 'rgba(2,5,14,.8)'; x.fillRect(0, b + 4, IW, H)
             },
             heart(x, o) {
-                const P = o.px, sys = o.sys, c = sys * EF[st.pre] / 100 * .9, cx = 320;
+                const P = o.px, sys = o.sys, efVal = US.custom.heart ?? EF[st.pre], c = sys * efVal / 100 * .9, cx = 320;
                 blob(x, cx + P(26), P(62), P(20) * (1 - c * .45), P(34) * (1 - c * .55), .92, .8); blob(x, cx - P(28), P(60), P(18) * (1 - c * .3), P(30) * (1 - c * .4), .9, .7);
                 blob(x, cx + P(26), P(118), P(17) * (1 + c * .25), P(13) * (1 + c * .2), .9, .7); blob(x, cx - P(26), P(116), P(15) * (1 + c * .2), P(12) * (1 + c * .2), .9, .7);
                 hl(x, cx, P(18), cx, P(132), .45, P(7));
@@ -5262,21 +5226,109 @@
 
         function usInfo() {
             const p = st.pre, t = US.t, hr = +$('hr').value || 65, L = []; let ti, sb, bad;
-            if (t === 'sans') { const v = ON[p]; bad = v > 5.8; ti = 'Optic nerve sheath diameter'; L.push(`ONSD ${v.toFixed(1)} mm (normal below 5.8)`, 'Measured 3 mm behind the globe', `ICP trend: ${bad ? 'raised' : 'normal'}`); sb = bad ? 'Possible optic disc edema (SANS)' : 'Within normal limits' }
-            else if (t === 'cardio') { const a = IJ[p]; bad = a > 1.2; ti = 'Internal jugular vein and carotid artery'; L.push(`IJV area ${a.toFixed(2)} cm²`, `Carotid pulse ${hr} bpm`, US.dop ? 'Color Doppler on: yellow toward probe, brown away' : 'Turn on Doppler to see flow'); sb = bad ? 'Cephalad venous engorgement' : 'Normal venous caliber' }
-            else if (t === 'muscle') { const m = MU[p]; bad = m > 3; ti = 'Quadriceps (rectus femoris), long axis'; L.push(`Thickness ${(24 * (1 - m / 100)).toFixed(1)} mm`, `Pennation angle ${(16 - m * .35).toFixed(1)}°`, `Volume change −${m.toFixed(1)}%`); sb = bad ? 'Atrophy warning' : 'Muscle mass preserved' }
-            else { const e = EF[p]; bad = e < 55; ti = 'Apical four-chamber heart view'; L.push(`Heart rate ${hr} bpm`, `Ejection fraction ${e}%`, `Cardiac cycle ${(60 / hr).toFixed(2)} s`); sb = bad ? 'Reduced contractility' : 'Normal systolic function' }
+            if (t === 'sans') { const v = US.custom.sans ?? ON[p]; bad = v > 5.8 || v < 4.0; ti = 'Optic nerve sheath diameter'; L.push(`ONSD ${v.toFixed(1)} mm (normal 4.5–5.8 mm)`, 'Measured 3 mm behind the globe', `ICP trend: ${v > 5.8 ? 'raised' : (v < 4.0 ? 'low' : 'normal')}`); sb = v > 5.8 ? 'Possible optic disc edema (SANS)' : (v < 4.0 ? 'Below normal sheath diameter' : 'Within normal limits') }
+            else if (t === 'cardio') { const a = US.custom.cardio ?? IJ[p]; bad = a > 1.2 || a < 0.5; ti = 'Internal jugular vein and carotid artery'; L.push(`IJV area ${a.toFixed(2)} cm² (normal 0.6–1.2 cm²)`, `Carotid pulse ${hr} bpm`, US.dop ? 'Color Doppler on: yellow toward probe, brown away' : 'Turn on Doppler to see flow'); sb = a > 1.2 ? 'Cephalad venous engorgement / stasis risk' : (a < 0.5 ? 'Hypovolemia / low venous filling' : 'Normal venous caliber') }
+            else if (t === 'muscle') { const m = MU[p], th = US.custom.muscle ?? (24 * (1 - m / 100)); const lossPct = Math.max(0, (24 - th) / 24 * 100); bad = th < 21 || th > 30; ti = 'Quadriceps (rectus femoris), long axis'; L.push(`Thickness ${th.toFixed(1)} mm (normal 21–27 mm)`, `Pennation angle ${(16 - lossPct * .35).toFixed(1)}°`, `Volume change −${lossPct.toFixed(1)}%`); sb = th < 21 ? 'Atrophy warning (increase ARED loading)' : (th > 30 ? 'Possible localized muscle edema / strain' : 'Muscle mass preserved') }
+            else { const e = US.custom.heart ?? EF[p]; bad = e < 55 || e > 75; ti = 'Apical four-chamber heart view'; L.push(`Heart rate ${hr} bpm`, `Ejection fraction ${e}% (normal 55–70%)`, `Cardiac cycle ${(60 / hr).toFixed(2)} s`); sb = e < 55 ? 'Reduced systolic contractility' : (e > 75 ? 'Hyperdynamic state / volume depletion' : 'Normal systolic function') }
             if (US.cal.length == 2) { const [a, b] = US.cal; L.push(`Caliper ${(Math.hypot(a[0] - b[0], a[1] - b[1]) * US.depth / H).toFixed(1)} mm`) }
             $('ut').textContent = ti; $('um').innerHTML = L.join('<br>'); $('ub').textContent = sb; $('ub').style.color = bad ? 'var(--warn)' : 'var(--ok)';
             if ($('sec-ut')) $('sec-ut').textContent = ti;
             if ($('sec-um')) $('sec-um').innerHTML = L.join('<br>');
-            if ($('sec-ub')) { $('sec-ub').textContent = sb; $('sec-ub').style.color = bad ? 'var(--warn)' : 'var(--ok)' }
+            if ($('sec-ub')) { $('sec-ub').textContent = sb; $('sec-ub').style.color = bad ? '#ff6b6b' : '#32d74b' }
+        }
+
+        US.custom = { sans: null, cardio: null, muscle: null, heart: null };
+
+        const US_MANUAL_SPECS = {
+            sans: {
+                label: 'Optic Nerve Sheath Diameter — ONSD (mm) · Normal: 4.5–5.8 mm',
+                step: '0.1',
+                getDefault: () => US.custom.sans ?? ON[st.pre],
+                eval(v) {
+                    if (v >= 4.5 && v <= 5.5) return { state: 'ok', title: 'RESULT OK — WITHIN NORMAL LIMITS', msg: `ONSD of ${v.toFixed(1)} mm is healthy (normal 4.5–5.8 mm). Intracranial pressure and optic nerve sheath are stable.` };
+                    if (v > 5.5 && v <= 5.8) return { state: 'warn', title: 'BORDERLINE — MONITOR CLOSELY', msg: `ONSD of ${v.toFixed(1)} mm is approaching the 5.8 mm SANS threshold. Recheck in 24h and ensure 2.5L hydration.` };
+                    if (v > 5.8) return { state: 'bad', title: 'NOT OK — SANS / ELEVATED ICP ALERT', msg: `ONSD of ${v.toFixed(1)} mm exceeds the 5.8 mm NASA threshold for Spaceflight-Associated Neuro-ocular Syndrome (SANS). Initiate 60-min LBNP session and notify Flight Surgeon.` };
+                    return { state: 'warn', title: 'BELOW NORMAL RANGE — RE-VERIFY', msg: `ONSD of ${v.toFixed(1)} mm is below typical 4.5 mm baseline. Reposition probe 3 mm posterior to globe and re-measure.` };
+                }
+            },
+            cardio: {
+                label: 'Internal Jugular Vein Area — IJV (cm²) · Normal: 0.60–1.20 cm²',
+                step: '0.05',
+                getDefault: () => US.custom.cardio ?? IJ[st.pre],
+                eval(v) {
+                    if (v >= 0.6 && v <= 1.15) return { state: 'ok', title: 'RESULT OK — NORMAL VENOUS CALIBER', msg: `IJV cross-sectional area of ${v.toFixed(2)} cm² is within normal range (0.60–1.20 cm²). Laminar flow preserved.` };
+                    if (v > 1.15 && v <= 1.30) return { state: 'warn', title: 'BORDERLINE — MILD VENOUS ENGORGEMENT', msg: `IJV area of ${v.toFixed(2)} cm² shows mild cephalad fluid-shift distension. Turn on Color Doppler to verify flow.` };
+                    if (v > 1.30) return { state: 'bad', title: 'NOT OK — SEVERE VENOUS ENGORGEMENT / THROMBOSIS RISK', msg: `IJV area of ${v.toFixed(2)} cm² (>1.30 cm²) indicates significant cephalad venous stasis. Schedule LBNP cuff session and inspect for stagnant Doppler flow.` };
+                    return { state: 'warn', title: 'NOT OK — LOW VENOUS FILLING (HYPOVOLEMIA)', msg: `IJV area of ${v.toFixed(2)} cm² (<0.60 cm²) suggests volume depletion/dehydration. Drink 500 mL Oral Rehydration Salts.` };
+                }
+            },
+            muscle: {
+                label: 'Quadriceps Muscle Thickness (mm) · Normal: 21.0–27.0 mm',
+                step: '0.5',
+                getDefault: () => US.custom.muscle ?? +(24 * (1 - MU[st.pre] / 100)).toFixed(1),
+                eval(v) {
+                    if (v >= 22.0 && v <= 27.0) return { state: 'ok', title: 'RESULT OK — MUSCLE MASS PRESERVED', msg: `Rectus femoris thickness of ${v.toFixed(1)} mm is healthy (normal 21–27 mm). ARED resistance protocol is effectively preventing atrophy.` };
+                    if (v >= 20.5 && v < 22.0) return { state: 'warn', title: 'BORDERLINE — EARLY MUSCLE DECONDITIONING', msg: `Thickness of ${v.toFixed(1)} mm shows mild unloading loss (~${Math.round((24 - v) / 24 * 100)}%). Increase ARED squat/deadlift load by 10%.` };
+                    if (v < 20.5) return { state: 'bad', title: 'NOT OK — SIGNIFICANT MUSCLE ATROPHY', msg: `Thickness of ${v.toFixed(1)} mm (<20.5 mm) indicates marked microgravity myofibrillar atrophy. Mandatory 2.5h ARED resistive protocol + high-leucine protein ration.` };
+                    return { state: 'warn', title: 'ABOVE NORMAL — POSSIBLE POST-EVA EDEMA', msg: `Thickness of ${v.toFixed(1)} mm (>27 mm) may reflect acute post-exercise swelling or strain. Rest and re-scan in 12 hours.` };
+                }
+            },
+            heart: {
+                label: 'Left Ventricular Ejection Fraction — LVEF (%) · Normal: 55–70%',
+                step: '1',
+                getDefault: () => US.custom.heart ?? EF[st.pre],
+                eval(v) {
+                    if (v >= 55 && v <= 70) return { state: 'ok', title: 'RESULT OK — NORMAL SYSTOLIC FUNCTION', msg: `Ejection fraction of ${Math.round(v)}% is within normal NASA flight limits (55–70%). Ventricular contractility is nominal.` };
+                    if (v >= 50 && v < 55) return { state: 'warn', title: 'BORDERLINE — MILD CONTRACTILITY DIP', msg: `Ejection fraction of ${Math.round(v)}% is slightly below the 55% lower limit. Correlate with 12-lead ECG and hydration status.` };
+                    if (v < 50) return { state: 'bad', title: 'NOT OK — REDUCED CARDIAC FUNCTION', msg: `Ejection fraction of ${Math.round(v)}% (<50%) indicates impaired left ventricular systolic output. Halt strenuous EVA activity and alert Flight Surgeon.` };
+                    return { state: 'warn', title: 'NOT OK — HYPERDYNAMIC VENTRICULAR STATE', msg: `Ejection fraction of ${Math.round(v)}% (>70%) suggests sympathetic overdrive or hypovolemia. Check heart rate and fluid intake.` };
+                }
+            }
+        };
+
+        function syncManualUltrasoundPrompt() {
+            const spec = US_MANUAL_SPECS[US.t] || US_MANUAL_SPECS.sans;
+            const lbl = $('us-manual-lbl');
+            const inp = $('us-manual-input');
+            if (lbl) lbl.textContent = spec.label;
+            if (inp) {
+                inp.step = spec.step;
+                inp.value = spec.getDefault();
+            }
+            evaluateManualUltrasound(true);
+        }
+
+        function evaluateManualUltrasound(silent) {
+            const spec = US_MANUAL_SPECS[US.t] || US_MANUAL_SPECS.sans;
+            const inp = $('us-manual-input');
+            const box = $('us-manual-result');
+            if (!inp || !box) return;
+            const val = parseFloat(inp.value);
+            if (isNaN(val) || val <= 0) {
+                if (!silent) showToast('Please enter a valid positive ultrasound measurement.');
+                return;
+            }
+            US.custom[US.t] = val;
+            const res = spec.eval(val);
+            const colMap = {
+                ok: { bd: 'rgba(50,215,75,0.5)', bg: 'rgba(50,215,75,0.12)', tx: '#32d74b' },
+                warn: { bd: 'rgba(255,214,10,0.5)', bg: 'rgba(255,214,10,0.12)', tx: '#ffd60a' },
+                bad: { bd: 'rgba(255,59,59,0.6)', bg: 'rgba(255,59,59,0.15)', tx: '#ff4d4d' }
+            }[res.state];
+
+            box.style.borderColor = colMap.bd;
+            box.style.background = colMap.bg;
+            box.innerHTML = `<b style="color:${colMap.tx}; display:block; margin-bottom:3px">● ${res.title}</b><span style="color:#eef3ff">${res.msg}</span>`;
+            usInfo();
+            usDraw();
+            if (!silent) showToast(`${res.title}: ${val}`);
         }
 
         function scan(t) {
             US.t = t; US.depth = { sans: 40, cardio: 40, muscle: 70, heart: 160 }[t]; US.cal = [];
             const d = $('udep'); if (d) d.value = US.depth;
             const sd = $('sec-udep'); if (sd) { sd.value = US.depth; $('sec-depth-lbl').textContent = US.depth + ' mm' }
+            syncManualUltrasoundPrompt();
             usInfo(); usDraw();
         }
 
@@ -5894,7 +5946,6 @@
                     <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-ultrasound','POCUS Ultrasound')">10 POCUS Ultrasound ➔</button>
                     <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-countermeasures','Automated Countermeasures')">11 Countermeasures ➔</button>
                     <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-inventory','Medical Inventory')">12 Medical Inventory ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-hazards','5 NASA Hazards')">13 5 NASA Hazards ➔</button>
                 </div>`;
             }
 
