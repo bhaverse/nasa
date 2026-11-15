@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>CONGEN DABS // Astronaut Health & Mission Telemetry Suite</title>
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&family=Figtree:wght@400;500&display=swap">
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&family=Figtree:wght@400;500&family=Merriweather:wght@400;700;900&family=PT+Serif:wght@400;700&display=swap">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
@@ -254,51 +254,23 @@
         }
 
         @keyframes stickFloat {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-16px);
-            }
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-16px); }
         }
 
         @keyframes stickHop {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-9px);
-            }
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
         }
 
         @keyframes stickEarth {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-3px);
-            }
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
         }
 
         @keyframes stickHeavy {
-
-            0%,
-            100% {
-                transform: translateY(1px) scaleY(0.92);
-            }
-
-            50% {
-                transform: translateY(3px) scaleY(0.84);
-            }
+            0%, 100% { transform: translateY(1px) scaleY(0.92); }
+            50% { transform: translateY(3px) scaleY(0.84); }
         }
 
         .rp {
@@ -841,7 +813,6 @@
         }
 
         @media(max-width:800px) {
-
             .gl-two,
             .gl-sleep {
                 grid-template-columns: 1fr;
@@ -849,7 +820,7 @@
         }
 
         /* =========================================================================
-         CONGEN SITE-WIDE LEFT DOCK / SIDEBAR OVERLAY (FIXED ACROSS ENTIRE SITE)
+         CONGEN SITE-WIDE LEFT DOCK / SIDEBAR OVERLAY (MATTE GRAPHITE & WARM AMBER)
          ========================================================================= */
         #congen-left-sidebar {
             position: fixed;
@@ -857,17 +828,16 @@
             left: 0;
             bottom: 0;
             width: 310px;
-            background: rgba(5, 11, 30, 0.94);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-right: 1px solid rgba(124, 196, 255, 0.25);
+            background: #111215;
+            border-right: 1px solid #262830;
             z-index: 55;
             display: flex;
             flex-direction: column;
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 6px 0 28px rgba(0, 0, 0, 0.75);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            color: #EEF3FF;
+            box-shadow: 8px 0 32px rgba(0, 0, 0, 0.85);
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
+            font-weight: 700;
+            color: #EAE8E1;
         }
 
         #congen-left-sidebar.collapsed {
@@ -889,95 +859,100 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(11, 16, 32, 0.85);
+            padding: 14px 16px;
+            border-bottom: 1px solid #23252c;
+            background: #16181d;
         }
 
         .sb-brand {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #fff;
-            letter-spacing: normal;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #F4F3EF;
+            letter-spacing: 0.04em;
             white-space: nowrap;
         }
 
         .sb-brand span {
             font-size: 11px;
-            font-weight: 500;
+            font-weight: 700;
             padding: 2px 6px;
-            border: 1px solid rgba(124, 196, 255, 0.4);
+            border: 1px solid rgba(242, 184, 102, 0.4);
             border-radius: 4px;
-            color: var(--ink, #7cc4ff);
+            color: #f2b866;
         }
 
         .sb-toggle-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            border: 1px solid rgba(124, 196, 255, 0.35);
-            background: rgba(10, 31, 77, 0.8);
-            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid #2e313a;
+            background: #1d2026;
+            color: #d5d3cd;
             cursor: pointer;
             display: grid;
             place-items: center;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
-            transition: background 0.2s, border-color 0.2s;
+            transition: background 0.18s, border-color 0.18s, color 0.18s;
             flex-shrink: 0;
         }
 
         .sb-toggle-btn:hover {
-            background: rgba(124, 196, 255, 0.25);
-            border-color: #fff;
+            background: #282c35;
+            border-color: #f2b866;
+            color: #fff;
         }
 
         .sb-auth-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px 14px;
-            background: rgba(8, 20, 52, 0.85);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 10px 16px;
+            background: #14161a;
+            border-bottom: 1px solid #23252c;
             font-size: 12.5px;
+            font-weight: 700;
         }
 
         .sb-user-badge {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-weight: 600;
-            color: #8FB2FF;
+            font-weight: 800;
+            color: #ffffff;
         }
 
         .sb-user-dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: #8FB2FF;
-            box-shadow: 0 0 8px #8FB2FF;
+            background: #10b981;
+            box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
         }
 
         .sb-scroll-body {
             flex: 1;
             overflow-y: auto;
-            padding: 12px;
+            padding: 14px 12px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             scrollbar-width: thin;
+            scrollbar-color: #2e313a #111215;
         }
 
         .sb-category-label {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 11.5px;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            color: var(--dust, #9aa5bd);
-            padding: 6px 4px 2px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #f2b866;
+            padding: 8px 6px 2px;
         }
 
         .sb-nav-item {
@@ -985,36 +960,38 @@
             align-items: center;
             justify-content: space-between;
             padding: 8px 10px;
-            border-radius: 8px;
-            color: #eef1f7;
+            border-radius: 6px;
+            color: #EAE8E1;
             text-decoration: none;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 13.5px;
-            font-weight: 500;
-            transition: background 0.18s, color 0.18s, border-color 0.18s;
+            font-weight: 700;
+            transition: background 0.16s, color 0.16s, border-color 0.16s;
             border: 1px solid transparent;
             white-space: nowrap;
         }
 
         .sb-nav-item:hover,
         .sb-nav-item.active {
-            background: rgba(124, 196, 255, 0.14);
-            color: #fff;
-            border-color: rgba(124, 196, 255, 0.25);
+            background: #1b1d24;
+            color: #ffffff;
+            border-color: #2e323d;
         }
 
         .sb-nav-item.active .sb-nav-code {
-            background: var(--ink, #7cc4ff);
-            color: #050B1E;
-            font-weight: 600;
+            background: #f2b866;
+            color: #111215;
+            font-weight: 700;
         }
 
         .sb-nav-badge {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 11px;
+            font-weight: 700;
             padding: 1px 6px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--dust, #9aa5bd);
+            border-radius: 4px;
+            background: #1c1f26;
+            color: #9aa0ac;
             margin-left: 6px;
         }
 
@@ -1026,47 +1003,104 @@
         }
 
         .sb-crew-pill {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 11.5px;
-            font-weight: 500;
+            font-weight: 700;
             padding: 3px 8px;
-            border-radius: 999px;
-            border: 1px solid rgba(124, 196, 255, 0.35);
-            background: rgba(5, 11, 30, 0.8);
-            color: #eef1f7;
+            border-radius: 6px;
+            border: 1px solid #2e313a;
+            background: #181a20;
+            color: #e5e3dc;
             cursor: pointer;
             transition: all 0.18s ease;
         }
 
-        .sb-crew-pill:hover,
-        .sb-nav-item:hover {
-            background: rgba(124, 196, 255, 0.14);
+        .sb-crew-pill:hover {
+            background: #22252e;
             color: #fff;
-            border-color: rgba(124, 196, 255, 0.25);
+            border-color: #f2b866;
         }
 
         .sb-nav-code {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 11.5px;
-            font-weight: 600;
-            color: var(--ink, #7cc4ff);
-            background: rgba(124, 196, 255, 0.1);
+            font-weight: 700;
+            color: #f2b866;
+            background: rgba(242, 184, 102, 0.12);
+            border: 1px solid rgba(242, 184, 102, 0.25);
             padding: 2px 6px;
             border-radius: 4px;
             margin-right: 10px;
         }
 
         .sb-card {
-            background: rgba(8, 20, 52, 0.92);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            padding: 12px;
+            background: #17191f;
+            border: 1px solid #282b34;
+            border-radius: 10px;
+            padding: 13px;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
+            font-weight: 700;
+        }
+
+        .sb-nav-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: #1c1f26;
+            color: #9aa0ac;
+            margin-left: 6px;
+        }
+
+        .sb-crew-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .sb-crew-pill {
+            font-family: 'Figtree', sans-serif;
+            font-size: 11.5px;
+            font-weight: 500;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid #2e313a;
+            background: #181a20;
+            color: #e5e3dc;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .sb-crew-pill:hover {
+            background: #22252e;
+            color: #fff;
+            border-color: #f2b866;
+        }
+
+        .sb-nav-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            color: #f2b866;
+            background: rgba(242, 184, 102, 0.12);
+            border: 1px solid rgba(242, 184, 102, 0.25);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        .sb-card {
+            background: #17191f;
+            border: 1px solid #282b34;
+            border-radius: 10px;
+            padding: 13px;
         }
 
         .sb-footer {
             padding: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(11, 16, 32, 0.9);
+            border-top: 1px solid #23252c;
+            background: #14161a;
         }
 
         /* LOGIN MODAL */
@@ -2351,33 +2385,40 @@
         }
 
         .twin-alert-card {
-            background: rgba(124, 196, 255, .1);
-            border: 1px solid rgba(124, 196, 255, .35);
-            border-radius: 10px;
-            padding: 12px 13px;
+            background: #121418;
+            border: 1px solid #2a2d37;
+            border-left: 3px solid #f2b866;
+            border-radius: 8px;
+            padding: 11px 12px;
             margin-top: 10px;
-            font-size: 13.5px;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
+            font-size: 13px;
+            font-weight: 700;
             line-height: 1.55;
-            color: #eef3ff;
+            color: #EAE8E1;
         }
 
         /* =========================================================================
-           UPPER GAMIFICATION, RANKS & ROUTINE TASKS TOP DASHBOARD (MINIMIZABLE)
+           UPPER GAMIFICATION, RANKS & ROUTINE TASKS TOP DASHBOARD (MATTE GRAPHITE)
            ========================================================================= */
+        #congen-upper-dashboard,
+        #congen-upper-dashboard * {
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif !important;
+        }
+
         #congen-upper-dashboard {
             position: fixed;
             top: 10px;
             right: 16px;
             left: 326px;
             z-index: 52;
-            background: rgba(5, 11, 30, 0.94);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(124, 196, 255, 0.32);
-            border-radius: 14px;
-            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.75);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            color: #EEF3FF;
+            background: #121418;
+            border: 1px solid #282b34;
+            border-radius: 10px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
+            font-weight: 700;
+            color: #EAE8E1;
             transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
             overflow: hidden;
         }
@@ -2404,9 +2445,9 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 8px 14px;
-            background: rgba(11, 16, 32, 0.9);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 9px 16px;
+            background: #17191f;
+            border-bottom: 1px solid #242730;
             flex-wrap: wrap;
         }
 
@@ -2422,14 +2463,14 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 3px 9px;
-            border-radius: 7px;
-            border: 1px solid #fff;
-            background: rgba(124, 196, 255, 0.14);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 3px 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(242, 184, 102, 0.45);
+            background: rgba(242, 184, 102, 0.12);
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 12px;
-            font-weight: 600;
-            color: #fff;
+            font-weight: 700;
+            color: #f2b866;
         }
 
         .ud-xp-wrap {
@@ -2437,13 +2478,14 @@
             align-items: center;
             gap: 8px;
             font-size: 12.5px;
+            font-weight: 700;
         }
 
         .ud-xp-bar {
             width: 110px;
-            height: 7px;
-            background: #050B1E;
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            height: 6px;
+            background: #0b0c0e;
+            border: 1px solid #2b2e38;
             border-radius: 99px;
             overflow: hidden;
         }
@@ -2451,39 +2493,41 @@
         .ud-xp-bar i {
             display: block;
             height: 100%;
-            background: linear-gradient(90deg, #1B3F93, #7cc4ff);
+            background: linear-gradient(90deg, #d97706, #f2b866);
         }
 
         .ud-stat-tag {
             font-size: 12px;
-            color: #9DB4E0;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            padding: 2px 8px;
-            border-radius: 6px;
+            font-weight: 700;
+            color: #9e9c94;
+            background: #1d2027;
+            border: 1px solid #2c2f3a;
+            padding: 2px 9px;
+            border-radius: 5px;
             white-space: nowrap;
         }
 
         .ud-stat-tag b {
-            color: #fff;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            font-weight: 600;
+            color: #f4f3ef;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
+            font-weight: 700;
         }
 
         .ud-btn {
-            background: #7cc4ff;
-            color: #050B1E;
+            background: #f2b866;
+            color: #111215;
             border: none;
-            border-radius: 6px;
-            padding: 4px 10px;
+            border-radius: 5px;
+            padding: 4px 11px;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
         }
 
         .ud-btn:hover {
-            background: #fff;
+            background: #f7cb8b;
         }
 
         .ud-btn:disabled {
@@ -2492,25 +2536,30 @@
         }
 
         .ud-btn-ghost {
-            background: rgba(10, 31, 77, 0.75);
-            color: #EEF3FF;
-            border: 1px solid rgba(124, 196, 255, 0.35);
-            border-radius: 6px;
-            padding: 4px 9px;
+            background: #1d2027;
+            color: #d8d6cf;
+            border: 1px solid #303440;
+            border-radius: 5px;
+            padding: 4px 10px;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 700;
             cursor: pointer;
+            transition: background 0.16s, border-color 0.16s, color 0.16s;
         }
 
         .ud-btn-ghost:hover {
-            background: rgba(124, 196, 255, 0.22);
+            background: #262a34;
+            border-color: #f2b866;
+            color: #fff;
         }
 
         .ud-body {
-            padding: 12px 14px;
+            padding: 12px 16px;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 10px;
+            background: #121418;
         }
 
         @media (max-width: 1000px) {
@@ -2531,23 +2580,26 @@
             justify-content: space-between;
             gap: 10px;
             padding: 10px 12px;
-            background: rgba(8, 20, 52, 0.85);
-            border: 1px solid rgba(124, 196, 255, 0.22);
-            border-radius: 10px;
+            background: #181a20;
+            border: 1px solid #272a34;
+            border-radius: 8px;
         }
 
         .ud-task-item b {
             display: block;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 13.5px;
-            font-weight: 600;
-            color: #fff;
+            font-weight: 700;
+            color: #f4f3ef;
             line-height: 1.25;
             margin-top: 2px;
         }
 
         .ud-task-item small {
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 11.5px;
-            color: #9DB4E0;
+            font-weight: 700;
+            color: #9498a4;
             display: block;
         }
 
@@ -2555,9 +2607,9 @@
             display: none;
             align-items: center;
             gap: 8px;
-            padding: 10px 14px;
-            background: rgba(8, 20, 52, 0.92);
-            border-bottom: 1px solid rgba(124, 196, 255, 0.22);
+            padding: 10px 16px;
+            background: #15171c;
+            border-bottom: 1px solid #262932;
             flex-wrap: wrap;
         }
 
@@ -2566,35 +2618,38 @@
         }
 
         .ud-edit-input {
-            background: rgba(5, 11, 30, 0.95);
-            border: 1px solid rgba(124, 196, 255, 0.38);
-            border-radius: 6px;
+            background: #0d0e12;
+            border: 1px solid #303440;
+            border-radius: 5px;
             padding: 5px 9px;
-            color: #fff;
+            color: #f4f3ef;
             font-size: 12.5px;
+            font-weight: 700;
             outline: none;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
         }
 
         .ud-edit-input:focus {
-            border-color: #7cc4ff;
+            border-color: #f2b866;
         }
 
         .ud-icon-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #9DB4E0;
-            border-radius: 5px;
+            background: #1d2027;
+            border: 1px solid #2d303b;
+            color: #9e9c94;
+            border-radius: 4px;
             padding: 2px 6px;
+            font-family: 'PT Serif', 'Merriweather', Georgia, serif;
             font-size: 11px;
+            font-weight: 700;
             cursor: pointer;
             line-height: 1.2;
         }
 
         .ud-icon-btn:hover {
-            border-color: #7cc4ff;
+            border-color: #f2b866;
             color: #fff;
-            background: rgba(124, 196, 255, 0.15);
+            background: #262934;
         }
 
         /* =========================================================================
@@ -2645,8 +2700,8 @@
             display: inline-block !important;
         }
 
-        #cg #sec-inventory>.lb,
-        #cg #sec-symptom-guide>.lb {
+        #cg #sec-inventory > .lb,
+        #cg #sec-symptom-guide > .lb {
             display: block;
             font-size: 19px !important;
             color: #dce6f7 !important;
@@ -2778,7 +2833,7 @@
             font-size: 17px !important;
         }
 
-        #cg #sec-biometrics .a-box>b {
+        #cg #sec-biometrics .a-box > b {
             font-size: 18px !important;
             text-transform: none !important;
             margin-bottom: 6px !important;
@@ -2805,31 +2860,24 @@
         <div class="ud-bar">
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
                 <span class="ud-lvl-pill" id="ud-lvl-badge">Lvl 1 · <span id="ud-xp-val">600</span> / 1,000 XP</span>
-                <b style="font-size:14px; font-weight:600; color:#fff">Daily Health Checklist</b>
+                <b style="font-size:15px; font-weight:700; color:#f4f3ef">Daily Health Checklist</b>
                 <div class="ud-xp-wrap">
                     <div class="ud-xp-bar"><i id="xpb" style="width:0%"></i></div>
-                    <span id="prompts-progress-lbl" style="font-size:12.5px; font-weight:600; color:#7cc4ff">0 / 4
-                        Done</span>
+                    <span id="prompts-progress-lbl" style="font-size:12px; font-weight:700; color:#f2b866">0 / 4 Done</span>
                 </div>
-                <span class="ud-stat-tag">Streak: <b id="game-streak">14d</b></span>
             </div>
             <div style="display:flex; align-items:center; gap:8px">
-                <button class="ud-btn-ghost" id="ud-add-btn" onclick="toggleChecklistEditor()"
-                    title="Add or Edit Checklist Tasks">+ Add / Edit</button>
-                <button class="ud-btn-ghost" id="ud-min-btn" onclick="toggleUpperDashboard()"
-                    title="Show or Hide Daily Checklist">+ Show Checklist</button>
+                <button class="ud-btn-ghost" id="ud-add-btn" onclick="toggleChecklistEditor()" title="Add or Edit Checklist Tasks">+ Add / Edit</button>
+                <button class="ud-btn-ghost" id="ud-min-btn" onclick="toggleUpperDashboard()" title="Show or Hide Daily Checklist">+ Show Checklist</button>
             </div>
         </div>
 
         <!-- ADD OR EDIT CHECKLIST TASK FORM -->
         <div class="ud-edit-bar" id="ud-edit-bar">
-            <span id="ud-form-mode-lbl" style="font-size:12px; font-weight:600; color:#7cc4ff">New Task:</span>
-            <input type="time" id="ud-input-time" class="ud-edit-input" value="11:00" style="width:105px"
-                aria-label="Task Time">
-            <input type="text" id="ud-input-label" class="ud-edit-input" placeholder="e.g. Pre-EVA Suit O2 Check"
-                style="flex:1; min-width:180px" onkeydown="if(event.key==='Enter') saveChecklistTask()">
-            <input type="number" id="ud-input-xp" class="ud-edit-input" value="150" min="50" max="500" step="50"
-                style="width:82px" title="XP Reward" aria-label="XP Reward">
+            <span id="ud-form-mode-lbl" style="font-size:12px; font-weight:700; color:#f2b866">New Task:</span>
+            <input type="time" id="ud-input-time" class="ud-edit-input" value="11:00" style="width:105px" aria-label="Task Time">
+            <input type="text" id="ud-input-label" class="ud-edit-input" placeholder="e.g. Pre-EVA Suit O2 Check" style="flex:1; min-width:180px" onkeydown="if(event.key==='Enter') saveChecklistTask()">
+            <input type="number" id="ud-input-xp" class="ud-edit-input" value="150" min="50" max="500" step="50" style="width:82px" title="XP Reward" aria-label="XP Reward">
             <button type="button" class="ud-btn" id="ud-save-task-btn" onclick="saveChecklistTask()">Save Task</button>
             <button type="button" class="ud-btn-ghost" onclick="closeChecklistEditor()">Cancel</button>
         </div>
@@ -2843,7 +2891,8 @@
             <div class="sb-brand">
                 CONGEN DABS
             </div>
-            <button class="sb-toggle-btn" id="sbToggleBtn" title="Expand sidebar" aria-label="Toggle sidebar">
+            <button class="sb-toggle-btn" id="sbToggleBtn" title="Expand sidebar"
+                aria-label="Toggle sidebar">
                 ▶
             </button>
         </div>
@@ -2852,12 +2901,12 @@
         <div class="sb-auth-bar">
             <div class="sb-user-badge">
                 <span class="sb-user-dot" id="sb-auth-dot"></span>
-                <span id="sb-user-label">harshita (Online)</span>
+                <b id="sb-user-label" style="font-weight:800; color:#ffffff">harshita (Online)</b>
             </div>
             <div style="display:flex; align-items:center; gap:6px">
-                <label for="sb-switch-crew" style="font-size:11px; font-weight:600; color:#9DB4E0">Switch:</label>
+                <label for="sb-switch-crew" style="font-size:11.5px; font-weight:800; color:#f4f3ef">Crew:</label>
                 <select id="sb-switch-crew" onchange="switchCrewFromSidebar(this.value)" aria-label="Switch crew member"
-                    style="background:rgba(10,31,77,0.85); color:#7cc4ff; border:1px solid rgba(124,196,255,0.45); border-radius:6px; padding:3px 8px; font-size:11.5px; font-weight:600; cursor:pointer; outline:none">
+                    style="background:#1c1f26; color:#f2b866; border:1px solid #303440; border-radius:5px; padding:3px 8px; font-size:11.5px; font-weight:800; cursor:pointer; outline:none">
                     <option value="harshita">Harshita</option>
                     <option value="bhavika">Bhavika</option>
                     <option value="samiyah">Samiyah</option>
@@ -2872,8 +2921,8 @@
 
             <!-- ACTIVE MEDICAL SOS DISPATCH BANNER -->
             <div class="sos-banner-active" id="sos-active-panel">
-                <b style="font-size:14px; color:#fff; display:block; margin-bottom:4px">MEDICAL SOS ACTIVATED</b>
-                <div style="font-size:12px; line-height:1.4">
+                <b style="font-family:'PT Serif', 'Merriweather', Georgia, serif; font-size:14px; font-weight:700; color:#fff; display:block; margin-bottom:4px">MEDICAL SOS ACTIVATED</b>
+                <div style="font-size:12px; font-weight:700; line-height:1.4">
                     <b>Crew member:</b> <span id="sos-crew">Harshita</span><br>
                     <b>Location:</b> <span id="sos-loc">Lunar Rover — Airlock 2</span><br>
                     <b>Heart rate:</b> <span id="sos-hr">132 bpm</span> | <b>SpO2:</b> <span
@@ -2881,7 +2930,7 @@
                     <b>Symptom:</b> Chest discomfort
                 </div>
                 <div
-                    style="background:rgba(0,0,0,.4); padding:6px 8px; border-radius:6px; margin:8px 0; font-size:11px">
+                    style="background:rgba(0,0,0,.4); padding:6px 8px; border-radius:6px; margin:8px 0; font-size:11px; font-weight:700">
                     <b>Actions:</b><br>
                     1. Stay still &amp; do not remove suit<br>
                     2. Crew Medical Officer en route<br>
@@ -2894,21 +2943,17 @@
             </div>
 
             <!-- PERSONAL HEALTH DIGITAL TWIN BASELINE CARD -->
-            <div class="sb-card" id="twin-card-wrap" style="border-color:rgba(124, 196, 255, 0.35)">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px">
-                    <span style="font-size:11px; font-weight:600; color:#7cc4ff">Health Digital Twin</span>
+            <div class="sb-card" id="twin-card-wrap">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px">
+                    <span style="font-family:'PT Serif', 'Merriweather', Georgia, serif; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:#d8d6cf">Digital Twin</span>
                     <span id="twin-risk-badge"
-                        style="font-size:10.5px; font-weight:600; padding:1px 6px; border:1px solid #8FB2FF; border-radius:4px; color:#8FB2FF">Predictive
-                        · Nominal</span>
+                        style="font-family:'PT Serif', 'Merriweather', Georgia, serif; font-size:10.5px; font-weight:700; padding:2px 6px; border:1px solid #f2b866; border-radius:4px; color:#f2b866">Predictive · Nominal</span>
                 </div>
-                <b style="font-size:15px; font-weight:600; color:#fff; display:block" id="twin-name">Harshita
-                    (Commander)</b>
+                <b style="font-family:'PT Serif', 'Merriweather', Georgia, serif; font-size:15.5px; font-weight:700; color:#f4f3ef; display:block" id="twin-name">Harshita (Commander)</b>
 
                 <div class="twin-alert-card" id="twin-alert-box">
-                    <b style="color:#7cc4ff; display:block; margin-bottom:10px; font-size:14px"
-                        id="twin-pred-header">24h Predictive Trajectory:</b>
-                    <div id="twin-analysis" style="display:flex; flex-direction:column; gap:12px">Resting heart rate is
-                        normally 58–64 bpm. Today it is 71 bpm after two
+                    <b style="font-family:'PT Serif', 'Merriweather', Georgia, serif; color:#f2b866; display:block; margin-bottom:8px; font-size:13.5px; font-weight:700" id="twin-pred-header">24h Predictive Trajectory:</b>
+                    <div id="twin-analysis" style="display:flex; flex-direction:column; gap:10px; font-weight:700">Resting heart rate is normally 58–64 bpm. Today it is 71 bpm after two
                         nights of reduced sleep, high workload, and low fluid intake. Risk of fatigue-related
                         performance decline is rising.</div>
                 </div>
@@ -2916,36 +2961,24 @@
 
             <!-- SITE-WIDE SECTION LINKS -->
             <div class="sb-category-label">Introduction &amp; Tutorial</div>
-            <a href="#hero" class="sb-nav-item"><span><span
-                        class="sb-nav-code">01</span>Introduction</span><span>➔</span></a>
-            <a href="#traj" class="sb-nav-item"><span><span class="sb-nav-code">02</span>Different Planets
-                    Route</span><span>➔</span></a>
-            <a href="#reel" class="sb-nav-item"><span><span class="sb-nav-code">03</span>Tutorial to use
-                    Congen</span><span>➔</span></a>
+            <a href="#hero" class="sb-nav-item"><span><span class="sb-nav-code">01</span>Introduction</span><span>➔</span></a>
+            <a href="#traj" class="sb-nav-item"><span><span class="sb-nav-code">02</span>Different Planets Route</span><span>➔</span></a>
+            <a href="#reel" class="sb-nav-item"><span><span class="sb-nav-code">03</span>Tutorial to use Congen</span><span>➔</span></a>
 
             <div class="sb-category-label">Spacecraft &amp; Telemetry</div>
-            <a href="#sec-builder" class="sb-nav-item"><span><span class="sb-nav-code">04</span>Build Your
-                    Spacecraft</span><span>➔</span></a>
-            <a href="#sec-biometrics" class="sb-nav-item"><span><span class="sb-nav-code">05</span>Biometric
-                    Readings</span><span>➔</span></a>
-            <a href="#glance" class="sb-nav-item"><span><span class="sb-nav-code">06</span>Vitals · At a
-                    glance</span><span>➔</span></a>
+            <a href="#sec-builder" class="sb-nav-item"><span><span class="sb-nav-code">04</span>Build Your Spacecraft</span><span>➔</span></a>
+            <a href="#sec-biometrics" class="sb-nav-item"><span><span class="sb-nav-code">05</span>Biometric Readings</span><span>➔</span></a>
+            <a href="#glance" class="sb-nav-item"><span><span class="sb-nav-code">06</span>Vitals · At a glance</span><span>➔</span></a>
 
             <div class="sb-category-label">Diagnostics &amp; Action</div>
-            <a href="#sec-atlas" class="sb-nav-item"><span><span class="sb-nav-code">07</span>3D Anatomy
-                    Atlas</span><span>➔</span></a>
-            <a href="#sec-ultrasound" class="sb-nav-item"><span><span class="sb-nav-code">08</span>Diagnostic
-                    Ultrasound</span><span>➔</span></a>
-            <a href="#sec-countermeasures" class="sb-nav-item"><span><span class="sb-nav-code">09</span>Automated
-                    Countermeasures</span><span>➔</span></a>
-            <a href="#sec-inventory" class="sb-nav-item"><span><span class="sb-nav-code">10</span>Medical
-                    Inventory</span><span>➔</span></a>
-            <a href="#sec-symptom-guide" class="sb-nav-item"><span><span class="sb-nav-code">11</span>What to Use
-                    Guide</span><span>➔</span></a>
+            <a href="#sec-atlas" class="sb-nav-item"><span><span class="sb-nav-code">07</span>3D Anatomy Atlas</span><span>➔</span></a>
+            <a href="#sec-ultrasound" class="sb-nav-item"><span><span class="sb-nav-code">08</span>Diagnostic Ultrasound</span><span>➔</span></a>
+            <a href="#sec-countermeasures" class="sb-nav-item"><span><span class="sb-nav-code">09</span>Automated Countermeasures</span><span>➔</span></a>
+            <a href="#sec-inventory" class="sb-nav-item"><span><span class="sb-nav-code">10</span>Medical Inventory</span><span>➔</span></a>
+            <a href="#sec-symptom-guide" class="sb-nav-item"><span><span class="sb-nav-code">11</span>What to Use Guide</span><span>➔</span></a>
 
             <div class="sb-category-label">Save &amp; Export</div>
-            <a href="#sec-save-gmail" class="sb-nav-item"><span><span class="sb-nav-code">12</span>Save
-                    updates</span><span>➔</span></a>
+            <a href="#sec-save-gmail" class="sb-nav-item"><span><span class="sb-nav-code">12</span>Save updates</span><span>➔</span></a>
 
         </div>
 
@@ -3013,13 +3046,10 @@
             <div class="layer dustveil" data-s=".5"></div>
 
             <div class="lede" data-lede>
-                <p class="eyebrow"
-                    style="margin:0 0 .8rem; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">
-                    Introduction</p>
+                <p class="eyebrow" style="margin:0 0 .8rem; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">Introduction</p>
                 <h1>Congen a day, keeps infectivity away.</h1>
                 <p>Congen: your health, mission ready.
-                    A self assessment health monitoring system that lets astronauts understand their own body, spot
-                    problems early, and know what to do next, even when Earth is minutes or hours away.</p>
+A self assessment health monitoring system that lets astronauts understand their own body, spot problems early, and know what to do next, even when Earth is minutes or hours away.</p>
             </div>
             <div class="caption" data-cap>See it, know it, and act on it.</div>
         </div>
@@ -3028,9 +3058,7 @@
     <!-- STEP 2 OF 4: TRAJECTORY ROUTE STAGE -->
     <section class="traj" id="traj" aria-label="Trajectory">
         <div class="pin">
-            <p class="eyebrow"
-                style="background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">
-                How your body handles different planets</p>
+            <p class="eyebrow" style="background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">How your body handles different planets</p>
             <h2 id="routeH">The route from Earth to the Moon, drawn as you scroll.</h2>
             <div class="scene" id="scene">
                 <svg id="routeSvg" viewBox="0 0 1000 380" role="img"
@@ -3055,17 +3083,12 @@
                     <circle id="earth" cx="90" cy="300" r="36" fill="url(#eg)" tabindex="0" role="button"
                         aria-label="Earth: show or hide the destination panel" aria-expanded="true" />
                     <!-- Earth 1.00g Stickman -->
-                    <g class="grav-stickman" style="animation: stickEarth 2.2s ease-in-out infinite"
-                        pointer-events="none">
-                        <text x="90" y="218" text-anchor="middle" fill="#7cc4ff" font-size="11" font-weight="700"
-                            font-family="JetBrains Mono, monospace">1.00 g</text>
+                    <g class="grav-stickman" style="animation: stickEarth 2.2s ease-in-out infinite" pointer-events="none">
+                        <text x="90" y="218" text-anchor="middle" fill="#7cc4ff" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">1.00 g</text>
                         <circle cx="90" cy="230" r="5" fill="none" stroke="#eef1f7" stroke-width="2.2" />
-                        <line x1="90" y1="235" x2="90" y2="250" stroke="#eef1f7" stroke-width="2.2"
-                            stroke-linecap="round" />
-                        <path d="M81 242 L90 237 L99 242" fill="none" stroke="#eef1f7" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M83 263 L90 250 L97 263" fill="none" stroke="#eef1f7" stroke-width="2.2"
-                            stroke-linecap="round" stroke-linejoin="round" />
+                        <line x1="90" y1="235" x2="90" y2="250" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round" />
+                        <path d="M81 242 L90 237 L99 242" fill="none" stroke="#eef1f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M83 263 L90 250 L97 263" fill="none" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
                     </g>
                     <text x="90" y="354" text-anchor="middle" fill="#9aa5bd" font-size="15"
                         font-family="Figtree, Helvetica, Arial, sans-serif" pointer-events="none">Earth</text>
@@ -3087,58 +3110,46 @@
     <!-- STEP 3 OF 4: MISSION REEL STAGE -->
     <section class="reel" id="reel" aria-label="Mission reel">
         <div class="pin">
-            <p class="eyebrow"
-                style="padding:0 clamp(1rem,5vw,4rem); background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">
-                Tutorial to use Congen</p>
+            <p class="eyebrow" style="padding:0 clamp(1rem,5vw,4rem); background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">Tutorial to use Congen</p>
             <h2>How to use Congen: five steps from biometrics to action.</h2>
             <div class="track" id="track">
                 <article class="frame">
-                    <div class="in" style="--g:radial-gradient(circle,#ffb35a,transparent 70%)"><span class="t">STEP
-                            01</span>
+                    <div class="in" style="--g:radial-gradient(circle,#ffb35a,transparent 70%)"><span class="t">STEP 01</span>
                         <div>
                             <h3>Enter Your Biometrics</h3>
-                            <p>Log your blood pressure, heart rate, blood glucose, core temperature, and sleep hours
-                                into the Self-Assessment Vitals Log or Biometrics Sensor Inputs.</p>
+                            <p>Log your blood pressure, heart rate, blood glucose, core temperature, and sleep hours into the Self-Assessment Vitals Log or Biometrics Sensor Inputs.</p>
                         </div><span class="km">01 / Biometrics</span>
                     </div>
                 </article>
                 <article class="frame">
-                    <div class="in" style="--g:radial-gradient(circle,#6fb3ee,transparent 70%)"><span class="t">STEP
-                            02</span>
+                    <div class="in" style="--g:radial-gradient(circle,#6fb3ee,transparent 70%)"><span class="t">STEP 02</span>
                         <div>
                             <h3>Check Your Vitals at a Glance</h3>
-                            <p>Switch between crew members in Vitals at a Glance to inspect live ECG strips, 7-day vital
-                                trends, stress levels, and daily target rings on one page.</p>
+                            <p>Switch between crew members in Vitals at a Glance to inspect live ECG strips, 7-day vital trends, stress levels, and daily target rings on one page.</p>
                         </div><span class="km">02 / Vitals</span>
                     </div>
                 </article>
                 <article class="frame">
-                    <div class="in" style="--g:radial-gradient(circle,#bfe6ff,transparent 70%)"><span class="t">STEP
-                            03</span>
+                    <div class="in" style="--g:radial-gradient(circle,#bfe6ff,transparent 70%)"><span class="t">STEP 03</span>
                         <div>
                             <h3>Find the Issue</h3>
-                            <p>Inspect glowing flagged systems on the 3D Anatomy Atlas, measure optic nerve or cardiac
-                                dimensions on POCUS Ultrasound, and consult COSMO for symptom triage.</p>
+                            <p>Inspect glowing flagged systems on the 3D Anatomy Atlas, measure optic nerve or cardiac dimensions on POCUS Ultrasound, and consult COSMO for symptom triage.</p>
                         </div><span class="km">03 / Diagnose</span>
                     </div>
                 </article>
                 <article class="frame">
-                    <div class="in" style="--g:radial-gradient(circle,#c9a8ff,transparent 70%)"><span class="t">STEP
-                            04</span>
+                    <div class="in" style="--g:radial-gradient(circle,#c9a8ff,transparent 70%)"><span class="t">STEP 04</span>
                         <div>
                             <h3>Check Inventory</h3>
-                            <p>Open the Medical Inventory &amp; What to Use Guide to locate medications, dressings, and
-                                ultrasound gel across Lockers A, B, and C and verify remaining stock.</p>
+                            <p>Open the Medical Inventory &amp; What to Use Guide to locate medications, dressings, and ultrasound gel across Lockers A, B, and C and verify remaining stock.</p>
                         </div><span class="km">04 / Inventory</span>
                     </div>
                 </article>
                 <article class="frame">
-                    <div class="in" style="--g:radial-gradient(circle,#e8b86a,transparent 70%)"><span class="t">STEP
-                            05</span>
+                    <div class="in" style="--g:radial-gradient(circle,#e8b86a,transparent 70%)"><span class="t">STEP 05</span>
                         <div>
                             <h3>Take Action</h3>
-                            <p>Execute prescribed countermeasures, complete scheduled routine prompts to earn XP, or
-                                trigger the red Medical SOS button to alert the Crew Medical Officer.</p>
+                            <p>Execute prescribed countermeasures, complete scheduled routine prompts to earn XP, or trigger the red Medical SOS button to alert the Crew Medical Officer.</p>
                         </div><span class="km">05 / Action</span>
                     </div>
                 </article>
@@ -3152,21 +3163,14 @@
             <header id="sec-builder" style="flex-direction: column; align-items: stretch; gap: 10px;">
                 <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
                     <div>
-                        <h2
-                            style="font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin: 0;">
-                            Build Your Spacecraft</h2>
+                        <h2 style="font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin: 0;">Build Your Spacecraft</h2>
                     </div>
-                    <button type="button" id="spacecraft-min-btn" onclick="toggleSpacecraftBar()"
-                        style="padding: 4px 10px; font-size: 12px; font-weight: 600;">– Minimise</button>
+                    <button type="button" id="spacecraft-min-btn" onclick="toggleSpacecraftBar()" style="padding: 4px 10px; font-size: 12px; font-weight: 600;">– Minimise</button>
                 </div>
-                <div id="spacecraft-ctl-body"
-                    style="display:flex; flex-direction:column; gap:10px; width:100%; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.12);">
+                <div id="spacecraft-ctl-body" style="display:flex; flex-direction:column; gap:10px; width:100%; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.12);">
                     <div class="ctl" style="width:100%; justify-content:space-between;">
-                        <div class="cb">Mission ID <input type="text" id="b-name"
-                                value="ARTEMIS-III // LUNAR SOUTH POLE" oninput="renderSoftwarePreview()"
-                                style="width:230px"></div>
-                        <div class="cb">Crew Count <input type="number" id="b-crew" value="4" min="1" max="12"
-                                oninput="renderSoftwarePreview()" style="width:64px"></div>
+                        <div class="cb">Mission ID <input type="text" id="b-name" value="ARTEMIS-III // LUNAR SOUTH POLE" style="width:230px"></div>
+                        <div class="cb">Crew Count <input type="number" id="b-crew" value="4" min="1" max="12" style="width:64px"></div>
                         <div class="cb">Astronaut
                             <select id="astro-twin" onchange="switchAstronautTwin(this.value)">
                                 <option value="harshita">Harshita (Commander)</option>
@@ -3175,13 +3179,10 @@
                                 <option value="amna">Amna (Flight Engineer)</option>
                                 <option value="divyanshi">Divyanshi (Payload Officer)</option>
                             </select>
-                            <button type="button" id="astro-edit-btn" onclick="toggleAstroNameEdit()"
-                                title="Edit Astronaut Name" style="padding:3px 8px; font-size:13px">✎ Edit</button>
+                            <button type="button" id="astro-edit-btn" onclick="toggleAstroNameEdit()" title="Edit Astronaut Name" style="padding:3px 8px; font-size:13px">✎ Edit</button>
                             <span id="astro-edit-wrap" style="display:none; align-items:center; gap:5px">
-                                <input type="text" id="astro-custom-name" placeholder="Enter astronaut name"
-                                    style="width:165px" onkeydown="if(event.key==='Enter') saveAstroCustomName()">
-                                <button type="button" class="go" onclick="saveAstroCustomName()"
-                                    style="padding:3px 9px; font-size:13px">Save</button>
+                                <input type="text" id="astro-custom-name" placeholder="Enter astronaut name" style="width:165px" onkeydown="if(event.key==='Enter') saveAstroCustomName()">
+                                <button type="button" class="go" onclick="saveAstroCustomName()" style="padding:3px 9px; font-size:13px">Save</button>
                             </span>
                         </div>
                         <div class="cb">Domain <select id="dom" onchange="syncEnvFromDom(this.value)">
@@ -3197,103 +3198,53 @@
                                 <option value="mars">Mars Transit – Day 180</option>
                                 <option value="iss">ISS Exp. 71 – SANS Alert</option>
                             </select></div>
-                        <div class="cb" id="lat">Earth latency: <input type="text" id="lat-input" value="0.2 s"
-                                aria-label="Earth latency" style="width:110px"
-                                oninput="updateCustomLatency(this.value)"></div>
+                        <div class="cb" id="lat">Earth latency: <input type="text" id="lat-input" value="0.2 s" aria-label="Earth latency" style="width:110px" oninput="updateCustomLatency(this.value)"></div>
                     </div>
-                    <div id="sec-environments"
-                        style="display:flex; flex-direction:column; gap:18px; background:rgba(6, 15, 38, 0.85); border:1px solid rgba(255,255,255,0.28); border-radius:14px; padding:22px 24px; margin-top:6px;">
-                        <div
-                            style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+                    <div id="sec-environments" style="display:flex; flex-direction:column; gap:18px; background:rgba(6, 15, 38, 0.85); border:1px solid rgba(255,255,255,0.28); border-radius:14px; padding:22px 24px; margin-top:6px;">
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
                             <div class="ctl" style="gap:10px;">
-                                <button class="on" id="btn-env-craft" onclick="selectEnv('craft')"
-                                    style="font-size:15.5px; font-weight:600; padding:8px 16px; border-radius:8px;">Deep
-                                    Space</button>
-                                <button id="btn-env-station" onclick="selectEnv('station')"
-                                    style="font-size:15.5px; font-weight:600; padding:8px 16px; border-radius:8px;">Space
-                                    Station</button>
-                                <button id="btn-env-rover" onclick="selectEnv('rover')"
-                                    style="font-size:15.5px; font-weight:600; padding:8px 16px; border-radius:8px;">Planetary
-                                    Rover</button>
-                                <button id="btn-env-base" onclick="selectEnv('base')"
-                                    style="font-size:15.5px; font-weight:600; padding:8px 16px; border-radius:8px;">Lunar/Martian
-                                    Base</button>
+                                <button class="on" id="btn-env-craft" onclick="selectEnv('craft')" style="font-size:15.5px; font-weight:600; padding:8px 16px; border-radius:8px;">Deep Space</button>
+                                <button id="btn-env-station" onclick="selectEnv('station')" style="font-size:15.5px; font-weight:600; padding:8px 16px; border-radius:8px;">Space Station</button>
+                                <button id="btn-env-rover" onclick="selectEnv('rover')" style="font-size:15.5px; font-weight:600; padding:8px 16px; border-radius:8px;">Planetary Rover</button>
+                                <button id="btn-env-base" onclick="selectEnv('base')" style="font-size:15.5px; font-weight:600; padding:8px 16px; border-radius:8px;">Lunar/Martian Base</button>
                             </div>
                             <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-                                <button onclick="applyActiveEnvironment()"
-                                    style="padding:8px 16px; font-size:15.5px; font-weight:600; border-radius:8px;">Apply
-                                    Env Baseline</button>
+                                <button onclick="applyActiveEnvironment()" style="padding:8px 16px; font-size:15.5px; font-weight:600; border-radius:8px;">Apply Env Baseline</button>
                             </div>
                         </div>
 
-                        <div
-                            style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px;">
-                            <div
-                                style="background:rgba(5,11,30,.9); padding:14px 16px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
-                                <span
-                                    style="color:#b8ccee; font-size:13.5px; font-weight:600; display:block; margin-bottom:6px;">Active
-                                    Environment</span>
-                                <b id="env-title"
-                                    style="font-size:18px; font-weight:700; color:#fff; line-height:1.3;">Deep Space
-                                    Spacecraft</b>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px;">
+                            <div style="background:rgba(5,11,30,.9); padding:14px 16px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
+                                <span style="color:#b8ccee; font-size:13.5px; font-weight:600; display:block; margin-bottom:6px;">Active Environment</span>
+                                <b id="env-title" style="font-size:18px; font-weight:700; color:#fff; line-height:1.3;">Deep Space Spacecraft</b>
                                 <span id="env-desc" style="display:none"></span>
                             </div>
-                            <div
-                                style="background:rgba(5,11,30,.9); padding:14px 16px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
-                                <span
-                                    style="color:#b8ccee; font-size:13.5px; font-weight:600; display:block; margin-bottom:6px;">Gravity
-                                    Level</span>
-                                <b id="env-grav"
-                                    style="font-size:18px; font-weight:700; color:#fff; line-height:1.3;">0.00 G
-                                    (Weightless)</b>
+                            <div style="background:rgba(5,11,30,.9); padding:14px 16px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
+                                <span style="color:#b8ccee; font-size:13.5px; font-weight:600; display:block; margin-bottom:6px;">Gravity Level</span>
+                                <b id="env-grav" style="font-size:18px; font-weight:700; color:#fff; line-height:1.3;">0.00 G (Weightless)</b>
                             </div>
-                            <div
-                                style="background:rgba(5,11,30,.9); padding:14px 16px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
-                                <span
-                                    style="color:#b8ccee; font-size:13.5px; font-weight:600; display:block; margin-bottom:6px;">Radiation
-                                    Flux</span>
-                                <b id="env-rad"
-                                    style="font-size:18px; font-weight:700; color:var(--warn); line-height:1.3;">1.45
-                                    mSv / day</b>
+                            <div style="background:rgba(5,11,30,.9); padding:14px 16px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
+                                <span style="color:#b8ccee; font-size:13.5px; font-weight:600; display:block; margin-bottom:6px;">Radiation Flux</span>
+                                <b id="env-rad" style="font-size:18px; font-weight:700; color:var(--warn); line-height:1.3;">1.45 mSv / day</b>
                             </div>
-                            <div
-                                style="background:rgba(5,11,30,.9); padding:14px 16px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
-                                <span
-                                    style="color:#b8ccee; font-size:13.5px; font-weight:600; display:block; margin-bottom:6px;">Cabin
-                                    Pressure</span>
-                                <b id="env-press"
-                                    style="font-size:18px; font-weight:700; color:#fff; line-height:1.3;">101.3 kPa</b>
+                            <div style="background:rgba(5,11,30,.9); padding:14px 16px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
+                                <span style="color:#b8ccee; font-size:13.5px; font-weight:600; display:block; margin-bottom:6px;">Cabin Pressure</span>
+                                <b id="env-press" style="font-size:18px; font-weight:700; color:#fff; line-height:1.3;">101.3 kPa</b>
                             </div>
-                            <div
-                                style="background:rgba(5,11,30,.9); padding:14px 16px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
-                                <span
-                                    style="color:#b8ccee; font-size:13.5px; font-weight:600; display:block; margin-bottom:6px;">Dust
-                                    Hazard</span>
-                                <b id="env-dust"
-                                    style="font-size:18px; font-weight:700; color:var(--ok); line-height:1.3;">Zero
-                                    (Vacuum)</b>
+                            <div style="background:rgba(5,11,30,.9); padding:14px 16px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
+                                <span style="color:#b8ccee; font-size:13.5px; font-weight:600; display:block; margin-bottom:6px;">Dust Hazard</span>
+                                <b id="env-dust" style="font-size:18px; font-weight:700; color:var(--ok); line-height:1.3;">Zero (Vacuum)</b>
                             </div>
                         </div>
 
-                        <div
-                            style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
-                            <div
-                                style="background:rgba(5,11,30,.88); padding:16px 18px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
-                                <b
-                                    style="color:#7cc4ff; font-size:16px; font-weight:700; display:block; margin-bottom:6px;">Medical
-                                    Directives:</b>
-                                <div id="env-directives" style="color:#eef3ff; font-size:16px; line-height:1.55;">2.5L
-                                    daily hydration target; passive thermal roll &amp; sleep ear protection; keep
-                                    water-wall storm shelter primed.</div>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;">
+                            <div style="background:rgba(5,11,30,.88); padding:16px 18px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
+                                <b style="color:#7cc4ff; font-size:16px; font-weight:700; display:block; margin-bottom:6px;">Medical Directives:</b>
+                                <div id="env-directives" style="color:#eef3ff; font-size:16px; line-height:1.55;">2.5L daily hydration target; passive thermal roll &amp; sleep ear protection; keep water-wall storm shelter primed.</div>
                             </div>
-                            <div
-                                style="background:rgba(5,11,30,.88); padding:16px 18px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
-                                <b
-                                    style="color:var(--warn); font-size:16px; font-weight:700; display:block; margin-bottom:6px;">Dominant
-                                    Risk:</b>
-                                <span id="env-risk"
-                                    style="color:#fff; font-size:16px; line-height:1.55; display:block;">Space radiation
-                                    DNA ionization &amp; neuro-vestibular motion sickness.</span>
+                            <div style="background:rgba(5,11,30,.88); padding:16px 18px; border:1px solid rgba(255,255,255,0.22); border-radius:10px;">
+                                <b style="color:var(--warn); font-size:16px; font-weight:700; display:block; margin-bottom:6px;">Dominant Risk:</b>
+                                <span id="env-risk" style="color:#fff; font-size:16px; line-height:1.55; display:block;">Space radiation DNA ionization &amp; neuro-vestibular motion sickness.</span>
                             </div>
                         </div>
                     </div>
@@ -3306,181 +3257,106 @@
                     <!-- BIOMETRIC READINGS (ABOVE VITALS AT A GLANCE) -->
                     <div class="pn" id="sec-biometrics">
                         <div class="cg-sec-hd" style="margin-bottom:8px">
-                            <p class="eyebrow"
-                                style="margin:0; background: linear-gradient(90deg, #ff4d4d, #ff9933, #ffee55); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">
-                                Biometric Readings</p>
+                            <p class="eyebrow" style="margin:0; background: linear-gradient(90deg, #ff4d4d, #ff9933, #ffee55); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">Biometric Readings</p>
                         </div>
-                        <span class="lb"
-                            style="display:block; margin-bottom:10px; line-height:1.55; font-family:'Space Grotesk', sans-serif !important; font-size:15px !important; font-weight:400 !important; color:var(--dim) !important;">Log
-                            your physiological sensor readings below. Click any <b style="color:var(--ink)">i</b> button
-                            to see how to measure that metric in spaceflight and its normal NASA range.</span>
+                        <span class="lb" style="display:block; margin-bottom:10px; line-height:1.55; font-family:'Space Grotesk', sans-serif !important; font-size:15px !important; font-weight:400 !important; color:var(--dim) !important;">Log your physiological sensor readings below. Click any <b style="color:var(--ink)">i</b> button to see how to measure that metric in spaceflight and its normal NASA range.</span>
 
                         <div class="cm" style="margin-top:14px">
                             <div class="row" style="margin-bottom:18px">
-                                <b style="font-size:22px; font-weight:700; color:#fff">Sensor Readings &amp;
-                                    Checkers</b>
-                                <button onclick="resetNominal()"
-                                    style="font-size:16px; font-weight:600; padding:8px 16px; border-radius:8px">Reset
-                                    to Normal</button>
+                                <b style="font-size:22px; font-weight:700; color:#fff">Sensor Readings &amp; Checkers</b>
+                                <button onclick="resetNominal()" style="font-size:16px; font-weight:600; padding:8px 16px; border-radius:8px">Reset to Normal</button>
                             </div>
                             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px">
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-sys"><span>BP Check · Systolic
-                                            (mmHg)</span><button type="button" class="bio-info-btn"
-                                            onclick="showBioInfo('sys')"
-                                            title="How to measure Systolic BP">i</button></label>
-                                    <input type="number" id="sec-sys" value="120"
-                                        onchange="syncFromSecVitals('sys',this.value)">
+                                    <label class="bio-lbl-row" for="sec-sys"><span>BP Check · Systolic (mmHg)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('sys')" title="How to measure Systolic BP">i</button></label>
+                                    <input type="number" id="sec-sys" value="120" onchange="syncFromSecVitals('sys',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-dia"><span>BP Check · Diastolic
-                                            (mmHg)</span><button type="button" class="bio-info-btn"
-                                            onclick="showBioInfo('dia')"
-                                            title="How to measure Diastolic BP">i</button></label>
-                                    <input type="number" id="sec-dia" value="80"
-                                        onchange="syncFromSecVitals('dia',this.value)">
+                                    <label class="bio-lbl-row" for="sec-dia"><span>BP Check · Diastolic (mmHg)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('dia')" title="How to measure Diastolic BP">i</button></label>
+                                    <input type="number" id="sec-dia" value="80" onchange="syncFromSecVitals('dia',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-hr"><span>Heart Rate (BPM)</span><button
-                                            type="button" class="bio-info-btn" onclick="showBioInfo('hr')"
-                                            title="How to measure Heart Rate">i</button></label>
-                                    <input type="number" id="sec-hr" value="65"
-                                        onchange="syncFromSecVitals('hr',this.value)">
+                                    <label class="bio-lbl-row" for="sec-hr"><span>Heart Rate (BPM)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('hr')" title="How to measure Heart Rate">i</button></label>
+                                    <input type="number" id="sec-hr" value="65" onchange="syncFromSecVitals('hr',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-resp"><span>Respiratory Rate Checker
-                                            (br/min)</span><button type="button" class="bio-info-btn"
-                                            onclick="showBioInfo('resp')"
-                                            title="How to measure Respiratory Rate">i</button></label>
-                                    <input type="number" id="sec-resp" value="14"
-                                        onchange="syncFromSecVitals('resp',this.value)">
+                                    <label class="bio-lbl-row" for="sec-resp"><span>Respiratory Rate Checker (br/min)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('resp')" title="How to measure Respiratory Rate">i</button></label>
+                                    <input type="number" id="sec-resp" value="14" onchange="syncFromSecVitals('resp',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-stress"><span>Stress Level Checker
-                                            (1–10)</span><button type="button" class="bio-info-btn"
-                                            onclick="showBioInfo('stress')"
-                                            title="How to measure Stress Level">i</button></label>
-                                    <input type="number" id="sec-stress" min="1" max="10" value="4"
-                                        onchange="syncFromSecVitals('stress',this.value)">
+                                    <label class="bio-lbl-row" for="sec-stress"><span>Stress Level Checker (1–10)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('stress')" title="How to measure Stress Level">i</button></label>
+                                    <input type="number" id="sec-stress" min="1" max="10" value="4" onchange="syncFromSecVitals('stress',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-hyd"><span>Hydration Checker (% of
-                                            2.5L)</span><button type="button" class="bio-info-btn"
-                                            onclick="showBioInfo('hyd')"
-                                            title="How to measure Hydration">i</button></label>
-                                    <input type="number" id="sec-hyd" min="0" max="100" value="85"
-                                        onchange="syncFromSecVitals('hyd',this.value)">
+                                    <label class="bio-lbl-row" for="sec-hyd"><span>Hydration Checker (% of 2.5L)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('hyd')" title="How to measure Hydration">i</button></label>
+                                    <input type="number" id="sec-hyd" min="0" max="100" value="85" onchange="syncFromSecVitals('hyd',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-ex"><span>Exercise Checker (min /
-                                            150)</span><button type="button" class="bio-info-btn"
-                                            onclick="showBioInfo('ex')"
-                                            title="How to measure Exercise">i</button></label>
-                                    <input type="number" id="sec-ex" min="0" max="240" value="120"
-                                        onchange="syncFromSecVitals('ex',this.value)">
+                                    <label class="bio-lbl-row" for="sec-ex"><span>Exercise Checker (min / 150)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('ex')" title="How to measure Exercise">i</button></label>
+                                    <input type="number" id="sec-ex" min="0" max="240" value="120" onchange="syncFromSecVitals('ex',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-cog"><span>Cognitive Level Checker
-                                            (0–100%)</span><button type="button" class="bio-info-btn"
-                                            onclick="showBioInfo('cog')"
-                                            title="How to measure Cognitive Level">i</button></label>
-                                    <input type="number" id="sec-cog" min="0" max="100" value="88"
-                                        onchange="syncFromSecVitals('cog',this.value)">
+                                    <label class="bio-lbl-row" for="sec-cog"><span>Cognitive Level Checker (0–100%)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('cog')" title="How to measure Cognitive Level">i</button></label>
+                                    <input type="number" id="sec-cog" min="0" max="100" value="88" onchange="syncFromSecVitals('cog',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-rad"><span>Radiation Exposure
-                                            (mSv)</span><button type="button" class="bio-info-btn"
-                                            onclick="showBioInfo('rad')"
-                                            title="How to measure Radiation Exposure">i</button></label>
-                                    <input type="number" id="sec-rad" step="0.1" value="142.5"
-                                        onchange="syncFromSecVitals('rad',this.value)">
+                                    <label class="bio-lbl-row" for="sec-rad"><span>Radiation Exposure (mSv)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('rad')" title="How to measure Radiation Exposure">i</button></label>
+                                    <input type="number" id="sec-rad" step="0.1" value="142.5" onchange="syncFromSecVitals('rad',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-glu"><span>Blood Sugar (mg/dL)</span><button
-                                            type="button" class="bio-info-btn" onclick="showBioInfo('glu')"
-                                            title="How to measure Blood Sugar">i</button></label>
-                                    <input type="number" id="sec-glu" value="92"
-                                        onchange="syncFromSecVitals('glu',this.value)">
+                                    <label class="bio-lbl-row" for="sec-glu"><span>Blood Sugar (mg/dL)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('glu')" title="How to measure Blood Sugar">i</button></label>
+                                    <input type="number" id="sec-glu" value="92" onchange="syncFromSecVitals('glu',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-tmp"><span>Core Temp (°C)</span><button
-                                            type="button" class="bio-info-btn" onclick="showBioInfo('tmp')"
-                                            title="How to measure Core Temp">i</button></label>
-                                    <input type="number" step=".1" id="sec-tmp" value="36.7"
-                                        onchange="syncFromSecVitals('tmp',this.value)">
+                                    <label class="bio-lbl-row" for="sec-tmp"><span>Core Temp (°C)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('tmp')" title="How to measure Core Temp">i</button></label>
+                                    <input type="number" step=".1" id="sec-tmp" value="36.7" onchange="syncFromSecVitals('tmp',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-slp"><span>Sleep Hours</span><button
-                                            type="button" class="bio-info-btn" onclick="showBioInfo('slp')"
-                                            title="How to measure Sleep Hours">i</button></label>
-                                    <input type="number" step=".5" id="sec-slp" value="7.5"
-                                        onchange="syncFromSecVitals('slp',this.value)">
+                                    <label class="bio-lbl-row" for="sec-slp"><span>Sleep Hours</span><button type="button" class="bio-info-btn" onclick="showBioInfo('slp')" title="How to measure Sleep Hours">i</button></label>
+                                    <input type="number" step=".5" id="sec-slp" value="7.5" onchange="syncFromSecVitals('slp',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-mood"><span>Psychological Mood
-                                            (1–10)</span><button type="button" class="bio-info-btn"
-                                            onclick="showBioInfo('mood')"
-                                            title="How to measure Psychological Mood">i</button></label>
-                                    <input type="number" min="1" max="10" id="sec-mood" value="9"
-                                        onchange="syncFromSecVitals('mood',this.value)">
+                                    <label class="bio-lbl-row" for="sec-mood"><span>Psychological Mood (1–10)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('mood')" title="How to measure Psychological Mood">i</button></label>
+                                    <input type="number" min="1" max="10" id="sec-mood" value="9" onchange="syncFromSecVitals('mood',this.value)">
                                 </div>
                                 <div>
-                                    <label class="bio-lbl-row" for="sec-spo2"><span>SpO2 Saturation (%)</span><button
-                                            type="button" class="bio-info-btn" onclick="showBioInfo('spo2')"
-                                            title="How to measure SpO2 Saturation">i</button></label>
-                                    <input type="number" id="sec-spo2" value="98" min="80" max="100"
-                                        onchange="syncFromSecVitals('spo2',this.value)">
+                                    <label class="bio-lbl-row" for="sec-spo2"><span>SpO2 Saturation (%)</span><button type="button" class="bio-info-btn" onclick="showBioInfo('spo2')" title="How to measure SpO2 Saturation">i</button></label>
+                                    <input type="number" id="sec-spo2" value="98" min="80" max="100" onchange="syncFromSecVitals('spo2',this.value)">
                                 </div>
                             </div>
 
                             <!-- IN-PANEL MEASUREMENT INFO BANNER -->
                             <div class="bio-guide-banner" id="bio-guide-banner">
                                 <div class="row" style="margin-bottom:8px">
-                                    <b id="bio-guide-title" style="color:var(--ink);font-size:20px">Measurement
-                                        Guide</b>
-                                    <button type="button"
-                                        onclick="document.getElementById('bio-guide-banner').style.display='none'"
-                                        style="padding:5px 12px;font-size:15px">Close</button>
+                                    <b id="bio-guide-title" style="color:var(--ink);font-size:20px">Measurement Guide</b>
+                                    <button type="button" onclick="document.getElementById('bio-guide-banner').style.display='none'" style="padding:5px 12px;font-size:15px">Close</button>
                                 </div>
                                 <div id="bio-guide-body" style="color:var(--bone);font-size:17px;line-height:1.6"></div>
                             </div>
 
                             <div class="a-box" style="margin-top:18px">
                                 <b>Active Flight Surgeon Alert:</b>
-                                <span id="sec-vflag" style="color:var(--warn); font-size:17px">All systems within
-                                    nominal parameters</span>
+                                <span id="sec-vflag" style="color:var(--warn); font-size:17px">All systems within nominal parameters</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- VITALS AT A GLANCE -->
                     <div class="glance" id="glance" aria-label="Vital trends at a glance">
-                        <p class="eyebrow"
-                            style="background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">
-                            Vitals · At a glance</p>
-                        <span class="lb"
-                            style="display:block; margin-bottom:10px; line-height:1.55; font-family:'Space Grotesk', sans-serif !important; font-size:15px !important; font-weight:400 !important; color:#9DB4E0 !important;">Every
-                            crew member’s vital trends, on one page.</span>
+                        <p class="eyebrow" style="background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">Vitals · At a glance</p>
+                        <span class="lb" style="display:block; margin-bottom:10px; line-height:1.55; font-family:'Space Grotesk', sans-serif !important; font-size:15px !important; font-weight:400 !important; color:#9DB4E0 !important;">Every crew member’s vital trends, on one page.</span>
                         <div class="gl-tabs" id="glTabs"></div>
                         <div class="gl-stats" id="glStats"></div>
-                        <div class="gl-leg" style="margin:-.2rem 0 1rem"><span><i style="background:#32d74b"></i>In
-                                range</span><span><i style="background:#ffd60a"></i>Slightly high or low</span><span><i
-                                    style="background:#ff3b3b"></i>Very high or low</span></div>
+                        <div class="gl-leg" style="margin:-.2rem 0 1rem"><span><i style="background:#32d74b"></i>In range</span><span><i style="background:#ffd60a"></i>Slightly high or low</span><span><i style="background:#ff3b3b"></i>Very high or low</span></div>
                         <div class="gl-two" id="glTop"></div>
                         <div class="gl-grid" id="glLines"></div>
                         <div class="gl-card gl-full">
                             <h3>Stress level · all crew (today)</h3>
                             <div class="gl-chart" style="height:270px"><canvas id="gl-stress"></canvas></div>
-                            <div class="gl-leg"><span><i style="background:#ff3b3b"></i>High (7–10)</span><span><i
-                                        style="background:#ffd60a"></i>Medium (4–6)</span><span><i
-                                        style="background:#32d74b"></i>Low (1–3)</span></div>
+                            <div class="gl-leg"><span><i style="background:#ff3b3b"></i>High (7–10)</span><span><i style="background:#ffd60a"></i>Medium (4–6)</span><span><i style="background:#32d74b"></i>Low (1–3)</span></div>
                         </div>
                         <h3 class="gl-sub">Daily targets</h3>
-                        <div class="gl-leg" style="margin:-.4rem 0 1rem"><span><i
-                                    style="background:#ff3b3b"></i>0–30%</span><span><i
-                                    style="background:#ffd60a"></i>31–65%</span><span><i
-                                    style="background:#32d74b"></i>66–100%</span><span
-                                style="color:var(--dust)">Radiation is reversed: a higher share is worse.</span></div>
+                        <div class="gl-leg" style="margin:-.4rem 0 1rem"><span><i style="background:#ff3b3b"></i>0–30%</span><span><i style="background:#ffd60a"></i>31–65%</span><span><i style="background:#32d74b"></i>66–100%</span><span style="color:var(--dust)">Radiation is reversed: a higher share is worse.</span></div>
                         <div class="gl-rings" id="glRings"></div>
                         <div class="gl-grid" id="glBars"></div>
                         <div class="gl-card gl-full">
@@ -3492,27 +3368,15 @@
                         <div class="gl-card gl-full" id="sec-timeline">
                             <h3>Multi-day vital history</h3>
                             <div class="gl-tabs" style="margin: .6rem 0 .8rem">
-                                <button type="button" class="gl-tab" id="btn-time-hr" style="--c:#00e5ff"
-                                    aria-pressed="true" onclick="setTimelineMetric('hr')">Heart Rate (BPM)</button>
-                                <button type="button" class="gl-tab" id="btn-time-bp" style="--c:#00e5ff"
-                                    aria-pressed="false" onclick="setTimelineMetric('bp')">Blood Pressure
-                                    (mmHg)</button>
-                                <button type="button" class="gl-tab" id="btn-time-sans" style="--c:#00e5ff"
-                                    aria-pressed="false" onclick="setTimelineMetric('sans')">Optic Nerve ONSD
-                                    (mm)</button>
-                                <button type="button" class="gl-tab" id="btn-time-rad" style="--c:#ffd60a"
-                                    aria-pressed="false" onclick="setTimelineMetric('rad')">Radiation Dose
-                                    (mSv)</button>
-                                <button type="button" class="gl-tab" id="btn-time-slp" style="--c:#32d74b"
-                                    aria-pressed="false" onclick="setTimelineMetric('slp')">Sleep Duration
-                                    (Hours)</button>
+                                <button type="button" class="gl-tab" id="btn-time-hr" style="--c:#00e5ff" aria-pressed="true" onclick="setTimelineMetric('hr')">Heart Rate (BPM)</button>
+                                <button type="button" class="gl-tab" id="btn-time-bp" style="--c:#00e5ff" aria-pressed="false" onclick="setTimelineMetric('bp')">Blood Pressure (mmHg)</button>
+                                <button type="button" class="gl-tab" id="btn-time-sans" style="--c:#00e5ff" aria-pressed="false" onclick="setTimelineMetric('sans')">Optic Nerve ONSD (mm)</button>
+                                <button type="button" class="gl-tab" id="btn-time-rad" style="--c:#ffd60a" aria-pressed="false" onclick="setTimelineMetric('rad')">Radiation Dose (mSv)</button>
+                                <button type="button" class="gl-tab" id="btn-time-slp" style="--c:#32d74b" aria-pressed="false" onclick="setTimelineMetric('slp')">Sleep Duration (Hours)</button>
                                 <span style="margin-left:auto; display:flex; gap:.4rem; flex-wrap:wrap">
-                                    <button type="button" class="gl-tab" id="btn-range-7" style="--c:#32d74b"
-                                        aria-pressed="true" onclick="setTimelineRange(7)">7-Day Sprint</button>
-                                    <button type="button" class="gl-tab" id="btn-range-30" style="--c:#ffd60a"
-                                        aria-pressed="false" onclick="setTimelineRange(30)">30-Day Lunar</button>
-                                    <button type="button" class="gl-tab" id="btn-range-180" style="--c:#ff3b3b"
-                                        aria-pressed="false" onclick="setTimelineRange(180)">180-Day Mars</button>
+                                    <button type="button" class="gl-tab" id="btn-range-7" style="--c:#32d74b" aria-pressed="true" onclick="setTimelineRange(7)">7-Day Sprint</button>
+                                    <button type="button" class="gl-tab" id="btn-range-30" style="--c:#ffd60a" aria-pressed="false" onclick="setTimelineRange(30)">30-Day Lunar</button>
+                                    <button type="button" class="gl-tab" id="btn-range-180" style="--c:#ff3b3b" aria-pressed="false" onclick="setTimelineRange(180)">180-Day Mars</button>
                                 </span>
                             </div>
                             <div class="gl-chart" style="height:280px">
@@ -3524,8 +3388,7 @@
                                     <span><i style="background:#ffd60a"></i>Slightly high or low</span>
                                     <span><i style="background:#ff3b3b"></i>Very high or low</span>
                                 </div>
-                                <span id="timeline-zone-legend" style="color:#32d74b; font-weight:600">● Safe Resting
-                                    Zone: 55–85 BPM</span>
+                                <span id="timeline-zone-legend" style="color:#32d74b; font-weight:600">● Safe Resting Zone: 55–85 BPM</span>
                             </div>
                         </div>
                     </div>
@@ -3533,13 +3396,9 @@
                     <!-- 3D ANATOMY ATLAS -->
                     <div class="pn" id="sec-atlas">
                         <div class="cg-sec-hd" style="margin-bottom:8px">
-                            <p class="eyebrow"
-                                style="margin:0; font-family:'Figtree', sans-serif; font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">
-                                3D Anatomy Atlas</p>
+                            <p class="eyebrow" style="margin:0; font-family:'Figtree', sans-serif; font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">3D Anatomy Atlas</p>
                         </div>
-                        <span class="lb" style="display:block; margin-bottom:10px; line-height:1.55;">Drag to rotate,
-                            click an organ to inspect. Vitals you log highlight the matching systems, and the ultrasound
-                            follows the system you select.</span>
+                        <span class="lb" style="display:block; margin-bottom:10px; line-height:1.55;">Drag to rotate, click an organ to inspect. Vitals you log highlight the matching systems, and the ultrasound follows the system you select.</span>
                         <div id="atlas">
                             <div id="at-cv"></div>
                             <div class="a-bar"><button id="at-xray">X-Ray</button><button
@@ -3555,51 +3414,6 @@
                                 <div class="a-hd"><span>System Overview</span><button class="mn" data-p="at-side"
                                         title="Minimise" aria-label="Minimise system panel">–</button></div>
                                 <div id="at-info" class="tp"></div>
-                                <div id="tp-vit" class="tp" hidden style="display:none!important">
-                                    <h3 style="margin-bottom:8px">Self-Assessment Vitals Log</h3>
-                                    <div class="fg">
-                                        <div><label>Systolic</label><input type="number" id="sys" value="120"></div>
-                                        <div><label>Diastolic</label><input type="number" id="dia" value="80"></div>
-                                        <div><label>Heart rate (BPM)</label><input type="number" id="hr" value="65">
-                                        </div>
-                                        <div><label>Blood sugar (mg/dL)</label><input type="number" id="glu" value="92">
-                                        </div>
-                                        <div><label>Body temp (°C)</label><input type="number" step=".1" id="tmp"
-                                                value="36.7"></div>
-                                        <div><label>Sleep hours</label><input type="number" step=".5" id="slp"
-                                                value="7.5"></div>
-                                        <div><label>Mood (1–10)</label><input type="number" min="1" max="10" id="mood"
-                                                value="9">
-                                        </div>
-                                    </div>
-                                    <div class="a-box"><b>Flagged systems</b><span id="vflag">None</span></div>
-                                </div>
-                                <div id="tp-us" class="tp" hidden style="display:none!important">
-                                    <h3>Diagnostic Ultrasound</h3><span class="lb">Live simulated scanner. Click twice
-                                        on the image
-                                        to measure in mm. The heart rate you log drives the pulse and ECG.</span>
-                                    <div class="ctl" style="margin:8px 0"><button data-u="sans">Optic
-                                            nerve</button><button data-u="cardio">Jugular vein</button><button
-                                            data-u="muscle">Muscle fiber</button><button data-u="heart">Heart</button>
-                                    </div>
-                                    <canvas id="usc" width="640" height="440" onclick="usCal(event)"></canvas>
-                                    <div class="ctl" style="margin:8px 0"><button id="bdop"
-                                            onclick="usT('dop')">Doppler</button><button id="bfrz"
-                                            onclick="usT('frz')">Freeze</button><button id="bhi" class="on"
-                                            onclick="usT('hi')">High
-                                            freq</button><button onclick="US.cal=[];usInfo();usDraw()">Clear
-                                            calipers</button></div>
-                                    <div class="fg">
-                                        <div><label>Gain</label><input type="range" min="40" max="160" value="100"
-                                                oninput="US.gain=this.value/100;usDraw()"></div>
-                                        <div><label>Depth (mm)</label><input type="range" id="udep" min="20" max="180"
-                                                value="40" oninput="US.depth=+this.value;usInfo();usDraw()"></div>
-                                    </div>
-                                    <div class="a-box"><b id="ut"></b>
-                                        <div id="um"></div>
-                                        <div id="ub"></div>
-                                    </div>
-                                </div>
                             </aside>
                         </div>
                     </div>
@@ -3607,12 +3421,9 @@
                     <!-- DIAGNOSTIC ULTRASOUND SIMULATOR (BELOW 3D ANATOMY ATLAS) -->
                     <div class="pn" id="sec-ultrasound">
                         <div class="cg-sec-hd">
-                            <h2
-                                style="font-family:'Figtree', sans-serif; font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">
-                                Diagnostic Ultrasound &amp; Doppler Suite</h2>
+                            <h2 style="font-family:'Figtree', sans-serif; font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">Diagnostic Ultrasound &amp; Doppler Suite</h2>
                         </div>
-                        <span class="lb" style="display:block; margin-bottom:10px; line-height:1.55;">Full diagnostic
-                            spaceflight ultrasound simulator. Click twice directly on the
+                        <span class="lb" style="display:block; margin-bottom:10px; line-height:1.55;">Full diagnostic spaceflight ultrasound simulator. Click twice directly on the
                             monitor below to drop electronic calipers.</span>
 
                         <div class="ctl" style="margin:14px 0 10px">
@@ -3674,118 +3485,83 @@
                                     </div>
 
                                     <!-- MANUAL ULTRASOUND MEASUREMENT & RESULTS CHECKER -->
-                                    <div class="a-box"
-                                        style="margin-top:12px; border-color:rgba(124,196,255,0.4); background:rgba(8,20,52,0.88)">
-                                        <b
-                                            style="color:var(--ink); font-size:14px; text-transform:uppercase; margin-bottom:6px">Enter
-                                            Your Ultrasound Measurement</b>
-                                        <label id="us-manual-lbl" for="us-manual-input"
-                                            style="display:block; font-size:13.5px; color:var(--dim); margin-bottom:6px">
+                                    <div class="a-box" style="margin-top:12px; border-color:rgba(124,196,255,0.4); background:rgba(8,20,52,0.88)">
+                                        <b style="color:var(--ink); font-size:14px; text-transform:uppercase; margin-bottom:6px">Enter Your Ultrasound Measurement</b>
+                                        <label id="us-manual-lbl" for="us-manual-input" style="display:block; font-size:13.5px; color:var(--dim); margin-bottom:6px">
                                             Optic Nerve Sheath Diameter — ONSD (mm) · Normal: 4.5–5.8 mm
                                         </label>
                                         <div style="display:flex; gap:8px; align-items:center">
-                                            <input type="number" id="us-manual-input" step="0.1" value="5.1"
-                                                placeholder="Enter value..."
+                                            <input type="number" id="us-manual-input" step="0.1" value="5.1" placeholder="Enter value..."
                                                 style="flex:1; font-size:16px; font-weight:600; padding:6px 10px"
                                                 onkeydown="if(event.key==='Enter') evaluateManualUltrasound()">
-                                            <button type="button" class="go" onclick="evaluateManualUltrasound()"
-                                                style="padding:6px 14px; font-size:14px; white-space:nowrap">Check
-                                                Result</button>
+                                            <button type="button" class="go" onclick="evaluateManualUltrasound()" style="padding:6px 14px; font-size:14px; white-space:nowrap">Check Result</button>
                                         </div>
-                                        <div id="us-manual-result"
-                                            style="margin-top:10px; padding:10px 12px; border-radius:8px; border:1px solid rgba(50,215,75,0.45); background:rgba(50,215,75,0.1); font-size:14px; line-height:1.5">
-                                            <b style="color:#32d74b; display:block; margin-bottom:2px">● RESULT OK —
-                                                WITHIN NORMAL LIMITS</b>
-                                            <span style="color:#eef3ff">ONSD is 5.1 mm (normal &lt; 5.8 mm). No sign of
-                                                Spaceflight-Associated Neuro-ocular Syndrome (SANS) optic disc
-                                                edema.</span>
+                                        <div id="us-manual-result" style="margin-top:10px; padding:10px 12px; border-radius:8px; border:1px solid rgba(50,215,75,0.45); background:rgba(50,215,75,0.1); font-size:14px; line-height:1.5">
+                                            <b style="color:#32d74b; display:block; margin-bottom:2px">● RESULT OK — WITHIN NORMAL LIMITS</b>
+                                            <span style="color:#eef3ff">ONSD is 5.1 mm (normal &lt; 5.8 mm). No sign of Spaceflight-Associated Neuro-ocular Syndrome (SANS) optic disc edema.</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div
                                     style="margin-top:14px;padding:8px 10px;border:1px solid rgba(124,196,255,.2);border-radius:8px;font-size:13px;color:var(--dim)">
-                                    <b>Tip:</b> Click twice on scanner image to calculate caliper distance in mm, or
-                                    type your measurement above.
+                                    <b>Tip:</b> Click twice on scanner image to calculate caliper distance in mm, or type your measurement above.
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- AUTOMATED COUNTERMEASURES (STANDALONE PANEL) -->
-                    <section class="pn" id="sec-countermeasures"
-                        style="margin-bottom: 28px; display: block; position: relative; clear: both;">
+                    <section class="pn" id="sec-countermeasures" style="margin-bottom: 28px; display: block; position: relative; clear: both;">
                         <div class="cg-sec-hd">
-                            <h2
-                                style="font-family:'Syne', sans-serif; font-size:0.85rem; letter-spacing:0.14em; text-transform:uppercase; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">
-                                Automated Countermeasures</h2>
+                            <h2 style="font-family:'Syne', sans-serif; font-size:0.85rem; letter-spacing:0.14em; text-transform:uppercase; background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; display: inline-block;">Automated Countermeasures</h2>
                         </div>
                         <div id="recs" style="display:flex; flex-direction:column; gap:10px;"></div>
                     </section>
 
                     <!-- BOX 1: MEDICAL INVENTORY & LOW-STOCK TRACKER (STANDALONE PANEL) -->
-                    <section class="pn" id="sec-inventory"
-                        style="margin-top: 8px; margin-bottom: 28px; display: block; position: relative; clear: both;">
+                    <section class="pn" id="sec-inventory" style="margin-top: 8px; margin-bottom: 28px; display: block; position: relative; clear: both;">
                         <div class="cg-sec-hd">
-                            <h2
-                                style="background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">
-                                Medical Inventory</h2>
+                            <h2 style="background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">Medical Inventory</h2>
                         </div>
-                        <span class="lb">Real-time tracking of mission medical supplies, emergency first-aid dressings,
-                            and diagnostic sensors across Lockers A, B, and C.</span>
+                        <span class="lb">Real-time tracking of mission medical supplies, emergency first-aid dressings, and diagnostic sensors across Lockers A, B, and C.</span>
 
                         <div style="margin-top:18px">
                             <div class="row" style="margin-bottom:14px">
                                 <h3>Locker Supplies &amp; Low-Stock Tracker</h3>
-                                <span id="inv-summary-badge" class="tag" style="border-color:#32d74b; color:#32d74b">All
-                                    Lockers Nominal</span>
+                                <span id="inv-summary-badge" class="tag" style="border-color:#32d74b; color:#32d74b">All Lockers Nominal</span>
                             </div>
                             <div id="inv-locker-container" style="display:flex; flex-direction:column; gap:16px"></div>
                         </div>
                     </section>
 
                     <!-- BOX 2: WHAT TO USE FOR SYMPTOMS & USAGE LOG (STANDALONE PANEL) -->
-                    <section class="pn" id="sec-symptom-guide"
-                        style="margin-top: 8px; margin-bottom: 28px; display: block; position: relative; clear: both;">
+                    <section class="pn" id="sec-symptom-guide" style="margin-top: 8px; margin-bottom: 28px; display: block; position: relative; clear: both;">
                         <div class="cg-sec-hd">
-                            <h2
-                                style="background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">
-                                What to Use for Symptoms &amp; Usage Log</h2>
+                            <h2 style="background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">What to Use for Symptoms &amp; Usage Log</h2>
                         </div>
-                        <span class="lb"
-                            style="display:block; margin-bottom:10px; line-height:1.55 !important; font-family:'Space Grotesk', sans-serif !important; font-size:15px !important; font-weight:400 !important; color:var(--dim) !important;">Automatically
-                            analyzes your logged Biometric Readings &amp; Vitals at a Glance to recommend targeted
-                            flight medications and log locker checkouts.</span>
+                        <span class="lb" style="display:block; margin-bottom:10px; line-height:1.55 !important; font-family:'Space Grotesk', sans-serif !important; font-size:15px !important; font-weight:400 !important; color:var(--dim) !important;">Automatically analyzes your logged Biometric Readings &amp; Vitals at a Glance to recommend targeted flight medications and log locker checkouts.</span>
 
                         <div style="margin-top:18px">
                             <div id="inv-vitals-recs" style="display:flex; flex-direction:column; gap:14px"></div>
 
                             <div class="a-box" style="margin-top:18px; padding:18px; border-radius:14px">
                                 <div class="row" style="margin-bottom:10px">
-                                    <b style="font-size:20px; text-transform:none; color:#fff; margin:0">Recent Checkout
-                                        Log ("Who used what and when"):</b>
-                                    <button type="button" onclick="clearCheckoutLogs()"
-                                        style="font-size:15px; padding:6px 14px; border-color:rgba(255,107,107,0.55); color:#ff8080">Clear
-                                        Checkout Log</button>
+                                    <b style="font-size:20px; text-transform:none; color:#fff; margin:0">Recent Checkout Log ("Who used what and when"):</b>
+                                    <button type="button" onclick="clearCheckoutLogs()" style="font-size:15px; padding:6px 14px; border-color:rgba(255,107,107,0.55); color:#ff8080">Clear Checkout Log</button>
                                 </div>
 
                                 <!-- Interactive Log Entry Form with Date Input -->
-                                <div
-                                    style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-top:10px; padding:16px; background:rgba(0,0,0,.42); border:1px solid var(--bd); border-radius:12px">
+                                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-top:10px; padding:16px; background:rgba(0,0,0,.42); border:1px solid var(--bd); border-radius:12px">
                                     <div>
-                                        <label
-                                            style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Date</label>
+                                        <label style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Date</label>
                                         <input type="date" id="inv-log-date" value="2026-11-15">
                                     </div>
                                     <div>
-                                        <label
-                                            style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Time
-                                            (MET / UTC)</label>
+                                        <label style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Time (MET / UTC)</label>
                                         <input type="time" id="inv-log-time" value="09:30">
                                     </div>
                                     <div>
-                                        <label
-                                            style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Crew
-                                            Member</label>
+                                        <label style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Crew Member</label>
                                         <select id="inv-log-crew" style="width:100%">
                                             <option value="Harshita">Harshita</option>
                                             <option value="Bhavika">Bhavika</option>
@@ -3795,33 +3571,23 @@
                                         </select>
                                     </div>
                                     <div>
-                                        <label
-                                            style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Medicine
-                                            / Supply</label>
+                                        <label style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Medicine / Supply</label>
                                         <select id="inv-log-item" style="width:100%"></select>
                                     </div>
                                     <div>
-                                        <label
-                                            style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Qty</label>
+                                        <label style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Qty</label>
                                         <input type="number" id="inv-log-qty" min="1" max="20" value="1">
                                     </div>
                                     <div>
-                                        <label
-                                            style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Reason
-                                            / Symptom</label>
+                                        <label style="font-size:15px; font-weight:600; color:#dce6f7; display:block; margin-bottom:5px">Reason / Symptom</label>
                                         <input type="text" id="inv-log-reason" placeholder="e.g. Fever / Low Hydration">
                                     </div>
-                                    <div
-                                        style="grid-column: 1 / -1; display:flex; justify-content:flex-end; margin-top:4px">
-                                        <button type="button" class="go" onclick="addCheckoutLogEntry()"
-                                            style="font-size:16px; padding:9px 18px">+ Log Checkout &amp; Deduct
-                                            Stock</button>
+                                    <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end; margin-top:4px">
+                                        <button type="button" class="go" onclick="addCheckoutLogEntry()" style="font-size:16px; padding:9px 18px">+ Log Checkout &amp; Deduct Stock</button>
                                     </div>
                                 </div>
 
-                                <div id="inv-checkout-list"
-                                    style="font-size:16.5px; color:#eef3ff; margin-top:14px; line-height:1.75; max-height:280px; overflow-y:auto">
-                                </div>
+                                <div id="inv-checkout-list" style="font-size:16.5px; color:#eef3ff; margin-top:14px; line-height:1.75; max-height:280px; overflow-y:auto"></div>
                             </div>
                         </div>
                     </section>
@@ -3834,50 +3600,34 @@
                 <div class="cosmo-header" onclick="toggleCosmo()">
                     <div class="cosmo-title">
                         <div class="cosmo-avatar" aria-hidden="true">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path
-                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
                             </svg>
                         </div>
                         <span>COSMO AI</span>
                         <i class="cosmo-status-dot" title="COSMO Online"></i>
                     </div>
-                    <button type="button" id="cosmo-toggle-btn" title="Minimise COSMO Chat"
-                        aria-label="Minimise COSMO Chat">–</button>
+                    <button type="button" id="cosmo-toggle-btn" title="Minimise COSMO Chat" aria-label="Minimise COSMO Chat">–</button>
                 </div>
                 <div class="cosmo-body" id="cosmo-body">
                     <div class="cosmo-msg ai">
-                        Greetings Commander. I am <b>COSMO</b>, your full-site navigation &amp; space medicine AI. I can
-                        jump you to any module, inspect your live vitals, highlight 3D organs, run POCUS ultrasound
-                        scans, check locker inventory, or trigger SOS.<br>
+                        Greetings Commander. I am <b>COSMO</b>, your full-site navigation &amp; space medicine AI. I can jump you to any module, inspect your live vitals, highlight 3D organs, run POCUS ultrasound scans, check locker inventory, or trigger SOS.<br>
                         <div style="margin-top:6px">
-                            <button type="button" class="cosmo-nav-btn"
-                                onclick="cosmoNavigate('#sec-biometrics','Biometric Readings')">Biometrics ➔</button>
-                            <button type="button" class="cosmo-nav-btn"
-                                onclick="cosmoNavigate('#glance','Vitals at a Glance')">Vitals &amp; ECG ➔</button>
-                            <button type="button" class="cosmo-nav-btn"
-                                onclick="cosmoNavigate('#sec-atlas','3D Anatomy Atlas')">3D Atlas ➔</button>
-                            <button type="button" class="cosmo-nav-btn"
-                                onclick="cosmoNavigate('#sec-ultrasound','POCUS Ultrasound')">Ultrasound ➔</button>
-                            <button type="button" class="cosmo-nav-btn"
-                                onclick="cosmoNavigate('#sec-inventory','Medical Inventory')">Inventory ➔</button>
+                            <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-biometrics','Biometric Readings')">Biometrics ➔</button>
+                            <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#glance','Vitals at a Glance')">Vitals &amp; ECG ➔</button>
+                            <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-atlas','3D Anatomy Atlas')">3D Atlas ➔</button>
+                            <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-ultrasound','POCUS Ultrasound')">Ultrasound ➔</button>
+                            <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-inventory','Medical Inventory')">Inventory ➔</button>
                         </div>
                     </div>
                 </div>
                 <div class="cosmo-quick-bar" aria-label="Quick COSMO Commands">
-                    <button type="button" class="cosmo-chip" onclick="askCosmoQuick('Site map &amp; all sections')">Site
-                        Map</button>
-                    <button type="button" class="cosmo-chip" onclick="askCosmoQuick('Check my vitals &amp; ECG')">Vitals
-                        &amp; ECG</button>
-                    <button type="button" class="cosmo-chip" onclick="askCosmoQuick('Show red organs in 3D Atlas')">3D
-                        Organs</button>
-                    <button type="button" class="cosmo-chip"
-                        onclick="askCosmoQuick('Open POCUS Ultrasound')">Ultrasound</button>
-                    <button type="button" class="cosmo-chip"
-                        onclick="askCosmoQuick('Check Medical Inventory')">Medicines</button>
-                    <button type="button" class="cosmo-chip"
-                        onclick="askCosmoQuick('Planet routes &amp; trajectory')">Routes</button>
+                    <button type="button" class="cosmo-chip" onclick="askCosmoQuick('Site map &amp; all sections')">Site Map</button>
+                    <button type="button" class="cosmo-chip" onclick="askCosmoQuick('Check my vitals &amp; ECG')">Vitals &amp; ECG</button>
+                    <button type="button" class="cosmo-chip" onclick="askCosmoQuick('Show red organs in 3D Atlas')">3D Organs</button>
+                    <button type="button" class="cosmo-chip" onclick="askCosmoQuick('Open POCUS Ultrasound')">Ultrasound</button>
+                    <button type="button" class="cosmo-chip" onclick="askCosmoQuick('Check Medical Inventory')">Medicines</button>
+                    <button type="button" class="cosmo-chip" onclick="askCosmoQuick('Planet routes &amp; trajectory')">Routes</button>
                 </div>
                 <div class="cosmo-input-area">
                     <input type="text" id="cosmo-input" placeholder="Ask COSMO to navigate or diagnose..."
@@ -3894,9 +3644,7 @@
     <!-- FOOTER: SAVE UPDATES NOTEPAD GENERATOR -->
     <footer id="sec-save-gmail">
         <h2>Save updates.</h2>
-        <p>Compile a complete astronaut health notepad for the currently selected crew member—including all 14 biometric
-            readings, vitals &amp; organs that needed help, countermeasures, Digital Twin forecast, and medicines logged
-            today.</p>
+        <p>Compile a complete astronaut health notepad for the currently selected crew member—including all 14 biometric readings, vitals &amp; organs that needed help, countermeasures, Digital Twin forecast, and medicines logged today.</p>
         <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center">
             <button type="button" onclick="generateUserNotepad(true)"
                 style="padding:.9rem 1.7rem; border-radius:999px; background:var(--bone); color:var(--void); font:600 1.05rem var(--body); border:none; cursor:pointer; transition:background .2s">
@@ -3913,25 +3661,16 @@
         </div>
 
         <!-- INTERACTIVE NOTEPAD VIEWER / EDITOR -->
-        <div id="user-notepad-wrap"
-            style="display:none; margin-top:2rem; max-width:980px; background:rgba(5,11,30,0.92); border:1.5px solid rgba(124,196,255,0.45); border-radius:16px; padding:20px; box-shadow:0 14px 40px rgba(0,0,0,0.8)">
-            <div
-                style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.14)">
+        <div id="user-notepad-wrap" style="display:none; margin-top:2rem; max-width:980px; background:rgba(5,11,30,0.92); border:1.5px solid rgba(124,196,255,0.45); border-radius:16px; padding:20px; box-shadow:0 14px 40px rgba(0,0,0,0.8)">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.14)">
                 <div>
-                    <span
-                        style="font:700 12px 'JetBrains Mono', monospace; color:var(--ink); letter-spacing:.12em; text-transform:uppercase; display:block">CONGEN
-                        DABS // PERSONAL MEDICAL NOTEPAD</span>
+                    <span style="font:700 12px 'JetBrains Mono', monospace; color:var(--ink); letter-spacing:.12em; text-transform:uppercase; display:block">CONGEN DABS // PERSONAL MEDICAL NOTEPAD</span>
                     <b id="notepad-title" style="font-size:19px; color:#fff">Astronaut Health &amp; Telemetry Log</b>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap">
-                    <button type="button" onclick="downloadCurrentNotepadText()"
-                        style="padding:6px 14px; border-radius:8px; background:var(--ink); color:var(--void); border:none; font-weight:700; font-size:13.5px; cursor:pointer">Download
-                        .TXT</button>
-                    <button type="button" onclick="copyUserNotepad()"
-                        style="padding:6px 14px; border-radius:8px; background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.25); font-weight:600; font-size:13.5px; cursor:pointer">Copy
-                        Text</button>
-                    <button type="button" onclick="document.getElementById('user-notepad-wrap').style.display='none'"
-                        style="padding:6px 12px; border-radius:8px; background:transparent; color:var(--dust); border:1px solid rgba(255,255,255,0.2); font-size:13.5px; cursor:pointer">Close</button>
+                    <button type="button" onclick="downloadCurrentNotepadText()" style="padding:6px 14px; border-radius:8px; background:var(--ink); color:var(--void); border:none; font-weight:700; font-size:13.5px; cursor:pointer">Download .TXT</button>
+                    <button type="button" onclick="copyUserNotepad()" style="padding:6px 14px; border-radius:8px; background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.25); font-weight:600; font-size:13.5px; cursor:pointer">Copy Text</button>
+                    <button type="button" onclick="document.getElementById('user-notepad-wrap').style.display='none'" style="padding:6px 12px; border-radius:8px; background:transparent; color:var(--dust); border:1px solid rgba(255,255,255,0.2); font-size:13.5px; cursor:pointer">Close</button>
                 </div>
             </div>
             <textarea id="user-notepad-area" rows="22" aria-label="Astronaut Telemetry Notepad"
@@ -4014,26 +3753,26 @@
                 });
                 // Supraorbital brow ridge
                 add('skeletal', 'Cranium (Brow ridge)', cyl(.032, .032, .36), 0, 3.48, .27, 0, 0, Math.PI / 2, 1, 1, .75);
-
+                
                 // Deep Orbital Sockets (Left & Right Eye Cavities)
                 both((s, n) => {
                     add('skeletal', 'Orbit (' + n + ')', new G.TorusGeometry(.072, .022, 10, 24), s * .115, 3.42, .26, 0, 0, 0, 1, 1.15, 1);
                     add('skeletal', 'Orbit cavity (' + n + ')', sph(.058, 12, 10), s * .115, 3.42, .21, 0, 0, 0, .85, 1, .6);
                 });
-
+                
                 // Nasal Bone Bridge & Piriform Aperture
                 add('skeletal', 'Nasal bone', new G.BoxGeometry(.046, .11, .05), 0, 3.38, .30, -.25, 0, 0);
                 add('skeletal', 'Nasal cavity aperture', new G.ConeGeometry(.036, .085, 8), 0, 3.26, .27, Math.PI, 0, 0, 1, 1, .7);
-
+                
                 // Zygomatic Arches (Cheekbones connecting to temporal bone)
                 both((s, n) => {
                     tube('skeletal', 'Zygomatic arch (' + n + ')', [[s * .16, 3.35, .25], [s * .27, 3.32, .18], [s * .28, 3.32, .03]], .022);
                 });
-
+                
                 // Maxilla (Upper Jaw) & Upper Dental Arch
                 add('skeletal', 'Maxilla', new G.BoxGeometry(.18, .085, .13), 0, 3.22, .22);
                 add('skeletal', 'Upper dental arch', new G.TorusGeometry(.09, .016, 8, 20, Math.PI), 0, 3.16, .21, Math.PI / 2, 0, Math.PI, 1, 1.1, 1);
-
+                
                 // Mandible (Lower Jaw with Chin, Angle, Ramus & Condyles)
                 add('skeletal', 'Mandible (Chin)', sph(.06, 12, 10), 0, 3.06, .26, 0, 0, 0, 1.2, .8, 1);
                 both((s, n) => {
@@ -4056,7 +3795,7 @@
                     add('skeletal', 'Vertebra spinous process', new G.BoxGeometry(.022, .026, .05 + (c === 6 ? .04 : 0)), 0, y - .006, z - .05 - (c === 6 ? .02 : 0), -.3, 0, 0);
                     both((s, n) => add('skeletal', 'Vertebra transverse process', cyl(.015, .015, .06), s * (r + .03), y, z, 0, 0, Math.PI / 2));
                 }
-
+                
                 // Thoracic Spine (T1-T12 Mid-back with backward kyphosis curve & rib facets)
                 for (let t = 0; t < 12; t++) {
                     const frac = t / 11;
@@ -4068,7 +3807,7 @@
                     add('skeletal', 'Vertebra spinous process', new G.BoxGeometry(.025, .032, .085), 0, y - .02, z - .07, -.45, 0, 0);
                     both((s, n) => add('skeletal', 'Vertebra transverse process', cyl(.018, .018, .09), s * (r + .045), y, z - .02, 0, 0, Math.PI / 2));
                 }
-
+                
                 // Lumbar Spine (L1-L5 Lower back with sturdy lordosis curve)
                 for (let l = 0; l < 5; l++) {
                     const frac = l / 4;
@@ -4637,56 +4376,28 @@
     <!-- VITALS, ASSESSMENT & TRIAGE ENGINE -->
     <script>
         const $ = id => document.getElementById(id);
-        const st = { xp: 600, pre: 'artemis', env: 'craft', tasks: 28 };
+        const st = { xp: 600, pre: 'artemis', env: 'craft', tasks: 28, vflagText: 'None (All systems & organs nominal)' };
         const PRE = { artemis: [120, 80, 65, 92, 36.7, 7.5, 9], mars: [138, 88, 84, 118, 37.3, 5.2, 5], iss: [132, 86, 76, 104, 36.9, 6, 7] };
-        const HZ = {
-            radiation: [
-                '1. Space Radiation',
-                'Invisible to the human eye, space radiation is not only stealthy but considered one of the most hazardous aspects of spaceflight.',
-                'This hazard of a human mission to Mars is the most difficult to visualize because, well, space radiation is invisible to the human eye. Radiation is not only stealthy, but considered one of the most hazardous aspects of spaceflight.'
-            ],
-            isolation: [
-                '2. Isolation and Confinement',
-                'Behavioral responses occur among groups of people far from Earth who are isolated and confined in a small space over a long period of time.',
-                'Behavioral responses occur among groups of people isolated and confined in a small space over a long period of time. Crews must be carefully chosen, trained, and supported to ensure they can work effectively as a team for months or years in space.'
-            ],
-            distance: [
-                '3. Distance from Earth',
-                'Instructions, new supplies, medical care, and more become increasingly challenging to receive from Earth as astronauts venture deeper into space.',
-                'Mars is, on average, 140 million miles from Earth. Rather than a three-day lunar trip, astronauts would be leaving our planet for roughly three years. Planning and self-sufficiency will be key to successful deep space missions.'
-            ],
-            gravity: [
-                '4. Gravity Fields',
-                'Astronauts’ entire bodies – muscles, bones, inner ear, and organs – must adjust to the new gravities encountered on the space station or their spacecraft, as well as on the Moon, Mars, and Earth once they return home.',
-                'On Mars, astronauts would need to live and work in three-eighths of Earth’s gravitational pull for up to two years. Throughout this time, their bodies – muscles, bones, inner ear, and organs – will be adjusting to new gravitational loads.'
-            ],
-            environment: [
-                '5. Hostile/Closed Environments',
-                'Maintaining a safe ecosystem inside a spacecraft presents unique challenges, from ensuring optimal temperatures, pressures, and lighting, to reducing noise, monitoring microbial communities, and tracking immune responses.',
-                'A spacecraft is not only a home, it’s also a machine. The ecosystem inside a vehicle plays a big role in everyday astronaut life. Important habitability factors include temperature, pressure, lighting, noise, the presence of microbes, and more.'
-            ]
-        };
         const LAT = { station: '0.2 s', transit: 'up to 14 min', rover: 'about 4 min', base: '1.3 s' };
         const FL = { cardio: 'Cardiovascular', endocrine: 'Endocrine', digestive: 'Digestive', lymph: 'Immune / Lymphatic', nervous: 'Nervous', respiratory: 'Respiratory', urinary: 'Urinary', muscular: 'Muscular', skeletal: 'Skeletal' };
 
-        function gauge(v) {
-            const c = $('gauge'); if (!c) return;
-            const x = c.getContext('2d'), cx = 40, cy = 48, r = 30; x.clearRect(0, 0, 80, 80); x.lineWidth = 8; x.lineCap = 'round';
-            x.beginPath(); x.arc(cx, cy, r, Math.PI * .8, Math.PI * 2.2); x.strokeStyle = '#050B1E'; x.stroke();
-            x.beginPath(); x.arc(cx, cy, r, Math.PI * .8, Math.PI * (.8 + 1.4 * v / 100)); x.strokeStyle = v < 60 ? '#6C95F2' : v < 80 ? '#BFD4FF' : '#FFFFFF'; x.stroke()
-        }
-
         function assess() {
-            const g = id => $(id) ? parseFloat($(id).value) : 0;
+            const g = id => $('sec-' + id) ? parseFloat($('sec-' + id).value) : 0;
             const V = {
-                sys: g('sys'), dia: g('dia'), hr: g('hr'), glu: g('glu'), tmp: g('tmp'), slp: g('slp'), mood: g('mood'),
-                resp: $('sec-resp') ? parseFloat($('sec-resp').value) : 14,
-                stress: $('sec-stress') ? parseFloat($('sec-stress').value) : 4,
+                sys: g('sys') || 120,
+                dia: g('dia') || 80,
+                hr: g('hr') || 65,
+                glu: g('glu') || 92,
+                tmp: g('tmp') || 36.7,
+                slp: g('slp') || 7.5,
+                mood: g('mood') || 9,
+                resp: g('resp') || 14,
+                stress: g('stress') || 4,
                 hyd: $('sec-hyd') ? parseFloat($('sec-hyd').value) : 85,
                 ex: $('sec-ex') ? parseFloat($('sec-ex').value) : 120,
                 cog: $('sec-cog') ? parseFloat($('sec-cog').value) : 88,
                 rad: $('sec-rad') ? parseFloat($('sec-rad').value) : 142.5,
-                spo2: $('sec-spo2') ? parseFloat($('sec-spo2').value) : 98
+                spo2: g('spo2') || 98
             };
             let sc = 100; const R = [], F = new Set(), O = new Set(), OR = {};
             const flagOrgan = (org, why) => {
@@ -4790,23 +4501,15 @@
                 R.push(['w', 'Low mood', 'Schedule a private call with psychological support and light exercise.']);
             }
 
-            sc = Math.max(25, Math.min(100, sc)); gauge(sc);
-            if ($('score')) $('score').textContent = Math.round(sc);
-
-            const readinessStr = sc > 85 ? 'OPTIMAL READINESS' : sc > 65 ? 'MONITOR CLOSELY' : 'ACTION NEEDED';
-            if ($('stat')) $('stat').textContent = readinessStr;
-            if ($('moodv')) $('moodv').textContent = (V.mood - 0.5).toFixed(1) + ' / 10';
+            sc = Math.max(25, Math.min(100, sc));
 
             const organListStr = O.size ? ` · Red Organs: ${[...O].map(o => `${o} (${OR[o].join('; ')})`).join(' | ')}` : '';
-            const flagMsg = F.size ? [...F].map(k => FL[k] || k).join(', ') + organListStr : 'None (All systems & organs nominal)';
-            $('vflag').textContent = flagMsg;
+            st.vflagText = F.size ? [...F].map(k => FL[k] || k).join(', ') + organListStr : 'None (All systems & organs nominal)';
             if ($('sec-vflag')) {
                 $('sec-vflag').innerHTML = F.size
                     ? `<span style="color:#ff6b6b;font-weight:700;font-size:18px">● Highlighted Bright Red in 3D Atlas (${O.size} structures):</span><div style="margin-top:10px;display:grid;gap:8px">${[...O].map(o => `<div style="font-size:16.5px;line-height:1.55"><b style="color:#fff">${o}:</b> <span style="color:#ffd6d6">${OR[o].join(' · ')}</span></div>`).join('')}</div>`
                     : 'All systems &amp; organs within nominal parameters';
             }
-
-            updateTriageBoard(V, { hrBad, hrWarn, bpBad, bpWarn, gluBad, gluWarn, tmpBad, tmpWarn, slpBad, slpWarn });
 
             if (window.atlasFlag) window.atlasFlag([...F], [...O], OR);
             if (!R.length) R.push(['', 'Nominal physiological status', 'Continue 2.5 h daily resistance and aerobic protocol and keep hydration baseline.']);
@@ -4821,45 +4524,9 @@
             if (typeof updateDigitalTwinPrediction === 'function') {
                 updateDigitalTwinPrediction(V, { hrBad, hrWarn, bpBad, bpWarn, spo2Bad, respBad, stressBad, hydBad, exBad, cogBad, radBad, gluBad, gluWarn, tmpBad, tmpWarn, slpBad, slpWarn }, sc);
             }
-
-            if (window.ch) { ch.data.datasets[0].data[6] = V.hr; ch.data.datasets[1].data[6] = V.sys; ch.update() }
-        }
-
-        function updateTriageBoard(V, flags) {
-            if (!$('triage-val-hr')) return;
-            $('triage-val-hr').textContent = Math.round(V.hr) + ' BPM';
-            setTriageStatus('hr', flags.hrBad ? 'bad' : (flags.hrWarn ? 'warn' : 'ok'),
-                flags.hrBad ? 'EXCURSION · Tachycardia' : (flags.hrWarn ? 'ELEVATED · Monitor Zone' : 'NOMINAL · Resting Zone'));
-
-            $('triage-val-bp').textContent = Math.round(V.sys) + ' / ' + Math.round(V.dia);
-            setTriageStatus('bp', flags.bpBad ? 'bad' : (flags.bpWarn ? 'warn' : 'ok'),
-                flags.bpBad ? 'ELEVATED · Hypertension' : (flags.bpWarn ? 'BORDERLINE · Fluid Shift' : 'NOMINAL · Normotensive'));
-
-            $('triage-val-glu').textContent = Math.round(V.glu) + ' mg/dL';
-            setTriageStatus('glu', flags.gluBad ? 'bad' : (flags.gluWarn ? 'warn' : 'ok'),
-                flags.gluBad ? 'ABNORMAL · Carb Alert' : (flags.gluWarn ? 'ELEVATED · Post-Meal' : 'NOMINAL · Euglycemic'));
-
-            $('triage-val-tmp').textContent = V.tmp.toFixed(1) + ' °C';
-            setTriageStatus('tmp', flags.tmpBad ? 'bad' : (flags.tmpWarn ? 'warn' : 'ok'),
-                flags.tmpBad ? 'FEBRILE · Infection Risk' : (flags.tmpWarn ? 'ELEVATED · Circadian Peak' : 'NOMINAL · Afebrile'));
-
-            $('triage-val-slp').textContent = V.slp.toFixed(1) + ' Hours';
-            setTriageStatus('slp', flags.slpBad ? 'bad' : (flags.slpWarn ? 'warn' : 'ok'),
-                flags.slpBad ? 'SHORT · Cognitive Deficit' : (flags.slpWarn ? 'SUB-OPTIMAL · Debt' : 'SUFFICIENT · REM Logged'));
-        }
-
-        function setTriageStatus(key, state, text) {
-            const card = $('triage-card-' + key), dot = $('triage-dot-' + key), status = $('triage-status-' + key);
-            if (!card || !dot || !status) return;
-            const colors = { ok: '#8FB2FF', warn: '#BFD4FF', bad: '#6C95F2' };
-            card.style.borderLeftColor = colors[state];
-            dot.className = 'dot-' + state;
-            status.style.color = 'var(--' + state + ')';
-            status.textContent = text;
         }
 
         function syncFromSecVitals(id, val) {
-            if ($(id)) $(id).value = val;
             assess();
             if (window.updateGlanceFromInputs) {
                 window.updateGlanceFromInputs(id, parseFloat(val));
@@ -4896,7 +4563,6 @@
             if (typeof dispensedRecKeys !== 'undefined') dispensedRecKeys.clear();
             const def = [120, 80, 65, 92, 36.7, 7.5, 9];
             ['sys', 'dia', 'hr', 'glu', 'tmp', 'slp', 'mood'].forEach((k, i) => {
-                if ($(k)) $(k).value = def[i];
                 if ($('sec-' + k)) $('sec-' + k).value = def[i];
             });
             const extra = { resp: 14, stress: 4, hyd: 85, ex: 120, cog: 88, rad: 142.5, spo2: 98 };
@@ -4905,20 +4571,6 @@
                 if (window.updateGlanceFromInputs) window.updateGlanceFromInputs(k, extra[k]);
             });
             assess();
-        }
-
-        function hazard(k) {
-            const h = HZ[k];
-            if ($('sec-hnav')) {
-                $('sec-hnav').innerHTML = Object.keys(HZ).map(n => `<button data-h="${n}" class="${n === k ? 'on' : ''}" onclick="hazard('${n}');syncSecH('${n}')">${HZ[n][0]}</button>`).join('');
-            }
-            if ($('sec-hbox')) {
-                $('sec-hbox').innerHTML = `<h3>${h[0]}</h3><p style="margin:8px 0 12px">${h[1]}</p><b style="color:var(--warn)">Details</b><p style="margin-top:4px">${h[2]}</p><p style="margin-top:12px; font-size:13px; color:var(--dim)">Source: <a href="https://www.nasa.gov/hrp/hazards/" target="_blank" rel="noopener">NASA Human Research Program — 5 Hazards of Human Spaceflight</a></p>`;
-            }
-        }
-
-        function syncSecH(k) {
-            document.querySelectorAll('#sec-hnav button').forEach(b => b.classList.toggle('on', b.dataset.h === k));
         }
 
         /* =====================================================================
@@ -5325,13 +4977,13 @@
                 blob(x, cx + P(26), P(118), P(17) * (1 + c * .25), P(13) * (1 + c * .2), .9, .7); blob(x, cx - P(26), P(116), P(15) * (1 + c * .2), P(12) * (1 + c * .2), .9, .7);
                 hl(x, cx, P(18), cx, P(132), .45, P(7));
                 const op = sys < .12, vy = P(96);[26, -26].forEach(d => { const X = cx + P(d), q = op ? P(10) : P(2); hl(x, X - P(10), vy, X - q, vy + (op ? P(9) : 0), .9, 3); hl(x, X + P(10), vy, X + q, vy + (op ? P(9) : 0), .9, 3) });
-                if (US.dop) { x.save(); x.globalAlpha = .5 + .3 * Math.random(); if (op) { glow(x, cx + P(26), P(84), P(11), '#FFFFFF'); glow(x, cx - P(26), P(84), P(10), '#FFFFFF') } if (sys > .4) glow(x, cx + P(24), P(44), P(10), '/3C63C9'); x.restore() }
+                if (US.dop) { x.save(); x.globalAlpha = .5 + .3 * Math.random(); if (op) { glow(x, cx + P(26), P(84), P(11), '#FFFFFF'); glow(x, cx - P(26), P(84), P(10), '#FFFFFF') } if (sys > .4) glow(x, cx + P(24), P(44), P(10), '#3C63C9'); x.restore() }
             }
         };
 
         function renderToCanvas(c) {
             if (!c) return;
-            const x = c.getContext('2d'), W = 640, T = US.time, hr = +$('hr').value || 65, ph = (T * hr / 60) % 1, q = (ph - .21 + 1) % 1, sys = q < .35 ? Math.sin(q / .35 * Math.PI) : 0, mm = US.depth / H, P = m => m / mm;
+            const x = c.getContext('2d'), W = 640, T = US.time, hr = +($('sec-hr') && $('sec-hr').value) || 65, ph = (T * hr / 60) % 1, q = (ph - .21 + 1) % 1, sys = q < .35 ? Math.sin(q / .35 * Math.PI) : 0, mm = US.depth / H, P = m => m / mm;
             x.clearRect(0, 0, W, 440); x.fillStyle = '#020611'; x.fillRect(0, 0, W, 440);
             x.save(); x.beginPath(); if (US.t === 'heart') { x.moveTo(297, 0); x.arc(297, 0, H, Math.PI * .22, Math.PI * .78); x.closePath() } else x.rect(0, 0, IW, H); x.clip();
             let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(90,130,220,${.5 * US.gain})`); g.addColorStop(1, `rgba(20,50,130,${.3 * US.gain})`); x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -5352,18 +5004,16 @@
         }
 
         function usDraw() {
-            renderToCanvas($('usc'));
             renderToCanvas($('usc-sec'));
         }
 
         function usInfo() {
-            const p = st.pre, t = US.t, hr = +$('hr').value || 65, L = []; let ti, sb, bad;
+            const p = st.pre, t = US.t, hr = +($('sec-hr') && $('sec-hr').value) || 65, L = []; let ti, sb, bad;
             if (t === 'sans') { const v = US.custom.sans ?? ON[p]; bad = v > 5.8 || v < 4.0; ti = 'Optic nerve sheath diameter'; L.push(`ONSD ${v.toFixed(1)} mm (normal 4.5–5.8 mm)`, 'Measured 3 mm behind the globe', `ICP trend: ${v > 5.8 ? 'raised' : (v < 4.0 ? 'low' : 'normal')}`); sb = v > 5.8 ? 'Possible optic disc edema (SANS)' : (v < 4.0 ? 'Below normal sheath diameter' : 'Within normal limits') }
             else if (t === 'cardio') { const a = US.custom.cardio ?? IJ[p]; bad = a > 1.2 || a < 0.5; ti = 'Internal jugular vein and carotid artery'; L.push(`IJV area ${a.toFixed(2)} cm² (normal 0.6–1.2 cm²)`, `Carotid pulse ${hr} bpm`, US.dop ? 'Color Doppler on: yellow toward probe, brown away' : 'Turn on Doppler to see flow'); sb = a > 1.2 ? 'Cephalad venous engorgement / stasis risk' : (a < 0.5 ? 'Hypovolemia / low venous filling' : 'Normal venous caliber') }
             else if (t === 'muscle') { const m = MU[p], th = US.custom.muscle ?? (24 * (1 - m / 100)); const lossPct = Math.max(0, (24 - th) / 24 * 100); bad = th < 21 || th > 30; ti = 'Quadriceps (rectus femoris), long axis'; L.push(`Thickness ${th.toFixed(1)} mm (normal 21–27 mm)`, `Pennation angle ${(16 - lossPct * .35).toFixed(1)}°`, `Volume change −${lossPct.toFixed(1)}%`); sb = th < 21 ? 'Atrophy warning (increase ARED loading)' : (th > 30 ? 'Possible localized muscle edema / strain' : 'Muscle mass preserved') }
             else { const e = US.custom.heart ?? EF[p]; bad = e < 55 || e > 75; ti = 'Apical four-chamber heart view'; L.push(`Heart rate ${hr} bpm`, `Ejection fraction ${e}% (normal 55–70%)`, `Cardiac cycle ${(60 / hr).toFixed(2)} s`); sb = e < 55 ? 'Reduced systolic contractility' : (e > 75 ? 'Hyperdynamic state / volume depletion' : 'Normal systolic function') }
             if (US.cal.length == 2) { const [a, b] = US.cal; L.push(`Caliper ${(Math.hypot(a[0] - b[0], a[1] - b[1]) * US.depth / H).toFixed(1)} mm`) }
-            $('ut').textContent = ti; $('um').innerHTML = L.join('<br>'); $('ub').textContent = sb; $('ub').style.color = bad ? 'var(--warn)' : 'var(--ok)';
             if ($('sec-ut')) $('sec-ut').textContent = ti;
             if ($('sec-um')) $('sec-um').innerHTML = L.join('<br>');
             if ($('sec-ub')) { $('sec-ub').textContent = sb; $('sec-ub').style.color = bad ? '#ff6b6b' : '#32d74b' }
@@ -5458,7 +5108,6 @@
 
         function scan(t) {
             US.t = t; US.depth = { sans: 40, cardio: 40, muscle: 70, heart: 160 }[t]; US.cal = [];
-            const d = $('udep'); if (d) d.value = US.depth;
             const sd = $('sec-udep'); if (sd) { sd.value = US.depth; $('sec-depth-lbl').textContent = US.depth + ' mm' }
             syncManualUltrasoundPrompt();
             usInfo(); usDraw();
@@ -5470,10 +5119,6 @@
 
         function usT(k) {
             US[k] = !US[k];
-            $('bdop').classList.toggle('on', US.dop);
-            $('bfrz').classList.toggle('on', US.frz);
-            $('bhi').classList.toggle('on', US.hi);
-            $('bhi').textContent = US.hi ? 'High freq' : 'Low freq';
             syncDopplerUI(); syncFreezeUI(); syncFreqUI();
             usInfo(); usDraw();
         }
@@ -5500,12 +5145,6 @@
             requestAnimationFrame(usLoop);
         }
         requestAnimationFrame(usLoop);
-
-        function tab(t) {
-            document.querySelectorAll('.a-tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-            ['info', 'vit', 'us'].forEach(k => { const e = k === 'info' ? $('at-info') : $('tp-' + k); e.hidden = k !== t });
-            $('at-side').classList.toggle('wide', t === 'us');
-        }
 
         window.onAtlasPick = k => { const m = { nervous: 'sans', cardio: 'heart', muscular: 'muscle' }[k]; if (m) { scan(m); setSecU(m) } };
 
@@ -5765,16 +5404,16 @@
             if (badgeEl) {
                 if (severity === 'high') {
                     badgeEl.textContent = 'High Risk Forecast';
-                    badgeEl.style.color = '#FFFFFF';
-                    badgeEl.style.borderColor = '#FFFFFF';
+                    badgeEl.style.color = '#ff6b6b';
+                    badgeEl.style.borderColor = '#ff6b6b';
                 } else if (severity === 'caution') {
                     badgeEl.textContent = 'Drift Detected';
-                    badgeEl.style.color = '#7cc4ff';
-                    badgeEl.style.borderColor = '#7cc4ff';
+                    badgeEl.style.color = '#f2b866';
+                    badgeEl.style.borderColor = '#f2b866';
                 } else {
                     badgeEl.textContent = 'Optimal Forecast';
-                    badgeEl.style.color = '#32d74b';
-                    badgeEl.style.borderColor = '#32d74b';
+                    badgeEl.style.color = '#10b981';
+                    badgeEl.style.borderColor = '#10b981';
                 }
             }
 
@@ -5782,15 +5421,16 @@
                 headerEl.textContent = severity === 'nominal'
                     ? '24h Predictive Trajectory (Stable):'
                     : `Predicted Physiological Shift (${predictions.length} active ${predictions.length === 1 ? 'vector' : 'vectors'}):`;
-                headerEl.style.color = severity === 'high' ? '#FFFFFF' : '#7cc4ff';
+                headerEl.style.color = severity === 'high' ? '#ff6b6b' : (severity === 'caution' ? '#f2b866' : '#10b981');
             }
 
             if (boxEl) {
-                boxEl.style.borderColor = severity === 'high' ? 'rgba(255, 255, 255, 0.55)' : 'rgba(124, 196, 255, 0.35)';
-                boxEl.style.background = severity === 'high' ? 'rgba(255, 255, 255, 0.12)' : 'rgba(124, 196, 255, 0.1)';
+                boxEl.style.borderColor = '#2a2d37';
+                boxEl.style.borderLeftColor = severity === 'high' ? '#ff6b6b' : (severity === 'caution' ? '#f2b866' : '#10b981');
+                boxEl.style.background = '#121418';
             }
 
-            analysisEl.innerHTML = predictions.map((p, idx) => `<div style="line-height:1.58; padding-bottom:${idx < predictions.length - 1 ? '10px' : '0'}; border-bottom:${idx < predictions.length - 1 ? '1px solid rgba(255,255,255,0.12)' : 'none'}">${p}</div>`).join('');
+            analysisEl.innerHTML = predictions.map((p, idx) => `<div style="line-height:1.58; padding-bottom:${idx < predictions.length - 1 ? '10px' : '0'}; border-bottom:${idx < predictions.length - 1 ? '1px solid rgba(255,255,255,0.08)' : 'none'}">${p}</div>`).join('');
         }
 
         function switchAstronautTwin(key) {
@@ -5803,15 +5443,19 @@
             const sbSel = document.getElementById('sb-switch-crew');
             if (sbSel && sbSel.value !== key) sbSel.value = key;
             document.getElementById('twin-name').textContent = data.name;
-            const heroTitle = document.getElementById('hero-glance-title');
-            if (heroTitle) heroTitle.textContent = `${shortName.toUpperCase()}'S VITAL TRENDS (AT A GLANCE)`;
 
-            document.getElementById('sys').value = data.sys;
-            document.getElementById('dia').value = data.dia;
-            document.getElementById('hr').value = data.hr;
+            if ($('sec-sys')) $('sec-sys').value = data.sys;
+            if ($('sec-dia')) $('sec-dia').value = data.dia;
+            if ($('sec-hr')) $('sec-hr').value = data.hr;
             if (window.setGlanceCrew) window.setGlanceCrew(key);
             assess();
             checkAutomatedRuleTrigger(data.hr, data.spo2);
+        }
+
+        function checkAutomatedRuleTrigger(hr, spo2) {
+            if (hr > 100 && spo2 < 95) {
+                showToast("AUTOMATED WARNING: High HR (>100 bpm) & Low SpO2 (<95%)! Recommend rest, hydration, and recheck in 15 mins.");
+            }
         }
 
         function toggleAstroNameEdit() {
@@ -5940,7 +5584,7 @@
                 const toggleBtn = document.getElementById('sbToggleBtn');
                 if (toggleBtn) toggleBtn.textContent = '◀';
             }
-            const hr = document.getElementById('hr').value || 132;
+            const hr = ($('sec-hr') && $('sec-hr').value) || 132;
             document.getElementById('sos-crew').textContent = currentSessionUser.charAt(0).toUpperCase() + currentSessionUser.slice(1);
             document.getElementById('sos-hr').textContent = hr + " bpm";
             document.getElementById('sos-spo2').textContent = "93%";
@@ -6061,23 +5705,23 @@
             const diaVal = document.getElementById('sec-dia') ? document.getElementById('sec-dia').value : '82';
             const spo2Val = document.getElementById('sec-spo2') ? document.getElementById('sec-spo2').value : '94';
             const hydVal = document.getElementById('sec-hyd') ? document.getElementById('sec-hyd').value : '62';
-            const flagTxt = document.getElementById('vflag') ? document.getElementById('vflag').textContent : 'Nominal';
+            const flagTxt = st.vflagText || 'Nominal';
 
             if (q.includes('site map') || q.includes('everything') || q.includes('help') || q.includes('navigate') || q.includes('where') || q.includes('sections') || q.includes('menu')) {
-                return `<b>Full Congen Site Directory (Click any button to jump):</b><br>
+                return `<b>Full Congen Site Directory — All 12 Sections (Click any button to jump):</b><br>
                 <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#congen-upper-dashboard','Gamification &amp; Routine')">01 Gamification &amp; XP ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#hero','Lunar Surface Introduction')">02 Intro Hero ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#traj','Route &amp; Planet Trajectory')">03 Planet Routes ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#reel','5-Step Tutorial')">04 Tutorial Reel ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-builder','Build Your Spacecraft')">05 Build Spacecraft ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-biometrics','Biometric Readings')">06 Biometric Sensors ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#glance','Vitals at a Glance')">07 Vitals &amp; Live ECG ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-timeline','Multi-Day Vital History')">08 Multi-Day History ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-atlas','3D Anatomy Atlas')">09 3D Anatomy Atlas ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-ultrasound','POCUS Ultrasound')">10 POCUS Ultrasound ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-countermeasures','Automated Countermeasures')">11 Countermeasures ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-inventory','Medical Inventory')">12 Medical Inventory ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#hero','01 Introduction')">01 Introduction ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#traj','02 Different Planets Route')">02 Planet Routes ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#reel','03 Tutorial to use Congen')">03 Tutorial Reel ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-builder','04 Build Your Spacecraft')">04 Build Spacecraft ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-biometrics','05 Biometric Readings')">05 Biometric Readings ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#glance','06 Vitals · At a glance')">06 Vitals &amp; Live ECG ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-atlas','07 3D Anatomy Atlas')">07 3D Anatomy Atlas ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-ultrasound','08 Diagnostic Ultrasound')">08 Diagnostic Ultrasound ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-countermeasures','09 Automated Countermeasures')">09 Countermeasures ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-inventory','10 Medical Inventory')">10 Medical Inventory ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-symptom-guide','11 What to Use Guide')">11 What to Use Guide ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-save-gmail','12 Save updates')">12 Save updates ➔</button>
                 </div>`;
             }
 
@@ -6134,9 +5778,9 @@
                 </div>`;
             }
 
-            if (q.includes('route') || q.includes('planet') || q.includes('trajectory') || q.includes('moon') || q.includes('mars') || q.includes('venus') || q.includes('jupiter') || q.includes('saturn') || q.includes('neptune') || q.includes('mercury') || q.includes('uranus')) {
+            if (q.includes('route') || q.includes('planet') || q.includes('trajectory') || q.includes('moon') || q.includes('mars')) {
                 return `<b>Planetary Trajectory &amp; Physiology Simulator:</b><br>
-                Explore transit distances, flight durations, and how the human body handles gravity and radiation on the Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, and Neptune.<br>
+                Explore transit distances, flight durations, and how the human body handles gravity and radiation on the Moon and Mars.<br>
                 <div style="margin-top:5px">
                     <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#traj','Planetary Route Simulator')">Open Trajectory Map ➔</button>
                 </div>`;
@@ -6159,11 +5803,11 @@
             }
 
             if (q.includes('hazard') || q.includes('radiation') || q.includes('isolation') || q.includes('gravity') || q.includes('countermeasure')) {
-                return `<b>NASA 5 Hazards &amp; Automated Countermeasures:</b><br>
-                Review Space Radiation, Isolation, Distance from Earth, Gravity Fields, Hostile Closed Environments, and your active Flight Surgeon Directives.<br>
+                return `<b>Automated Countermeasures &amp; Gravity Physiology:</b><br>
+                Review your active Flight Surgeon Directives and how gravity &amp; radiation affect the body across different planetary routes.<br>
                 <div style="margin-top:5px">
                     <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-countermeasures','Automated Countermeasures')">Countermeasures ➔</button>
-                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-hazards','5 NASA Hazards')">5 NASA Hazards ➔</button>
+                    <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#traj','Planetary Route Simulator')">Planet Routes &amp; Gravity ➔</button>
                 </div>`;
             }
 
@@ -6191,36 +5835,8 @@
                 <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-atlas','3D Anatomy Atlas')">3D Atlas ➔</button>
                 <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-ultrasound','POCUS Ultrasound')">Ultrasound ➔</button>
                 <button type="button" class="cosmo-nav-btn" onclick="cosmoNavigate('#sec-inventory','Medical Inventory')">Inventory ➔</button>
-                <button type="button" class="cosmo-nav-btn" onclick="askCosmoQuick('Site map &amp; all sections')">All 13 Sections ➔</button>
+                <button type="button" class="cosmo-nav-btn" onclick="askCosmoQuick('Site map &amp; all sections')">All 12 Sections ➔</button>
             </div>`;
-        }
-
-        function initHeroGlanceChart() {
-            const ctx = document.getElementById('chart-hero-glance');
-            if (!ctx || !window.Chart) return;
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: ['00:00', '04:00', '08:00', '12:00', '16:00', 'Now'],
-                    datasets: [{
-                        label: 'Heart Rate (bpm)',
-                        data: [60, 62, 59, 65, 74, 71],
-                        borderColor: '#7cc4ff',
-                        backgroundColor: 'rgba(124, 196, 255, 0.15)',
-                        fill: true,
-                        tension: 0.4
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { ticks: { color: '#9aa5bd', font: { size: 10 } } },
-                        y: { ticks: { color: '#9aa5bd', font: { size: 10 } } }
-                    }
-                }
-            });
         }
 
         const TIMELINE_METRICS = {
@@ -6312,25 +5928,6 @@
             }
         }
 
-        const SYMPTOMS = {
-            eye: { title: 'Symptom Assessment: Optic Disc Edema / Vision Blur', severity: 'MODERATE PRIORITY', color: 'var(--warn)', cause: 'Microgravity cephalad fluid redistribution elevating optic sheath pressure (SANS).', action: '1. Conduct Point-of-Care Ultrasound scan of retrobulbar optic nerve.<br>2. Check for sheath diameter >5.8 mm.<br>3. Schedule 60-min Lower Body Negative Pressure chamber session.' },
-            head: { title: 'Symptom Assessment: Throbbing Headache / Brain Fog', severity: 'HIGH PRIORITY', color: 'var(--bad)', cause: 'Localized Carbon Dioxide (CO2) pocket accumulation in cabin breathing zone.', action: '1. Verify habitat cabin air circulation fan and check ECLSS CO2 scrubbers.<br>2. Increase airflow velocity above 0.15 m/s.<br>3. Inhale 100% O2 for 15 minutes; hydrate with 750 mL water.' },
-            cramp: { title: 'Symptom Assessment: Calf Muscle Cramping & Fasciculation', severity: 'MILD PRIORITY', color: 'var(--ok)', cause: 'Electrolyte redistribution combined with isometric bracing inside spacesuit.', action: '1. Ingest oral potassium, magnesium, and sodium rehydration salts.<br>2. Perform gentle passive dorsiflexion stretching.<br>3. Verify post-EVA muscle thickness via ultrasound.' },
-            dizzy: { title: 'Symptom Assessment: Presyncope / Orthostatic Intolerance', severity: 'HIGH PRIORITY', color: 'var(--bad)', cause: 'Baroreceptor reflex deconditioning and decreased stroke volume.', action: '1. Tighten lower body G-suit / Braslet pneumatic occlusion cuffs.<br>2. Drink 1.0 L chilled saline solution over 30 minutes.<br>3. Remain seated or supine until blood pressure stabilizes.' },
-            sleep: { title: 'Symptom Assessment: Circadian Desynchronosis / REM Deficit', severity: 'MODERATE PRIORITY', color: 'var(--warn)', cause: 'Lack of natural 24-hour diurnal sunlight cues in enclosed habitat modules.', action: '1. Shift habitat LED fixtures to 480nm blue-enriched spectrum upon wake.<br>2. Switch to 620nm amber dim spectrum 2 hours before planned sleep.<br>3. Practice 15-minute guided mindfulness.' }
-        };
-
-        function triageSymptom(key) {
-            ['eye', 'head', 'cramp', 'dizzy', 'sleep'].forEach(k => { const b = $('btn-sym-' + k); if (b) b.classList.toggle('on', k === key); });
-            const d = SYMPTOMS[key]; if (!d || !$('sym-title')) return;
-            $('sym-title').textContent = d.title;
-            $('sym-severity').textContent = d.severity;
-            $('sym-severity').style.color = d.color;
-            $('sym-severity').style.borderColor = d.color;
-            $('sym-cause').innerHTML = `<b>Probable Spaceflight Mechanism:</b> ${d.cause}`;
-            $('sym-action').innerHTML = d.action;
-        }
-
         const ENV_DATA = {
             craft: { title: 'Deep Space Transit', desc: 'Cislunar / Mars Transit vehicle.', grav: '0.00 G (0g)', rad: '1.45 mSv/d (High)', press: '101.3 kPa', dust: 'Zero (Vacuum)', directives: '2.5L daily hydration; sleep ear protection; water-wall storm shelter primed.', risk: 'GCR DNA ionization & neuro-vestibular space motion sickness.' },
             station: { title: 'Space Station (LEO)', desc: 'Orbital lab in persistent free-fall.', grav: '0.00 G (0g)', rad: '0.52 mSv/d (Shielded)', press: '101.3 kPa', dust: 'Trace (Filtered)', directives: '2.5h daily ARED training; weekly ONSD optic scans; blue-enriched circadian light.', risk: 'Bone demineralization (-1.5%/mo) & SANS optic disc edema.' },
@@ -6376,10 +5973,10 @@
             const container = $('ud-body');
             if (!container) return;
             container.innerHTML = DAILY_CHECKLIST.map(t => {
-                const borderStyle = t.done ? 'border-color:rgba(50,215,75,0.45);' : '';
+                const borderStyle = t.done ? 'border-color:rgba(16,185,129,0.45);' : '';
                 const tagHtml = t.done
-                    ? `<span id="prompt-tag-${t.id}" style="color:#32d74b; font-weight:600">✓ +${t.xp} XP</span>`
-                    : `<span id="prompt-tag-${t.id}" style="color:#7cc4ff; font-weight:600">+${t.xp} XP</span>`;
+                    ? `<span id="prompt-tag-${t.id}" style="color:#10b981; font-weight:600">✓ +${t.xp} XP</span>`
+                    : `<span id="prompt-tag-${t.id}" style="color:#f2b866; font-weight:600">+${t.xp} XP</span>`;
                 return `<div class="ud-task-item" id="prompt-card-${t.id}" style="${borderStyle}">
                     <div style="min-width:0; flex:1">
                         <small>${t.time} · ${tagHtml}</small>
@@ -6509,10 +6106,7 @@
             }
             if ($('prompts-progress-lbl')) {
                 $('prompts-progress-lbl').textContent = allDone ? `${doneCount} / ${totalCount} Complete ★` : `${doneCount} / ${totalCount} Done`;
-                $('prompts-progress-lbl').style.color = allDone ? '#32d74b' : '#7cc4ff';
-            }
-            if ($('game-streak')) {
-                $('game-streak').textContent = (allDone ? 15 : 14) + 'd';
+                $('prompts-progress-lbl').style.color = allDone ? '#10b981' : '#f2b866';
             }
         }
 
@@ -6530,25 +6124,9 @@
             const doneCount = DAILY_CHECKLIST.filter(t => t.done).length;
             const lvlMsg = newLvl > prevLvl ? ` · Level Up to Lvl ${newLvl}!` : '';
             if (totalCount > 0 && doneCount === totalCount) {
-                showToast(`★ All ${totalCount} Daily Checks Complete! +${task.xp} XP & Streak increased to 15d${lvlMsg}`);
+                showToast(`★ All ${totalCount} Daily Checks Complete! +${task.xp} XP${lvlMsg}`);
             } else {
                 showToast(`+${task.xp} XP earned: ${task.label}${lvlMsg}`);
-            }
-        }
-
-        function renderSoftwarePreview() {
-            const mName = $('b-name') ? $('b-name').value : 'ARTEMIS-III';
-            const mDom = $('dom') ? $('dom').options[$('dom').selectedIndex].text : 'LEO Station (ISS)';
-            const mCrew = $('b-crew') ? $('b-crew').value : '4';
-            const tiles = [
-                ['MISSION // CREW', `${mName.slice(0, 14)} (${mCrew})`, mDom, 'var(--ok)'],
-                ['12-LEAD ECG', ($('hr') ? $('hr').value : '65') + ' BPM', 'NOMINAL', 'var(--ok)'],
-                ['CNAP BLOOD PRESS', ($('sys') ? $('sys').value : '120') + '/' + ($('dia') ? $('dia').value : '80'), 'NOMINAL', 'var(--warn)'],
-                ['ICP FLUID SHIFT', '+18%', 'MILD RISK', 'var(--bad)'],
-                ['SPE RADIATION', '0.14 mSv', 'SAFE', 'var(--ok)']
-            ];
-            if ($('prev-tiles')) {
-                $('prev-tiles').innerHTML = tiles.map(t => `<div style="background:rgba(5,11,30,.8);border:1px solid var(--bd);border-radius:6px;padding:4px 8px"><span style="font-size:10px;color:var(--dim);display:block">${t[0]}</span><b style="font-size:13px;color:#fff">${t[1]}</b><span style="font-size:10px;color:${t[3]};display:block">${t[2]}</span></div>`).join('');
             }
         }
 
@@ -6591,19 +6169,19 @@
 
             const gv = id => ($(id) ? parseFloat($(id).value) : 0);
             const V = {
-                sys: gv('sec-sys') || gv('sys') || 120,
-                dia: gv('sec-dia') || gv('dia') || 80,
-                hr: gv('sec-hr') || gv('hr') || 65,
+                sys: gv('sec-sys') || 120,
+                dia: gv('sec-dia') || 80,
+                hr: gv('sec-hr') || 65,
                 resp: gv('sec-resp') || 14,
                 stress: gv('sec-stress') || 4,
                 hyd: gv('sec-hyd') || 85,
                 ex: gv('sec-ex') || 120,
                 cog: gv('sec-cog') || 88,
                 rad: gv('sec-rad') || 142.5,
-                glu: gv('sec-glu') || gv('glu') || 92,
-                tmp: gv('sec-tmp') || gv('tmp') || 36.7,
-                slp: gv('sec-slp') || gv('slp') || 7.5,
-                mood: gv('sec-mood') || gv('mood') || 9,
+                glu: gv('sec-glu') || 92,
+                tmp: gv('sec-tmp') || 36.7,
+                slp: gv('sec-slp') || 7.5,
+                mood: gv('sec-mood') || 9,
                 spo2: gv('sec-spo2') || 98
             };
 
@@ -6638,8 +6216,7 @@
                 : '  ' + twin.analysis;
 
             // Extract 3D Atlas flagged organs & systems
-            const vflagEl = $('vflag');
-            const flaggedAtlas = vflagEl ? vflagEl.textContent.trim() : 'None';
+            const flaggedAtlas = st.vflagText || 'None';
 
             // Extract Ultrasound status
             const usTitle = $('sec-ut') ? $('sec-ut').textContent.trim() : 'Optic nerve sheath diameter';
@@ -6804,31 +6381,20 @@
             document.addEventListener('click', e => {
                 const d = e.target.dataset || {};
                 if (d.s) setSex(d.s);
-                if (d.h) { hazard(d.h); syncSecH(d.h) }
                 if (d.u) { scan(d.u); setSecU(d.u) }
-                if (d.t) tab(d.t);
             });
 
-            document.querySelectorAll('#tp-vit input').forEach(i => i.onchange = assess);
             $('dom').onchange = e => {
                 const lv = LAT[e.target.value] || '0.2 s';
                 if ($('lat-input')) $('lat-input').value = lv;
             };
             $('pre').onchange = e => {
-                PRE[e.target.value].forEach((v, i) => { const k = ['sys', 'dia', 'hr', 'glu', 'tmp', 'slp', 'mood'][i]; $(k).value = v; if ($('sec-' + k)) $('sec-' + k).value = v; });
+                PRE[e.target.value].forEach((v, i) => { const k = ['sys', 'dia', 'hr', 'glu', 'tmp', 'slp', 'mood'][i]; if ($('sec-' + k)) $('sec-' + k).value = v; });
                 st.pre = e.target.value; assess(); usInfo();
             };
             renderChecklistTasks();
 
-            if (window.Chart && $('chart')) {
-                const o = { borderWidth: 2, tension: .3, pointRadius: 2 };
-                const cData = { labels: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'Today'], datasets: [{ label: 'HR', data: [62, 64, 68, 65, 72, 70, 65], borderColor: '#FFFFFF', backgroundColor: 'rgba(255,255,255,.1)', fill: true, ...o }, { label: 'Systolic', data: [118, 121, 124, 120, 126, 123, 120], borderColor: '#5B84E0', ...o }] };
-                const cOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#9DB4E0', font: { family: 'Space Grotesk', size: 12 } } } }, scales: { x: { ticks: { color: '#9DB4E0' }, grid: { color: 'rgba(255,255,255,.08)' } }, y: { ticks: { color: '#9DB4E0' }, grid: { color: 'rgba(255,255,255,.08)' } } } };
-                window.ch = new Chart($('chart'), { type: 'line', data: JSON.parse(JSON.stringify(cData)), options: cOpts });
-                if ($('chart-sec')) window.chSec = new Chart($('chart-sec'), { type: 'line', data: JSON.parse(JSON.stringify(cData)), options: cOpts });
-            }
-
-            renderInventoryLockers(); renderCheckoutLogs(); hazard('radiation'); scan('sans'); setSex('male'); assess(); renderSoftwarePreview(); initTimelineChart(); initHeroGlanceChart(); selectEnv('craft'); triageSymptom('eye');
+            renderInventoryLockers(); renderCheckoutLogs(); scan('sans'); setSex('male'); assess(); initTimelineChart(); selectEnv('craft');
         }
         initApp();
     </script>
@@ -7034,7 +6600,6 @@
                     const map = { hr: c.hr[6], sys: c.sys[6], spo2: c.spo2[6], tmp: c.tmp[6], resp: c.resp[6], slp: c.slp[6], stress: c.stress[6], hyd: c.hyd, ex: c.ex, cog: c.cog, rad: c.cum };
                     Object.keys(map).forEach(m => {
                         if ($('sec-' + m)) $('sec-' + m).value = map[m];
-                        if ($(m)) $(m).value = map[m];
                     });
                     if (typeof assess === 'function') assess();
                 }
@@ -7127,21 +6692,15 @@
             var $ = function (i) { return document.getElementById(i) };
             var P = [
                 { k: 'moon', n: 'Moon', the: 'the Moon', g: '0.16 g', gMode: 'float', c1: '#e6e1d3', c2: '#8d887a', d: 'M110 290 C 300 20, 640 20, 880 210', tx: 900, ty: 200, r: 16, dist: 384400, hours: 96, nearT: '384,400 km', tT: '4 days (Apollo)', handle: 'At 1/6 g, the human body adapts rapidly with bouncy locomotion and reduced cardiovascular workload, though vestibular recalibration takes 24–48 hours.', effects: 'Cephalad fluid shift, mild neuro-vestibular motion sickness, ~1% monthly bone mineral loss, and pulmonary/ocular irritation from jagged electrostatic silicate regolith dust.', bones: 'In 0.16 g, mechanical loading on the femur, tibia, and lumbar spine drops by 84%. Osteoclasts resorb bone faster than osteoblasts build it, causing ~0.8–1.2% bone mineral density (BMD) loss per month and elevated urinary calcium.' },
-                { k: 'mercury', n: 'Mercury', g: '0.38 g', gMode: 'hop', c1: '#c9c3ba', c2: '#6b655e', d: 'M112 288 C 230 60, 470 250, 848 96', tx: 860, ty: 90, r: 10, dist: 77300000, hours: 146 * 24, nearT: '77 million km', tT: '≈ 5 months (Mariner 10)', handle: 'Requires 5 months in 0 g followed by 0.38 g surface gravity. The body relies entirely on active thermal loops and heavy radiation shielding to survive intense solar proximity.', effects: 'Acute solar particle radiation risk, severe thermal stress (+430°C days / -180°C nights), retinal phototoxicity from 7x solar irradiance, and 5–7% bone demineralization during transit.', bones: 'During the 5-month 0 g transit, astronauts lose 5–7% trabecular bone mass. Stepping onto Mercury’s 0.38 g surface provides partial axial loading but still requires ARED resistive exercise to prevent hip and vertebral micro-fractures.' },
-                { k: 'venus', n: 'Venus', g: '0.90 g', gMode: 'earth', c1: '#f6dfa8', c2: '#b7873e', d: 'M122 284 C 340 150, 620 160, 856 250', tx: 880, ty: 250, r: 22, dist: 38000000, hours: 109 * 24, nearT: '38 million km', tT: '≈ 3.5 months (Mariner 2)', handle: 'Gravity is 0.90 g (nearly Earth-normal, preventing bone loss at cloud-top habitats), but the surface is unsurvivable without rigid high-pressure bathysphere hulls.', effects: 'At the surface: instant barotrauma (92 bar crushing pressure) and hyperthermia (465°C). In cloud habitats: sulfuric acid aerosol corrosion risk and circadian disruption from 243-Earth-day rotation.', bones: 'After ~3.5 months of 0 g bone demineralization (~4% loss), Venus’s 0.90 g gravity restores near-Earth piezoelectrical stress on bones, halting further osteopenia and stimulating osteoblast bone remodeling.' },
-                { k: 'mars', n: 'Mars', g: '0.38 g', gMode: 'hop', c1: '#ee8f66', c2: '#8f3a1f', d: 'M114 286 C 330 10, 700 60, 880 176', tx: 900, ty: 170, r: 18, dist: 54600000, hours: 210 * 24, nearT: '55 million km', tT: '≈ 7 months', handle: 'After 7 months of 0 g deconditioning, landing in 0.38 g triggers orthostatic intolerance and balance deficits; autonomous medical care is mandatory due to 20-minute comms delay.', effects: 'SANS optic disc edema, ~10% transit bone loss, quadriceps/calf atrophy, thyroid/endocrine disruption from perchlorate-laden dust, and cumulative galactic cosmic ray DNA damage (~300+ mSv).', bones: 'A 7-month 0 g transit thins the femoral neck and lumbar spine by ~8–11%. Sudden transition to 0.38 g places shear stress on weakened cortical bone during EVA walks, while partial gravity alone is insufficient to fully rebuild lost bone without heavy resistance training.' },
-                { k: 'jupiter', n: 'Jupiter', g: '2.53 g', gMode: 'heavy', c1: '#e3c49a', c2: '#a8764a', d: 'M112 288 C 190 70, 400 30, 540 190 S 690 250, 812 200', tx: 860, ty: 190, r: 46, dist: 588000000, hours: 1826 * 24, nearT: '588 million km', tT: '≈ 5 years (Juno)', handle: 'A 5-year deep-space voyage pushes human physiology to its limits; approaching Jupiter exposes the body to 2.53 g gravity and lethal magnetospheric radiation belts.', effects: 'Under 2.53 g: blood pools in lower extremities causing grey-out/syncope, spinal disc compression, and labored breathing. Extreme ionizing radiation causes acute hematopoietic and GI syndrome without meter-thick shielding.', bones: ' severe danger: 5 years in 0 g causes severe spaceflight osteoporosis (>25% BMD loss), followed by crushing 2.53 g hypergravity (2.5x body weight). Intervertebral discs compress, and demineralized femurs, pelvis, and vertebrae face extreme risk of spontaneous compression fractures.' },
-                { k: 'saturn', n: 'Saturn', g: '1.06 g', gMode: 'earth', c1: '#ecd9a6', c2: '#b39a62', d: 'M112 290 C 260 90, 380 40, 560 120 S 700 260, 778 214', tx: 850, ty: 210, r: 34, dist: 1200000000, hours: 2440 * 24, nearT: '1.2 billion km', tT: '≈ 6.7 years (Cassini)', handle: 'Nearly 7 years of microgravity requires artificial-gravity centrifugation or rigorous daily ARED + LBNP protocols to keep the heart and skeleton functional.', effects: 'Severe skeletal fragility (>35% bone loss if unmitigated), cardiac myocardial shrinkage, immune T-cell suppression, kidney stone formation from hypercalciuria, and deep-space isolation fatigue (80-min comms delay).', bones: 'Over 6.7 years of 0 g transit, trabecular bone lattice in the pelvis and spine can irreversibly perforate. Re-entering Saturn’s 1.06 g field subjects brittle, calcium-depleted bones to slightly higher-than-Earth loads, risking ankle, tibial, and hip fractures.' },
-                { k: 'uranus', n: 'Uranus', g: '0.89 g', gMode: 'earth', c1: '#b9eef0', c2: '#4e9aa8', d: 'M112 288 C 150 90, 380 200, 520 110 S 760 20, 852 118', tx: 880, ty: 120, r: 26, dist: 2580000000, hours: 3070 * 24, nearT: '2.6 billion km', tT: '≈ 8.4 years (Voyager 2)', handle: 'Cloud-top gravity is 0.89 g (comfortable for human standing), but an 8.4-year transit in dim outer-solar-system light severely challenges neuro-psychological resilience.', effects: 'Chronic circadian desynchronosis and seasonal affective mood decline, neuro-cognitive slowing from multi-year GCR heavy-ion hits, cryogenic cold hazards (-224°C), and severe sensorimotor deconditioning.', bones: 'An 8.4-year 0 g transit without artificial gravity causes profound cortical thinning and marrow adiposity, while cosmic radiation damages osteoprogenitor stem cells. Landing in 0.89 g requires exoskeleton bracing until bone mineralization recovers.' },
-                { k: 'neptune', n: 'Neptune', g: '1.14 g', gMode: 'heavy', c1: '#6f8cf5', c2: '#1e2f94', d: 'M112 296 C 120 120, 300 60, 440 190 S 600 240, 700 215 S 830 230, 864 232', tx: 890, ty: 230, r: 26, dist: 4300000000, hours: 4380 * 24, nearT: '4.3 billion km', tT: '≈ 12 years (Voyager 2)', handle: 'A 12-year transit with a 4-hour one-way Earth signal delay requires complete medical autonomy; 1.14 g gravity at Neptune feels 14% heavier than Earth after a decade in 0 g.', effects: 'High risk of bone fractures upon re-loading at 1.14 g, permanent visual acuity shifts from chronic SANS, cardiovascular stiffening, gut microbiome depletion, and extreme confinement stress.', bones: 'After 12 years of microgravity unloading, transitioning to Neptune’s 1.14 g (+14% heavier than Earth) places severe axial compression on demineralized vertebrae and femoral necks, making bisphosphonate therapy and artificial gravity mandatory.' }
+                { k: 'mars', n: 'Mars', g: '0.38 g', gMode: 'hop', c1: '#ee8f66', c2: '#8f3a1f', d: 'M114 286 C 330 10, 700 60, 880 176', tx: 900, ty: 170, r: 18, dist: 54600000, hours: 210 * 24, nearT: '55 million km', tT: '≈ 7 months', handle: 'After 7 months of 0 g deconditioning, landing in 0.38 g triggers orthostatic intolerance and balance deficits; autonomous medical care is mandatory due to 20-minute comms delay.', effects: 'SANS optic disc edema, ~10% transit bone loss, quadriceps/calf atrophy, thyroid/endocrine disruption from perchlorate-laden dust, and cumulative galactic cosmic ray DNA damage (~300+ mSv).', bones: 'A 7-month 0 g transit thins the femoral neck and lumbar spine by ~8–11%. Sudden transition to 0.38 g places shear stress on weakened cortical bone during EVA walks, while partial gravity alone is insufficient to fully rebuild lost bone without heavy resistance training.' }
             ];
             var svg = $('routeSvg'), tgt = $('tgt'), scene = $('scene'), rp = $('rp'), earth = $('earth'), chips = $('rpChips'), info = $('rpInfo'), bio = $('rpBio'), head = $('routeH');
             $('pgrads').innerHTML = P.map(function (p) { return '<radialGradient id="pg-' + p.k + '" cx="35%" cy="30%"><stop offset="0" stop-color="' + p.c1 + '"/><stop offset="1" stop-color="' + p.c2 + '"/></radialGradient>' }).join('');
             function stickmanSvg(p) {
                 var x = p.tx, footY = p.ty - p.r - 3;
                 var anim = p.gMode === 'float' ? 'stickFloat 1.5s ease-in-out infinite' :
-                    (p.gMode === 'hop' ? 'stickHop 1.8s ease-in-out infinite' :
-                        (p.gMode === 'heavy' ? 'stickHeavy 1.2s ease-in-out infinite' : 'stickEarth 2.2s ease-in-out infinite'));
+                           (p.gMode === 'hop' ? 'stickHop 1.8s ease-in-out infinite' :
+                           (p.gMode === 'heavy' ? 'stickHeavy 1.2s ease-in-out infinite' : 'stickEarth 2.2s ease-in-out infinite'));
                 var col = p.gMode === 'heavy' ? '#ff6b6b' : (p.gMode === 'float' ? '#7cc4ff' : '#f2b866');
                 var s = '<g class="grav-stickman" style="animation:' + anim + '" pointer-events="none">';
                 if (p.gMode === 'heavy') {
@@ -7279,8 +6838,8 @@
             new ResizeObserver(size).observe(cg);
             new IntersectionObserver(e => { vis = e[0].isIntersecting; upd() }).observe(cg);
             document.addEventListener('visibilitychange', () => { tab = !document.hidden; upd() });
-            size();
-        })();
+        size();
+    })();
     </script>
 </body>
 
