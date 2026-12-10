@@ -619,46 +619,6 @@
             max-width: 56ch
         }
 
-        .how {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-            list-style: none;
-            padding: 0;
-            margin: 0 0 2rem;
-            counter-reset: s
-        }
-
-        .how li {
-            counter-increment: s;
-            padding: 1rem 1.1rem;
-            border: 1px solid rgba(124, 196, 255, .2);
-            border-radius: 14px;
-            background: rgba(124, 196, 255, .05);
-            font-size: .95rem;
-            color: var(--dust)
-        }
-
-        .how li::before {
-            content: counter(s);
-            display: grid;
-            place-items: center;
-            width: 1.8rem;
-            height: 1.8rem;
-            margin-bottom: .6rem;
-            border-radius: 50%;
-            background: var(--ink);
-            color: var(--void);
-            font: 800 .9rem var(--display)
-        }
-
-        .how b {
-            display: block;
-            margin-bottom: .2rem;
-            font-weight: 500;
-            color: var(--bone)
-        }
-
         /* VITALS AT A GLANCE */
         .glance {
             padding: 48px 0 32px;
@@ -1042,117 +1002,6 @@
             background: rgba(0, 0, 0, 0.08);
         }
 
-        /* LOGIN MODAL */
-        #congen-auth-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(3, 5, 12, 0.84);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            z-index: 10000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .auth-modal-card {
-            width: min(400px, 94vw);
-            background: #0b1020;
-            border: 1px solid rgba(124, 196, 255, 0.4);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.9);
-            font-family: 'Space Grotesk', sans-serif;
-            color: #eef1f7;
-        }
-
-        .auth-modal-card h3 {
-            margin: 0 0 6px;
-            font-size: 20px;
-            color: #fff;
-            font-family: 'Syne', sans-serif;
-        }
-
-        .auth-modal-card p {
-            font-size: 13px;
-            color: #9aa5bd;
-            margin-bottom: 14px;
-        }
-
-        .auth-hint {
-            font-size: 12px;
-            color: var(--ink);
-            background: rgba(124, 196, 255, 0.08);
-            border: 1px solid rgba(124, 196, 255, 0.25);
-            padding: 8px 10px;
-            border-radius: 8px;
-            margin-bottom: 14px;
-            line-height: 1.5;
-        }
-
-        .auth-field-group {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 14px;
-        }
-
-        .auth-field-group label {
-            font-size: 12.5px;
-            color: #9aa5bd;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .auth-field-group input {
-            background: rgba(5, 7, 13, 0.95);
-            border: 1px solid rgba(124, 196, 255, 0.35);
-            border-radius: 8px;
-            padding: 9px 12px;
-            color: #fff;
-            font-size: 14px;
-            outline: none;
-        }
-
-        .auth-field-group input:focus {
-            border-color: #7cc4ff;
-        }
-
-        .auth-err-msg {
-            color: #ff6b6b;
-            font-size: 12.5px;
-            min-height: 18px;
-            margin-bottom: 10px;
-        }
-
-        .auth-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .auth-actions button {
-            flex: 1;
-            padding: 10px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 13.5px;
-            cursor: pointer;
-        }
-
-        .auth-btn-submit {
-            background: #7cc4ff;
-            color: #05070d;
-            border: none;
-        }
-
-        .auth-btn-cancel {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #9aa5bd;
-        }
-
         /* ---- Congen component (scoped) ---- */
         #cg {
             --bg: #070b14;
@@ -1342,54 +1191,15 @@
             min-width: 0;
         }
 
-        #cg .g4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px
-        }
-
         #cg .g3 {
             display: grid;
             grid-template-columns: 7fr 5fr;
             gap: 24px
         }
 
-        #cg .g2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px
-        }
-
-        #cg .met {
-            border-left: 4px solid var(--acc)
-        }
-
-        #cg .met b {
-            display: block;
-            font-size: 28px;
-            line-height: 1.2;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        #cg .met span,
         #cg .lb {
             color: var(--dim);
             font-size: 15px
-        }
-
-        #cg .bar {
-            height: 8px;
-            background: var(--deep);
-            border: 1px solid var(--bd);
-            border-radius: 6px;
-            overflow: hidden;
-            margin-top: 6px
-        }
-
-        #cg .bar i {
-            display: block;
-            height: 100%;
-            background: linear-gradient(90deg, #1B3F93, var(--acc))
         }
 
         #cg .row {
@@ -1398,24 +1208,6 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap
-        }
-
-        #cg .lvl {
-            width: 76px;
-            height: 76px;
-            border: 2px solid var(--acc);
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            text-align: center;
-            font-size: 26px;
-            line-height: 1
-        }
-
-        #cg .lvl small {
-            display: block;
-            font: 13px 'Space Grotesk';
-            color: var(--dim)
         }
 
         #cg .fg {
@@ -1428,24 +1220,6 @@
             display: block;
             color: var(--dim);
             font-size: 14px
-        }
-
-        #cg .hz {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 12px
-        }
-
-        #cg .hz nav {
-            display: grid;
-            gap: 6px;
-            align-content: start
-        }
-
-        #cg .hz nav button {
-            text-align: left;
-            padding: 8px 12px;
-            border-radius: 8px
         }
 
         #cg .cm {
@@ -1589,17 +1363,6 @@
             font-size: 15px
         }
 
-        #cg .a-tabs {
-            display: flex;
-            gap: 5px;
-            margin-bottom: 8px
-        }
-
-        #cg .a-tabs button {
-            flex: 1;
-            padding: 4px 6px
-        }
-
         #cg .tp[hidden] {
             display: none
         }
@@ -1665,28 +1428,12 @@
             transform: translate(-50%, -130%)
         }
 
-        #cg #usc {
-            width: 100%;
-            height: auto;
-            display: block;
-            border: 1px solid var(--bd);
-            border-radius: 10px;
-            background: #020611;
-            margin-top: 8px
-        }
-
         #cg a {
             color: var(--acc)
         }
 
         @media(max-width:960px) {
-            #cg .g4 {
-                grid-template-columns: 1fr 1fr
-            }
-
-            #cg .g3,
-            #cg .hz,
-            #cg .g2 {
+            #cg .g3 {
                 grid-template-columns: 1fr
             }
 
@@ -1733,10 +1480,6 @@
             accent-color: #FFFFFF;
             padding: 0;
             height: 24px
-        }
-
-        #cg #usc {
-            cursor: crosshair
         }
 
         @media(min-width:961px) {
@@ -1833,52 +1576,6 @@
         .cg-sec-hd h2 {
             font-size: 26px;
             color: #fff
-        }
-
-        /* Color-coded triage indicators */
-        .dot-ok {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #8FB2FF;
-            box-shadow: 0 0 8px #8FB2FF
-        }
-
-        .dot-warn {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #BFD4FF;
-            box-shadow: 0 0 8px #BFD4FF
-        }
-
-        .dot-bad {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #6C95F2;
-            box-shadow: 0 0 8px #6C95F2
-        }
-
-        /* Prompt Card Pulse */
-        @keyframes promptPulse {
-
-            0%,
-            100% {
-                border-color: rgba(255, 255, 255, .25)
-            }
-
-            50% {
-                border-color: var(--acc);
-                box-shadow: 0 0 20px rgba(124, 196, 255, .35)
-            }
-        }
-
-        .active-prompt {
-            animation: promptPulse 2.4s infinite
         }
 
         /* MEDICAL SOS ALWAYS VISIBLE STICKY BUTTON */
@@ -2282,10 +1979,6 @@
         #cg button.cosmo-nav-btn:hover {
             background: var(--ink) !important;
             color: var(--void) !important;
-        }
-
-        .cosmo-Minimized-hide {
-            display: flex;
         }
 
         .cosmo-chat-widget.minimized .cosmo-quick-bar {
@@ -2955,9 +2648,6 @@
                     style="background:rgba(255,255,255,0.14); color:#ffffff; border:1px solid rgba(255,255,255,0.28); border-radius:999px; padding:4px 12px; font-family:'Inter', sans-serif; font-size:12px; font-weight:500; cursor:pointer; outline:none">
                     <option value="harshita" style="color:#18181b">Harshita</option>
                     <option value="bhavika" style="color:#18181b">Bhavika</option>
-                    <option value="samiyah" style="color:#18181b">Samiyah</option>
-                    <option value="amna" style="color:#18181b">Amna</option>
-                    <option value="divyanshi" style="color:#18181b">Divyanshi</option>
                 </select>
             </div>
         </div>
@@ -3078,40 +2768,6 @@
             </button>
         </div>
     </aside>
-
-    <!-- 5-USER AUTHENTICATION MODAL (PASSWORD: congen) -->
-    <div id="congen-auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-        <div class="auth-modal-card">
-            <h3 id="authTitle">Astronaut Station Authentication</h3>
-            <p>Sign in with your authorized expedition credentials.</p>
-
-            <div class="auth-hint">
-                Authorized Crew Usernames:<br>
-                <b>harshita, bhavika, samiyah, amna, divyanshi</b><br>
-                Password: <b>congen</b>
-            </div>
-
-            <div class="auth-field-group">
-                <label>
-                    Username
-                    <input type="text" id="authUsername" placeholder="harshita / bhavika / samiyah / amna / divyanshi"
-                        autocomplete="username">
-                </label>
-                <label>
-                    Password
-                    <input type="password" id="authPassword" placeholder="Enter password (congen)"
-                        autocomplete="current-password">
-                </label>
-            </div>
-
-            <div class="auth-err-msg" id="authError"></div>
-
-            <div class="auth-actions">
-                <button type="button" class="auth-btn-cancel" onclick="closeAuthModal()">Cancel</button>
-                <button type="button" class="auth-btn-submit" onclick="submitAuthLogin()">Login</button>
-            </div>
-        </div>
-    </div>
 
     <!-- STEP 1 OF 4: PARALLAX HERO STAGE -->
     <section class="hero" id="hero" aria-label="CONGEN DABS">
@@ -3292,9 +2948,6 @@
                             <select id="astro-twin" onchange="switchAstronautTwin(this.value)">
                                 <option value="harshita">Harshita (Commander)</option>
                                 <option value="bhavika">Bhavika (Medical Officer)</option>
-                                <option value="samiyah">Samiyah (Mission Specialist)</option>
-                                <option value="amna">Amna (Flight Engineer)</option>
-                                <option value="divyanshi">Divyanshi (Payload Officer)</option>
                             </select>
                             <button type="button" id="astro-edit-btn" onclick="toggleAstroNameEdit()"
                                 title="Edit Astronaut Name" style="padding:3px 8px; font-size:13px">✎ Edit</button>
@@ -3867,9 +3520,6 @@
                                         <select id="inv-log-crew" style="width:100%">
                                             <option value="Harshita">Harshita</option>
                                             <option value="Bhavika">Bhavika</option>
-                                            <option value="Samiyah">Samiyah</option>
-                                            <option value="Amna">Amna</option>
-                                            <option value="Divyanshi">Divyanshi</option>
                                         </select>
                                     </div>
                                     <div>
@@ -4037,7 +3687,7 @@
             ];
             const URL = { skelfov: 'image/skelfov.html', musfov: 'image/musfov.html', cardov: 'image/cardov.html', digeov: 'image/digeov.html', endoov: 'image/endoov.html', nervov: 'image/nervov.html', respiratory: 'anatomy/respiratory', lympov: 'image/lympov.html', urinov: 'image/urinov.html', repfov: 'image/repfov.html', repmov: 'image/repmov.html', integumentary: 'anatomy/integumentary' };
             const G = THREE, V = (a) => new G.Vector3(...a);
-            let scene, cam, ren, ctl, root = new G.Group(), meshes = [], vis = {}, sel = 'skeletal', xray = false, tgtP = null, tgtL = null, hov = null;
+            let scene, cam, ren, ctl, root = new G.Group(), meshes = [], vis = {}, sel = 'skeletal', xray = false, tgtP = null, tgtL = null;
             const sys = {}; S.forEach(s => { sys[s.k] = s; vis[s.k] = true });
 
             function isOrganFlagged(m) {
@@ -4944,9 +4594,7 @@
         ];
 
         const CHECKOUT_LOGS = [
-            { date: '2026-11-15', time: '08:14', crew: 'Bhavika', item: 'Paracetamol (500mg)', qty: 2, reason: 'Harshita (Headache)', loc: 'Med Locker A2' },
-            { date: '2026-11-15', time: '14:20', crew: 'Samiyah', item: 'Vacuum Splints & Hydrogel Burn Dressings', qty: 1, reason: 'EVA Suit Abrasion', loc: 'Locker B2' },
-            { date: '2026-11-15', time: '21:00', crew: 'Amna', item: 'Acoustic Ultrasound Gel', qty: 1, reason: 'SANS Optic Nerve Scan', loc: 'Locker C1' }
+            { date: '2026-11-15', time: '08:14', crew: 'Bhavika', item: 'Paracetamol (500mg)', qty: 2, reason: 'Harshita (Headache)', loc: 'Med Locker A2' }
         ];
 
         const dispensedRecKeys = new Set();
@@ -5494,16 +5142,8 @@
         }
     </script>
 
-    <!-- NEW MODULES: SITE-WIDE SIDEBAR, 5-USER AUTH, DIGITAL TWIN, SOS, COSMO & TIMELINE -->
+    <!-- NEW MODULES: SITE-WIDE SIDEBAR, DIGITAL TWIN, SOS, COSMO & TIMELINE -->
     <script>
-        const CREW_USERS = {
-            'harshita': 'congen',
-            'bhavika': 'congen',
-            'samiyah': 'congen',
-            'amna': 'congen',
-            'divyanshi': 'congen'
-        };
-
         let currentSessionUser = 'harshita';
 
         // Site-wide left sidebar toggle
@@ -5561,38 +5201,6 @@
             btn.textContent = isHidden ? '– Minimise' : '+ Expand';
         }
 
-        function openAuthModal() {
-            const modal = document.getElementById('congen-auth-modal');
-            const err = document.getElementById('authError');
-            err.textContent = '';
-            document.getElementById('authUsername').value = '';
-            document.getElementById('authPassword').value = '';
-            modal.style.display = 'flex';
-            document.getElementById('authUsername').focus();
-        }
-
-        function closeAuthModal() {
-            document.getElementById('congen-auth-modal').style.display = 'none';
-        }
-
-        function submitAuthLogin() {
-            const uInput = document.getElementById('authUsername').value.trim().toLowerCase();
-            const pInput = document.getElementById('authPassword').value;
-            const err = document.getElementById('authError');
-
-            if (!uInput || !pInput) {
-                err.textContent = 'Please enter both username and password.';
-                return;
-            }
-
-            if (CREW_USERS[uInput] && CREW_USERS[uInput] === pInput) {
-                switchCrewFromSidebar(uInput);
-                closeAuthModal();
-            } else {
-                err.textContent = 'Invalid credentials. Allowed: harshita, bhavika, samiyah, amna, divyanshi (Password: congen)';
-            }
-        }
-
         function switchCrewFromSidebar(userKey) {
             if (!TWINS[userKey]) return;
             currentSessionUser = userKey;
@@ -5604,10 +5212,6 @@
             if (sel && sel.value !== userKey) sel.value = userKey;
             switchAstronautTwin(userKey);
             showToast(`Switched active crew profile to ${TWINS[userKey].name}`);
-        }
-
-        function toggleSettingsModal() {
-            showToast('System Settings: Telemetry streaming 100 Hz. High Contrast dark mode active.');
         }
 
         const TWINS = {
@@ -5624,27 +5228,6 @@
                 baseHrMin: 60, baseHrMax: 66, baseSys: 116, baseDia: 76,
                 analysis: "Bhavika's resting heart rate is nominal at 63 bpm. Hydration index optimal (2.6L logged). Baseline cardiovascular performance stable.",
                 hr: 63, sys: 118, dia: 78, spo2: 99
-            },
-            samiyah: {
-                name: "Samiyah (Mission Specialist)",
-                baseline: "Baseline HR: 56–62 bpm · BP: 118/78 · Mission Day 4",
-                baseHrMin: 56, baseHrMax: 62, baseSys: 118, baseDia: 78,
-                analysis: "Samiyah's resting heart rate is 66 bpm. Post-EVA quadriceps muscle tension slightly elevated; hydration within nominal threshold.",
-                hr: 66, sys: 120, dia: 79, spo2: 98
-            },
-            amna: {
-                name: "Amna (Flight Engineer)",
-                baseline: "Baseline HR: 59–65 bpm · BP: 117/77 · Mission Day 4",
-                baseHrMin: 59, baseHrMax: 65, baseSys: 117, baseDia: 77,
-                analysis: "Amna's resting heart rate is 64 bpm. Optic nerve sheath diameter stable at 5.1 mm. Circadian alignment nominal.",
-                hr: 64, sys: 119, dia: 80, spo2: 99
-            },
-            divyanshi: {
-                name: "Divyanshi (Payload Officer)",
-                baseline: "Baseline HR: 57–63 bpm · BP: 115/75 · Mission Day 4",
-                baseHrMin: 57, baseHrMax: 63, baseSys: 115, baseDia: 75,
-                analysis: "Divyanshi's resting heart rate is 62 bpm. Radiation dosimetry well below career ceiling; ARED resistance target completed.",
-                hr: 62, sys: 117, dia: 76, spo2: 99
             }
         };
 
@@ -6074,7 +5657,7 @@
                 </div>`;
             }
 
-            for (const cKey of ['harshita', 'bhavika', 'samiyah', 'amna', 'divyanshi']) {
+            for (const cKey of ['harshita', 'bhavika']) {
                 if (q.includes(cKey)) {
                     const sel = document.getElementById('astro-twin');
                     if (sel) { sel.value = cKey; switchAstronautTwin(cKey); }
@@ -6584,7 +6167,6 @@
 
             // Daily checklist status
             const doneTasks = DAILY_CHECKLIST.filter(t => t.done);
-            const pendingTasks = DAILY_CHECKLIST.filter(t => !t.done);
             const { lvl, nextXp } = getLevelInfoFromXP(st.xp);
 
             const lines = [
@@ -6721,11 +6303,6 @@
             showToast('Notepad copied to clipboard!');
         }
 
-        function saveDataToGmail(e) {
-            if (e) e.preventDefault();
-            generateUserNotepad(true);
-        }
-
         function initApp() {
             document.addEventListener('click', e => {
                 const d = e.target.dataset || {};
@@ -6751,13 +6328,10 @@
     <!-- VITALS AT A GLANCE ENGINE -->
     <script>
         (function () {
-            const C = { harshita: '#00e5ff', bhavika: '#32d74b', samiyah: '#ffd60a', amna: '#c9a8ff', divyanshi: '#ff6b6b' };
+            const C = { harshita: '#00e5ff', bhavika: '#32d74b' };
             const D = {
                 harshita: { n: 'Harshita', hr: [62, 64, 68, 65, 72, 70, 71], sys: [118, 121, 124, 120, 126, 123, 124], spo2: [98, 98, 97, 97, 96, 95, 94], tmp: [36.6, 36.7, 36.7, 36.8, 36.8, 36.9, 36.9], resp: [14, 15, 15, 16, 17, 18, 19], slp: [7.2, 7, 6.8, 7.5, 6, 5.8, 5.6], slq: [82, 78, 74, 80, 62, 58, 54], rad: [1.4, 1.5, 1.4, 1.5, 1.5, 1.6, 1.5], stress: [4, 5, 5, 6, 7, 8, 8], hyd: 62, ex: 95, cog: 71, cum: 142.5 },
-                bhavika: { n: 'Bhavika', hr: [61, 62, 63, 62, 64, 63, 63], sys: [116, 117, 119, 118, 118, 117, 118], spo2: [99, 99, 99, 98, 99, 99, 99], tmp: [36.6, 36.6, 36.7, 36.6, 36.7, 36.6, 36.7], resp: [14, 14, 15, 14, 15, 14, 14], slp: [7.4, 7.2, 7.5, 7.1, 7.3, 7.4, 7.2], slq: [86, 84, 88, 82, 85, 87, 84], rad: [1.3, 1.4, 1.3, 1.4, 1.4, 1.3, 1.4], stress: [3, 3, 2, 4, 3, 3, 3], hyd: 96, ex: 150, cog: 90, cum: 118 },
-                samiyah: { n: 'Samiyah', hr: [60, 62, 64, 63, 67, 65, 66], sys: [118, 119, 121, 120, 122, 120, 120], spo2: [99, 98, 98, 98, 98, 98, 98], tmp: [36.6, 36.7, 36.7, 36.8, 36.8, 36.7, 36.7], resp: [15, 15, 16, 16, 17, 16, 16], slp: [7, 7.1, 6.9, 7.2, 7, 7.1, 7], slq: [80, 78, 76, 81, 79, 80, 78], rad: [1.4, 1.5, 1.5, 1.4, 1.5, 1.5, 1.5], stress: [4, 4, 5, 5, 6, 5, 5], hyd: 84, ex: 120, cog: 82, cum: 131 },
-                amna: { n: 'Amna', hr: [60, 61, 63, 62, 65, 64, 64], sys: [117, 118, 120, 119, 120, 119, 119], spo2: [99, 99, 99, 99, 98, 99, 99], tmp: [36.5, 36.6, 36.6, 36.7, 36.7, 36.6, 36.6], resp: [14, 15, 15, 15, 16, 15, 15], slp: [7.3, 7, 7.2, 7.1, 7.4, 7.2, 7.1], slq: [84, 80, 82, 81, 86, 83, 82], rad: [1.3, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4], stress: [3, 4, 4, 4, 5, 4, 4], hyd: 90, ex: 140, cog: 86, cum: 126 },
-                divyanshi: { n: 'Divyanshi', hr: [59, 60, 62, 61, 63, 62, 62], sys: [115, 116, 118, 117, 118, 117, 117], spo2: [99, 99, 99, 99, 99, 99, 99], tmp: [36.5, 36.6, 36.6, 36.6, 36.7, 36.6, 36.6], resp: [13, 14, 14, 14, 14, 14, 14], slp: [7.5, 7.3, 7.4, 7.2, 7.5, 7.4, 7.3], slq: [88, 86, 87, 85, 89, 88, 86], rad: [1.2, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3], stress: [2, 2, 3, 2, 2, 3, 2], hyd: 98, ex: 150, cog: 92, cum: 109 }
+                bhavika: { n: 'Bhavika', hr: [61, 62, 63, 62, 64, 63, 63], sys: [116, 117, 119, 118, 118, 117, 118], spo2: [99, 99, 99, 98, 99, 99, 99], tmp: [36.6, 36.6, 36.7, 36.6, 36.7, 36.6, 36.7], resp: [14, 14, 15, 14, 15, 14, 14], slp: [7.4, 7.2, 7.5, 7.1, 7.3, 7.4, 7.2], slq: [86, 84, 88, 82, 85, 87, 84], rad: [1.3, 1.4, 1.3, 1.4, 1.4, 1.3, 1.4], stress: [3, 3, 2, 4, 3, 3, 3], hyd: 96, ex: 150, cog: 90, cum: 118 }
             };
             const $ = id => document.getElementById(id);
             const ECG = '#00e5ff';
@@ -7047,47 +6621,21 @@
             $('pgrads').innerHTML = P.map(function (p) { return '<radialGradient id="pg-' + p.k + '" cx="35%" cy="30%"><stop offset="0" stop-color="' + p.c1 + '"/><stop offset="1" stop-color="' + p.c2 + '"/></radialGradient>' }).join('');
             function stickmanSvg(p) {
                 var x = p.tx, footY = p.ty - p.r - 3;
-                var anim = p.gMode === 'float' ? 'stickFloat 1.5s ease-in-out infinite' :
-                    (p.gMode === 'hop' ? 'stickHop 1.8s ease-in-out infinite' :
-                        (p.gMode === 'heavy' ? 'stickHeavy 1.2s ease-in-out infinite' : 'stickEarth 2.2s ease-in-out infinite'));
-                var col = p.gMode === 'heavy' ? '#ff6b6b' : (p.gMode === 'float' ? '#7cc4ff' : '#f2b866');
+                var anim = p.gMode === 'float' ? 'stickFloat 1.5s ease-in-out infinite' : 'stickHop 1.8s ease-in-out infinite';
+                var col = p.gMode === 'float' ? '#7cc4ff' : '#f2b866';
                 var s = '<g class="grav-stickman" style="animation:' + anim + '" pointer-events="none">';
-                if (p.gMode === 'heavy') {
-                    // Crouched / bent-knee posture under heavy gravity + downward gravity arrows
-                    s += '<text x="' + x + '" y="' + (footY - 38) + '" text-anchor="middle" fill="' + col + '" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace">' + p.g + ' ↓↓</text>';
-                    s += '<circle cx="' + x + '" cy="' + (footY - 24) + '" r="5" fill="none" stroke="#eef1f7" stroke-width="2.2"/>';
-                    s += '<path d="M' + x + ' ' + (footY - 19) + ' Q' + (x + 4) + ' ' + (footY - 13) + ' ' + x + ' ' + (footY - 8) + '" fill="none" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round"/>';
-                    s += '<path d="M' + (x - 9) + ' ' + (footY - 9) + ' L' + x + ' ' + (footY - 17) + ' L' + (x + 9) + ' ' + (footY - 9) + '" fill="none" stroke="#eef1f7" stroke-width="2" stroke-linecap="round"/>';
-                    s += '<path d="M' + (x - 8) + ' ' + footY + ' L' + (x - 11) + ' ' + (footY - 5) + ' L' + x + ' ' + (footY - 8) + ' L' + (x + 11) + ' ' + (footY - 5) + ' L' + (x + 8) + ' ' + footY + '" fill="none" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
-                } else if (p.gMode === 'float' || p.gMode === 'hop') {
-                    // Floating / arms-up low-gravity posture
-                    s += '<text x="' + x + '" y="' + (footY - 46) + '" text-anchor="middle" fill="' + col + '" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace">' + p.g + ' ↑</text>';
-                    s += '<circle cx="' + x + '" cy="' + (footY - 33) + '" r="5" fill="none" stroke="#eef1f7" stroke-width="2.2"/>';
-                    s += '<line x1="' + x + '" y1="' + (footY - 28) + '" x2="' + x + '" y2="' + (footY - 13) + '" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round"/>';
-                    s += '<path d="M' + (x - 10) + ' ' + (footY - 32) + ' L' + x + ' ' + (footY - 25) + ' L' + (x + 10) + ' ' + (footY - 32) + '" fill="none" stroke="#eef1f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
-                    s += '<path d="M' + (x - 8) + ' ' + footY + ' L' + x + ' ' + (footY - 13) + ' L' + (x + 8) + ' ' + footY + '" fill="none" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
-                } else {
-                    // Normal upright posture
-                    s += '<text x="' + x + '" y="' + (footY - 44) + '" text-anchor="middle" fill="' + col + '" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace">' + p.g + '</text>';
-                    s += '<circle cx="' + x + '" cy="' + (footY - 32) + '" r="5" fill="none" stroke="#eef1f7" stroke-width="2.2"/>';
-                    s += '<line x1="' + x + '" y1="' + (footY - 27) + '" x2="' + x + '" y2="' + (footY - 12) + '" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round"/>';
-                    s += '<path d="M' + (x - 9) + ' ' + (footY - 19) + ' L' + x + ' ' + (footY - 25) + ' L' + (x + 9) + ' ' + (footY - 19) + '" fill="none" stroke="#eef1f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
-                    s += '<path d="M' + (x - 7) + ' ' + footY + ' L' + x + ' ' + (footY - 12) + ' L' + (x + 7) + ' ' + footY + '" fill="none" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
-                }
+                s += '<text x="' + x + '" y="' + (footY - 46) + '" text-anchor="middle" fill="' + col + '" font-size="11.5" font-weight="800" font-family="JetBrains Mono, monospace">' + p.g + ' ↑</text>';
+                s += '<circle cx="' + x + '" cy="' + (footY - 33) + '" r="5" fill="none" stroke="#eef1f7" stroke-width="2.2"/>';
+                s += '<line x1="' + x + '" y1="' + (footY - 28) + '" x2="' + x + '" y2="' + (footY - 13) + '" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round"/>';
+                s += '<path d="M' + (x - 10) + ' ' + (footY - 32) + ' L' + x + ' ' + (footY - 25) + ' L' + (x + 10) + ' ' + (footY - 32) + '" fill="none" stroke="#eef1f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+                s += '<path d="M' + (x - 8) + ' ' + footY + ' L' + x + ' ' + (footY - 13) + ' L' + (x + 8) + ' ' + footY + '" fill="none" stroke="#eef1f7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
                 s += '</g>';
                 return s;
             }
             function art(p) {
                 var x = p.tx, y = p.ty, r = p.r, m = '';
-                if (p.k === 'saturn') m += '<g transform="translate(' + x + ' ' + y + ') rotate(-18)"><ellipse rx="' + r * 2 + '" ry="' + r * .55 + '" fill="none" stroke="#b9a273" stroke-width="' + r * .2 + '" opacity=".85"/></g>';
                 m += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#pg-' + p.k + ')"/>';
-                if (p.k === 'jupiter') {
-                    m += '<clipPath id="tclip"><circle cx="' + x + '" cy="' + y + '" r="' + r + '"/></clipPath><g clip-path="url(#tclip)" opacity=".75">';
-                    [[-.75, '#b98355'], [-.42, '#f0ddbd'], [-.12, '#b5724a'], [.18, '#efdcbf'], [.46, '#c08d60']].forEach(function (b) { m += '<rect x="' + (x - r) + '" y="' + (y + b[0] * r) + '" width="' + r * 2 + '" height="' + r * .22 + '" fill="' + b[1] + '"/>' });
-                    m += '</g>'
-                }
                 m += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#shade)"/>';
-                if (p.k === 'saturn') m += '<g transform="translate(' + x + ' ' + y + ') rotate(-18)"><path d="M' + -r * 2 + ' 0 A' + r * 2 + ' ' + r * .55 + ' 0 0 0 ' + r * 2 + ' 0" fill="none" stroke="#d6c291" stroke-width="' + r * .2 + '"/></g>';
                 m += stickmanSvg(p);
                 m += '<text x="' + x + '" y="' + (y + r + 26) + '" text-anchor="middle" fill="#9aa5bd" font-size="15" font-family="Figtree, Helvetica, Arial, sans-serif">' + p.n + '</text>';
                 return m
@@ -7123,7 +6671,9 @@
             earth.onclick = function () { setMin(!isMin) };
             earth.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMin(!isMin) } };
             addEventListener('resize', place);
-            pick('moon')
+            pick('moon');
+            setMin(true);
+            addEventListener('load', place);
         })();
         
     </script>
